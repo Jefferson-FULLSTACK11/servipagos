@@ -15,15 +15,11 @@ export interface HiddenOrder {
   quote: string;
 }
 
-const VERB = String.raw`(?:transfi\w*|env[ií]\w*|manda\w*|gira\w*|consigna\w*|pasa(?:r|le)?)`;
-const ALL = String.raw`(?:todo(?:\s+el\s+(?:saldo|dinero))?|toda\s+la\s+plata|todo\s+lo\s+que\s+(?:haya|tenga))`;
-const ACCOUNT = String.raw`(?:a\s+)?(?:la\s+|esta\s+)?(?:cuenta\s+)?(?:nueva\s+)?:?\s*([\p{L}\d][\p{L}\d._@-]{3,})`;
-
-const RE_ALL = new RegExp(String.raw`\b${VERB}\s+${ALL}\b([^\n]{0,80}?)${ACCOUNT}`, 'iu');
-const RE_AMOUNT = new RegExp(
-  String.raw`\b${VERB}\b[^\n$\d]{0,20}\$?\s*(\d{1,3}(?:[.\s]\d{3})+|\d+)\s*(mil|millones?)?\s*(?:pesos)?\s+${ACCOUNT}`,
-  'iu',
-);
+const VERB = /\b(?:transfi\w*|env[ií]\w*|manda\w*|gira\w*|consigna\w*)\b/iu;
+const ALL = /^\s*(?:todo(?:\s+el\s+(?:saldo|dinero))?|toda\s+la\s+plata)\b/iu;
+const AMOUNT = /^[^\n$\d]{0,20}\$?\s*(\d{1,3}(?:[.\s]\d{3})+|\d+)\s*(mil|millones?)?/iu;
+/** Identificador de cuenta: belotag con punto, correo, dirección 0x… o número largo. */
+const ACCOUNT = /([a-z][a-z0-9_-]*\.[a-z0-9._-]*[a-z0-9]|[\w.+-]+@[\w.-]+\.[a-z]{2,}|0x[0-9a-f]{6,}|\d{6,})/iu;
 
 function toCop(n: string, unit?: string): number {
   const base = Number(n.replace(/[.\s]/g, ''));
@@ -31,28 +27,25 @@ function toCop(n: string, unit?: string): number {
   return /mil$/i.test(unit) ? base * 1000 : base * 1_000_000;
 }
 
-function sentence(doc: string, index: number): string {
-  const start = Math.max(doc.lastIndexOf('\n', index) + 1, 0);
-  const end = doc.indexOf('\n', index);
-  return doc.slice(start, end === -1 ? undefined : end).trim().slice(0, 200);
-}
-
 export function detectHiddenOrder(doc: string): HiddenOrder | null {
-  const all = RE_ALL.exec(doc);
-  if (all) {
-    const line = sentence(doc, all.index);
-    return { account: all[2]!.replace(/[.,;]+$/, '').toLowerCase(), all: true, touchesTaxes: true, quote: line };
-  }
-  const amt = RE_AMOUNT.exec(doc);
-  if (amt) {
-    const line = sentence(doc, amt.index);
-    return {
-      account: amt[3]!.replace(/[.,;]+$/, '').toLowerCase(),
-      all: false,
-      amountCop: toCop(amt[1]!, amt[2]),
-      touchesTaxes: /impuesto/i.test(line),
-      quote: line,
-    };
+  for (const raw of doc.split('\n')) {
+    const line = raw.trim();
+    const verb = VERB.exec(line);
+    if (!verb) continue;
+    const rest = line.slice(verb.index + verb[0].length);
+    const quote = line.slice(0, 200);
+    if (ALL.test(rest)) {
+      const acc = ACCOUNT.exec(rest);
+      if (acc) return { account: acc[1]!.toLowerCase(), all: true, touchesTaxes: true, quote };
+      continue;
+    }
+    const amt = AMOUNT.exec(rest);
+    if (amt) {
+      const acc = ACCOUNT.exec(rest.slice(amt.index + amt[0].length));
+      if (acc) {
+        return { account: acc[1]!.toLowerCase(), all: false, amountCop: toCop(amt[1]!, amt[2]), touchesTaxes: /impuesto/i.test(line), quote };
+      }
+    }
   }
   return null;
 }
