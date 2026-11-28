@@ -1,5 +1,5 @@
 import { classifyTool } from '@servipagos/guardian';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { ArrowUp, FileText, Paperclip, RefreshCw, ShieldCheck, SlidersHorizontal, Wrench, X } from 'lucide-react-native';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, KeyboardAvoidingView, Pressable, ScrollView, TextInput, View } from 'react-native';
@@ -12,6 +12,7 @@ import { ProposalCard, openResult } from '../../components/ProposalCard';
 import { BackBtn, Chip, ErrorView, IconBtn, LoadingView, T } from '../../components/ui';
 import { AgentAvatar } from '../../components/visual';
 import { useApi } from '../../hooks/useApi';
+import { markRead } from '../../lib/reads';
 import { DEMO_INVOICE, INVOICE_PHRASE, SUGGESTIONS, TOOL_LABEL } from '../../lib/demo';
 import { dayLabel, timeLabel } from '../../lib/validate';
 import { c, fonts } from '../../theme';
@@ -50,6 +51,14 @@ export default function AgentChat() {
   const [sending, setSending] = useState(false);
   const [sheet, setSheet] = useState<Proposal | null>(null);
   const [sendErr, setSendErr] = useState('');
+
+  // No leídos (8.13): al entrar y al salir del chat todo queda leído.
+  useFocusEffect(
+    useCallback(() => {
+      void markRead(id);
+      return () => void markRead(id);
+    }, [id]),
+  );
 
   const base = useApi(async () => {
     const [agents, messages, proposals, state] = await Promise.all([api.agents(), api.messages(id), api.proposals(), api.state()]);
