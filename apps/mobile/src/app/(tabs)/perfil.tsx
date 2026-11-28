@@ -27,6 +27,7 @@ import { signOutGoogle } from '../../auth/google';
 import { Async, Badge, Button, Card, Chip, Hr, ListItem, Row, Screen, T, Toggle } from '../../components/ui';
 import { useApi } from '../../hooks/useApi';
 import { askNotifPermission, delayNextNotification, scheduleReminder } from '../../lib/notify';
+import { simulatePaymentRequest } from '../../lib/demoFlows';
 import { prettyPhone } from '../../lib/validate';
 import { DEFAULT_API_URL, LAN_API_URL, logout, resetOnboarding, setSettings, useSettings } from '../../store/settings';
 import { c, fonts } from '../../theme';
@@ -72,17 +73,7 @@ function Demo({ onChanged }: { onChanged: () => void }) {
               void run(
                 'push',
                 async () => {
-                  if (!(await askNotifPermission())) throw new Error('Activa las notificaciones de Servipagos en Ajustes');
-                  if (!s.notify) await setSettings({ notify: true });
-                  const agents = await api.agents();
-                  const a = agents.find((x) => /equipo/i.test(x.name)) ?? agents.find((x) => x.purpose === 'pagos') ?? agents[0];
-                  if (!a) throw new Error('Crea un agente primero');
-                  delayNextNotification(10);
-                  const r = await api.chat(a.id, { text: 'Págale 250 mil a Laura' });
-                  if (!r.proposals.some((x) => x.status === 'awaiting_approval')) {
-                    delayNextNotification(0);
-                    throw new Error('El agente no dejó el pago en espera');
-                  }
+                  await simulatePaymentRequest(10);
                 },
                 'Listo: sal al escritorio. El aviso llega en 10 s.',
               )

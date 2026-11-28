@@ -5,6 +5,7 @@ import { Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { api } from '../../api/client';
 import { BellIcon3D, ChestIcon, ShieldIcon3D } from '../../components/Icons3D';
+import { PaymentsStrip } from '../../components/PaymentsStrip';
 import { Async, Badge, IconBtn, Row, Screen, T } from '../../components/ui';
 import { AgentAvatar, GradientPill } from '../../components/visual';
 import { useApi } from '../../hooks/useApi';
@@ -136,6 +137,8 @@ export default function Inicio() {
                   </View>
                 </View>
               </View>
+
+              <PaymentsStrip pending={pending} rules={state.rules} onChanged={() => void r.reload()} />
 
               <Row>
                 <T v="m">Tus agentes</T>

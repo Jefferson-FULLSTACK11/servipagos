@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { CalendarClock, Check, Send } from 'lucide-react-native';
 import { View } from 'react-native';
 import { api } from '../api/client';
+import { PaymentsStrip } from '../components/PaymentsStrip';
 import { Async, BackBtn, Badge, Card, EmptyView, Hr, ListItem, Screen, T, TopBar } from '../components/ui';
 import { useApi } from '../hooks/useApi';
 import { isOpen } from '../lib/proposal';
@@ -12,8 +13,9 @@ import { c } from '../theme';
 /** 8.9 Pagos, solo lectura: los que esperan tu OK y los ya hechos. */
 export default function Pagos() {
   const r = useApi(async () => {
-    const [proposals, history] = await Promise.all([api.proposals(), api.history()]);
+    const [proposals, history, state] = await Promise.all([api.proposals(), api.history(), api.state()]);
     return {
+      rules: state.rules,
       pending: proposals.filter((p) => isOpen(p) && p.action.kind === 'pay'),
       done: history.filter((h) => h.kind === 'pay').sort((a, b) => b.at.localeCompare(a.at)),
     };
@@ -22,10 +24,14 @@ export default function Pagos() {
     <Screen>
       <TopBar left={<BackBtn />} title="Pagos" />
       <Async r={r} loadingLabel="Cargando pagos…">
-        {({ pending, done }) => {
-          if (!pending.length && !done.length) return <EmptyView icon={Send} title="Sin pagos todavía" hint="Pídele a un agente: «Págale 150 mil a Juan»" />;
+        {({ pending, done, rules }) => {
           return (
             <>
+              <PaymentsStrip pending={pending} rules={rules} onChanged={() => void r.reload()} />
+              <T v="xs" color={c.muted}>
+                Pagos programados
+              </T>
+              {!pending.length && !done.length ? <EmptyView icon={Send} title="Sin pagos todavía" hint="Pídele a un agente: «Págale 150 mil a Juan»" /> : null}
               {pending.length ? (
                 <View style={{ gap: 8 }}>
                   <T v="xs" color={c.a800}>
