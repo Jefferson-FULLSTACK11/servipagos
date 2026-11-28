@@ -31,25 +31,29 @@ export default function Clave() {
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [finger, setFinger] = useState(s.biometric);
+  const [lastBad, setLastBad] = useState<'seq' | 'date' | null>(null);
 
   const probe = confirming ? first : pin;
-  const seqBad = probe.length >= 4 && weakSequence(probe);
-  const dateBad = probe.length === 6 && looksLikeDate(probe);
+  const seqBad = (probe.length >= 4 && weakSequence(probe)) || (lastBad === 'seq' && pin.length === 0);
+  const dateBad = (probe.length === 6 && looksLikeDate(probe)) || (lastBad === 'date' && pin.length === 0);
 
   function digit(d: string) {
     if (ready) return;
     setErr('');
+    setLastBad(null);
     const next = (pin + d).slice(0, 6);
     setPin(next);
     if (next.length < 6) return;
     if (!confirming) {
       if (weakSequence(next)) {
         setErr('Muy fácil de adivinar: evita 1-2-3-4 y números repetidos.');
+        setLastBad('seq');
         setPin('');
         return;
       }
       if (looksLikeDate(next)) {
         setErr('Parece una fecha: usa otros números.');
+        setLastBad('date');
         setPin('');
         return;
       }
@@ -113,11 +117,9 @@ export default function Clave() {
         <Rule ok={probe.length >= 4 && !seqBad} bad={seqBad} label="Sin 1-2-3-4" />
         <Rule ok={probe.length === 6 && !dateBad} bad={dateBad} label="Sin tu fecha" />
       </View>
-      {err ? (
-        <T v="s" w={600} color={c.r700} center accessibilityLiveRegion="assertive">
-          {err}
-        </T>
-      ) : null}
+      <T v="s" w={600} color={c.r700} center accessibilityLiveRegion="assertive" style={{ minHeight: 40 }}>
+        {err}
+      </T>
       {!ready ? <Keypad onDigit={digit} onDelete={() => setPin(pin.slice(0, -1))} /> : null}
       <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <IconTile icon={Fingerprint} tone="g" />

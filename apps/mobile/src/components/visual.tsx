@@ -73,15 +73,6 @@ export function Logo({ size = 40 }: { size?: number }) {
   );
 }
 
-/** Avatar del agente: degradado violeta → verde con su emoji. */
-export function AgentAvatar({ emoji, size = 44 }: { emoji?: string; size?: number }) {
-  return (
-    <Gradient from={c.v500} to={c.g500} radius={size / 2} style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-      <T style={{ fontSize: size * 0.45, lineHeight: size * 0.6 }}>{emoji || '✨'}</T>
-    </Gradient>
-  );
-}
-
 /** Tipo de agente visible (8.15). La API no tiene «equipo»: se guarda como `general`. */
 export type AgentKind = 'cobros' | 'pagos' | 'equipo' | 'ahorro';
 
@@ -99,4 +90,23 @@ export function agentKind(a?: { purpose?: string; emoji?: string } | null): Agen
   if (p === 'pagos' || a?.emoji === '🧾') return 'pagos';
   if (p === 'ahorro' || a?.emoji === '🐷') return 'ahorro';
   return 'equipo';
+}
+
+const KIND_GRAD: Record<AgentKind, [string, string]> = {
+  cobros: [c.g500, c.g700],
+  pagos: [c.a500, c.a800],
+  equipo: [c.v500, c.v700],
+  ahorro: [c.faint, c.muted],
+};
+
+/** Avatar del agente: ícono de línea sobre degradado del color de su propósito (sin emojis). */
+export function AgentAvatar({ agent, kind, size = 44 }: { agent?: { purpose?: string; emoji?: string } | null; kind?: AgentKind; size?: number }) {
+  const k = kind ?? agentKind(agent);
+  const [from, to] = KIND_GRAD[k];
+  const Icon = AGENT_KINDS[k].icon;
+  return (
+    <Gradient from={from} to={to} radius={size / 2} style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+      <Icon size={Math.round(size * 0.48)} color="#fff" />
+    </Gradient>
+  );
 }

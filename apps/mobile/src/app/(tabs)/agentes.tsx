@@ -62,7 +62,7 @@ export default function Agentes() {
                         onPress={() => router.push(`/agente/${a.id}`)}
                         style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 68, opacity: pressed ? 0.6 : 1 }]}
                       >
-                        <AgentAvatar emoji={a.emoji} />
+                        <AgentAvatar agent={a} />
                         <View style={{ flex: 1, minWidth: 0 }}>
                           <Row>
                             <T w={700} numberOfLines={1} style={{ flex: 1 }}>

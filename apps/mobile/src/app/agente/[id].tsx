@@ -189,7 +189,7 @@ export default function AgentChat() {
     <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1, backgroundColor: c.white }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: gx, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: c.line }}>
         <BackBtn />
-        <AgentAvatar emoji={agent?.emoji} size={40} />
+        <AgentAvatar agent={agent} size={40} />
         <View style={{ flex: 1 }}>
           <T w={700} numberOfLines={1}>
             {agent?.name ?? 'Agente'}
@@ -216,7 +216,7 @@ export default function AgentChat() {
               keyboardShouldPersistTaps="handled"
               ListEmptyComponent={
                 <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, paddingTop: 60, transform: [{ scaleX: -1 }, { scaleY: -1 }] }}>
-                  <AgentAvatar emoji={agent?.emoji} size={64} />
+                  <AgentAvatar agent={agent} size={64} />
                   <T w={600}>Escríbele o toca una frase</T>
                 </View>
               }

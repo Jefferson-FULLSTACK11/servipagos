@@ -4,7 +4,7 @@ import { ArrowDownLeft, Bell, CalendarClock, DollarSign, Home, Lock, Plus, Recei
 import { Pressable, RefreshControl, View } from 'react-native';
 import { api } from '../../api/client';
 import { Async, Badge, Button, Card, Chip, IconBtn, IconTile, ListItem, Row, Screen, T } from '../../components/ui';
-import { AgentAvatar, Gradient } from '../../components/visual';
+import { AGENT_KINDS, AgentAvatar, Gradient } from '../../components/visual';
 import { useApi } from '../../hooks/useApi';
 import { formatPrice, isOpen, lines } from '../../lib/proposal';
 import { whenLabel } from '../../lib/validate';
@@ -130,7 +130,7 @@ export default function Inicio() {
                     onPress={() => router.push(`/agente/${top.id}`)}
                     style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, paddingLeft: 10, paddingRight: 14, borderRadius: 999, backgroundColor: c.white, borderWidth: 1, borderColor: c.v100, opacity: pressed ? 0.7 : 1 }, shadow1]}
                   >
-                    <AgentAvatar emoji={top.emoji} />
+                    <AgentAvatar agent={top} />
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <T w={700} numberOfLines={1}>
                         {top.name}
@@ -144,7 +144,7 @@ export default function Inicio() {
                 </>
               ) : (
                 <Card style={{ alignItems: 'center', gap: 12, paddingVertical: 28, borderStyle: 'dashed', borderWidth: 1.5, borderColor: c.v100, backgroundColor: c.v50, elevation: 0 }}>
-                  <AgentAvatar size={64} />
+                  <AgentAvatar kind="equipo" size={64} />
                   <View style={{ gap: 4, alignItems: 'center' }}>
                     <T v="m">Sin agentes aún</T>
                     <T v="s" color={c.muted}>
@@ -152,9 +152,9 @@ export default function Inicio() {
                     </T>
                   </View>
                   <Row gap={8} style={{ justifyContent: 'center' }}>
-                    <Chip small label="💱 Cobros" />
-                    <Chip small label="🧾 Pagos" />
-                    <Chip small label="🐷 Ahorro" />
+                    <Chip small icon={AGENT_KINDS.cobros.icon} label="Cobros" />
+                    <Chip small icon={AGENT_KINDS.pagos.icon} label="Pagos" />
+                    <Chip small icon={AGENT_KINDS.ahorro.icon} label="Ahorro" />
                   </Row>
                   <Button label="Crea tu primer agente" icon={Plus} onPress={() => router.push('/agente/nuevo')} style={{ alignSelf: 'stretch' }} />
                 </Card>

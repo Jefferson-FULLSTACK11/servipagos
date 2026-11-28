@@ -239,7 +239,7 @@ export default function Perfil() {
           icon={ShieldCheck}
           tone="g"
           title={<T w={700}>Privacidad y datos</T>}
-          subtitle="Permisos · qué guardamos · descargar o borrar"
+          subtitle="Permisos, tus datos, borrar cuenta"
           a11y="Privacidad y datos"
           onPress={() => router.push('/privacidad')}
           right={<ChevronRight size={18} color={c.g700} />}

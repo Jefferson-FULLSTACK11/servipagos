@@ -220,7 +220,7 @@ export default function AprobarPush() {
                       Aprobado · belo confirma el pago
                     </T>
                   </Card>
-                  <Badge label="Simulado" kind="ai" />
+                  <Badge label="Simulado" kind="ai" style={{ alignSelf: 'center' }} />
                   {receipt?.id || p.receiptId ? (
                     <Button kind="s" label="Ver comprobante" style={{ alignSelf: 'stretch' }} onPress={() => router.replace(`/recibo/${receipt?.id ?? p.receiptId}`)} />
                   ) : null}

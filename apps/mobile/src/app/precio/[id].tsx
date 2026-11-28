@@ -85,7 +85,7 @@ export default function Precio() {
                 </Row>
               </Card>
               <Card kind="ai" style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
-                <AgentAvatar size={32} />
+                <AgentAvatar kind="cobros" size={32} />
                 <T v="s" style={{ flex: 1 }}>
                   Tu regla: si empeora más de {formatPct(state.rules.maxPriceWorsenPct)} te vuelvo a preguntar. Por encima de {formatPct(state.rules.maxSwapCostPct)} de costo, lo bloqueo.
                 </T>
