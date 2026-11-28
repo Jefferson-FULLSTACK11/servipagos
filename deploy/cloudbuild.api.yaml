@@ -1,0 +1,10 @@
+# Build de la API con contexto = raíz del monorepo.
+#   gcloud builds submit . --config deploy/cloudbuild.api.yaml --configuration=servipagos
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '-f', 'services/api/Dockerfile', '-t', '$_IMAGE', '.']
+images: ['$_IMAGE']
+substitutions:
+  _IMAGE: us-east1-docker.pkg.dev/servipagos-dev/servipagos/api:latest
+options:
+  logging: CLOUD_LOGGING_ONLY
