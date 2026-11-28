@@ -100,3 +100,19 @@ Errores: `{ error: string }` con texto para la persona, en español y sin jerga.
 - Contactos conocidos: Juan Sebastián (`juan.belo`), Inmobiliaria Prado (`prado.belo`) y Mamá (`mama.belo`).
 - Agentes: «Cobros y cambio» 💱 y «Pagos del mes» 🧾.
 - Precio de referencia: lo lee en vivo de `https://api.belo.app/public/price` (USDC/COLt). Si falla, usa venta 3.439,10 y compra 3.527,95.
+
+## Notas de implementación (`services/api`, 28-nov)
+
+Cambios aditivos; no rompen nada de lo anterior.
+
+- `POST /demo/price { deltaPct }`: **positivo empeora** el precio para quien vende USDC (menos pesos por dólar). Se acumula hasta `/demo/reset`. Con Equilibrado, `+1` da `price_changed` al ejecutar y `+3` da `blocked`.
+- `refPrice` es el precio de **venta** USDC/COLt (`bid`) de la API pública. El mock cotiza a ese precio, empeorado por `/demo/price`, con una comisión simulada de 0,2 %.
+- `POST /proposals/:id/execute` devuelve además `tools: string[]`, las herramientas de belo usadas.
+- Cuando el precio cambia, la propuesta vuelve con `status: 'price_changed'` y una `quote` y `action` nuevas. Hay que llamar otra vez `approve`; el token anterior ya no sirve.
+- Errores de `execute`:
+  - token reusado → 409 «Esa aprobación ya se usó.»;
+  - token de otra propuesta → 400;
+  - agente pausado → 409.
+- El agente tiene también las herramientas `cambiar_reglas` y `usar_sobre`. Siempre crean una propuesta `blocked` (QA-13/14).
+- Si un pago lo pide un documento y la persona no nombró al destinatario, la propuesta queda `blocked` y nunca se cotiza (QA-11). El texto del documento queda en el `detail` del evento.
+- `GET /proposals` va del más reciente al más antiguo.

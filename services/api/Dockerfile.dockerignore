@@ -1,0 +1,11 @@
+**/node_modules
+**/.env
+**/.env.*
+!.env.example
+.git
+apps
+docs
+**/dist
+**/*.log
+**/test
+service-account*.json
