@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, BackHandler, Pressable, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { confirmIdentity } from '../auth/biometric';
+import { signOutGoogle } from '../auth/google';
 import { getSettings, logout, setSettings, useSettings } from '../store/settings';
 import { c } from '../theme';
 import { Button, T } from './ui';
@@ -112,6 +113,7 @@ export function LockGate() {
             accessibilityRole="button"
             accessibilityLabel={`No soy ${first}`}
             onPress={() => {
+              void signOutGoogle();
               void logout('bienvenida');
               setLocked(false);
               router.replace('/onboarding/bienvenida');

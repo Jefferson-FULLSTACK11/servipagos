@@ -1,19 +1,19 @@
-import { UserPlus } from 'lucide-react-native';
+import { Info, UserPlus } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { DEMO_GOOGLE_ACCOUNTS, finishPicker, onPickerChange } from '../auth/google';
+import { DEMO_GOOGLE_ACCOUNTS, finishPicker, onPickerChange, type PickerState } from '../auth/google';
 import { useColumn } from '../lib/layout';
 import { c, shadow2 } from '../theme';
 import { GoogleG } from './GoogleButton';
 import { Badge, Hr, T } from './ui';
 
-/** Selector de cuentas de Google SIMULADO (solo la cuenta ficticia de demo). */
+/** Selector de cuentas de Google SIMULADO (solo la cuenta ficticia de demo). Es la caída del login real. */
 export function GooglePicker() {
-  const [open, setOpen] = useState(false);
+  const [{ open, notice }, setState] = useState<PickerState>({ open: false, notice: false });
   const insets = useSafeAreaInsets();
   const col = useColumn();
-  useEffect(() => onPickerChange(setOpen), []);
+  useEffect(() => onPickerChange(setState), []);
   if (!open) return null;
   return (
     <Modal visible transparent animationType="slide" onRequestClose={() => finishPicker(null)} statusBarTranslucent navigationBarTranslucent>
@@ -30,6 +30,14 @@ export function GooglePicker() {
             <T v="s" color={c.muted} center>
               para continuar a Servipagos
             </T>
+            {notice ? (
+              <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: '#F1F4F2' }}>
+                <Info size={14} color={c.muted} />
+                <T v="s" color={c.muted}>
+                  Usamos una cuenta de demo
+                </T>
+              </View>
+            ) : null}
           </View>
           <Hr />
           {DEMO_GOOGLE_ACCOUNTS.map((a) => (

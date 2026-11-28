@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { KeyboardAvoidingView, Pressable, TextInput, View } from 'react-native';
-import { signInWithGoogle } from '../../auth/google';
+import { signInWithGoogle, signOutGoogle } from '../../auth/google';
 import { ConsentChecks, buildConsents } from '../../components/ConsentChecks';
 import { GoogleG } from '../../components/GoogleButton';
 import { OnbHeader, ProtoChip, goStep } from '../../components/onb';
@@ -23,6 +23,7 @@ export default function GoogleConfirm() {
 
   async function other() {
     try {
+      await signOutGoogle(); // sin esto, Google devuelve la misma cuenta sin preguntar
       const next = await signInWithGoogle();
       await setSettings({ googleDraft: next });
     } catch {

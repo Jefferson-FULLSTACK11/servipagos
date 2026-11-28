@@ -6,6 +6,7 @@ import { ArrowLeftRight, ArrowRight, BarChart3, ChevronRight, Database, Download
 import { useState } from 'react';
 import { View } from 'react-native';
 import { api, errorText } from '../api/client';
+import { signOutGoogle } from '../auth/google';
 import { DataSheet } from '../components/DataSheet';
 import { Sheet } from '../components/Sheet';
 import { BackBtn, Badge, Button, Card, Hr, ListItem, Screen, T, Toggle, TopBar } from '../components/ui';
@@ -67,6 +68,7 @@ export default function Privacidad() {
     } catch {
       // Si la API no responde, igual se borra lo local.
     }
+    await signOutGoogle();
     await wipeLocal();
     setBusy('');
     setConfirm(false);

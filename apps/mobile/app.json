@@ -57,7 +57,8 @@
       ],
       "expo-web-browser",
       "expo-sharing",
-      "expo-screen-orientation"
+      "expo-screen-orientation",
+      "@react-native-google-signin/google-signin"
     ],
     "experiments": {
       "typedRoutes": false

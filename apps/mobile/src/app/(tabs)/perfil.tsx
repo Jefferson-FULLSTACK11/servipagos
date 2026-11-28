@@ -20,6 +20,7 @@ import {
 import { useState } from 'react';
 import { Pressable, RefreshControl, TextInput, View } from 'react-native';
 import { api, errorText, usingFake } from '../../api/client';
+import { signOutGoogle } from '../../auth/google';
 import { Async, Badge, Button, Card, Chip, Hr, ListItem, Row, Screen, T, Toggle } from '../../components/ui';
 import { useApi } from '../../hooks/useApi';
 import { prettyPhone } from '../../lib/validate';
@@ -238,6 +239,7 @@ export default function Perfil() {
         label="Cerrar sesión"
         icon={LogOut}
         onPress={() => {
+          void signOutGoogle();
           void logout().then(() => router.replace('/onboarding/ingresar'));
         }}
       />

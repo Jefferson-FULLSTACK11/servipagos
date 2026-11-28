@@ -22,11 +22,27 @@ function initials(name: string) {
   );
 }
 
+/** Quita del último mensaje del agente el título de sus propuestas pendientes (ya está en la tarjeta amarilla). */
+function withoutTitles(msg: string | null, titles: string[]): string | null {
+  if (!msg) return msg;
+  let out = msg;
+  for (const t of titles) {
+    const i = out.toLowerCase().indexOf(t.toLowerCase());
+    if (i >= 0) out = out.slice(0, i) + out.slice(i + t.length);
+  }
+  if (out === msg) return msg;
+  out = out.replace(/\s+([.,;:!?])/g, '$1').replace(/([:,;])\s*([.!?])/g, '$2').replace(/^[\s.,;:!?¿¡-]+/, '').replace(/\s{2,}/g, ' ').trim();
+  return /[\p{L}\p{N}]/u.test(out) ? out : 'Espera tu OK';
+}
+
 export default function Inicio() {
   const s = useSettings();
   const r = useApi(async () => {
     const [state, agents, proposals, history] = await Promise.all([api.state(), api.agents(), api.proposals(), api.history()]);
-    return { state, agents, pending: proposals.filter(isOpen), last: history[0] };
+    const pending = proposals.filter(isOpen);
+    // La propuesta pendiente vive SOLO en la tarjeta amarilla: la actividad reciente muestra lo ya resuelto.
+    const open = new Set(pending.map((p) => p.id));
+    return { state, agents, pending, last: history.find((h) => !h.proposalId || !open.has(h.proposalId)) };
   });
   const first = (s.name || 'Camila').split(' ')[0];
 
@@ -120,7 +136,7 @@ export default function Inicio() {
                         {top.name}
                       </T>
                       <T v="s" color={c.muted} numberOfLines={1}>
-                        {top.lastMessage ?? 'Sin mensajes'}
+                        {withoutTitles(top.lastMessage, pending.filter((p) => p.agentId === top.id).map((p) => p.title)) ?? 'Sin mensajes'}
                       </T>
                     </View>
                     {pending.some((p) => p.agentId === top.id) ? <Badge label="Tu OK" kind="ask" /> : <T v="s" color={c.faint}>{whenLabel(top.lastMessageAt)}</T>}
