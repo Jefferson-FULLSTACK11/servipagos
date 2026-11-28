@@ -1,6 +1,7 @@
 import { formatCop } from '@servipagos/guardian';
 import { router } from 'expo-router';
 import { ArrowDown, Bell } from 'lucide-react-native';
+import { useState } from 'react';
 import { Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { api } from '../../api/client';
@@ -22,6 +23,33 @@ function initials(name: string) {
       .slice(0, 2)
       .map((w) => w[0]!.toUpperCase())
       .join('') || 'CR'
+  );
+}
+
+/** Dos brillos radiales suaves (verde arriba a la derecha, violeta abajo a la izquierda), medidos en px. */
+function HeroGlows() {
+  const [size, setSize] = useState<{ w: number; h: number }>();
+  return (
+    <View pointerEvents="none" style={StyleSheet.absoluteFill} onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
+      {size ? (
+        <Svg width={size.w} height={size.h}>
+          <Defs>
+            <RadialGradient id="hg" cx="0.5" cy="0.5" r="0.5">
+              <Stop offset="0" stopColor="#7DDBA8" stopOpacity={0.35} />
+              <Stop offset="0.7" stopColor="#7DDBA8" stopOpacity={0} />
+              <Stop offset="1" stopColor="#7DDBA8" stopOpacity={0} />
+            </RadialGradient>
+            <RadialGradient id="hv" cx="0.5" cy="0.5" r="0.5">
+              <Stop offset="0" stopColor="#7C66F0" stopOpacity={0.28} />
+              <Stop offset="0.7" stopColor="#7C66F0" stopOpacity={0} />
+              <Stop offset="1" stopColor="#7C66F0" stopOpacity={0} />
+            </RadialGradient>
+          </Defs>
+          <Circle cx={size.w - 50} cy={40} r={110} fill="url(#hg)" />
+          <Circle cx={60} cy={size.h + 10} r={100} fill="url(#hv)" />
+        </Svg>
+      ) : null}
+    </View>
   );
 }
 
@@ -67,20 +95,7 @@ export default function Inicio() {
           return (
             <>
               <View accessible accessibilityLabel={`Presupuesto de los agentes ${formatCop(totalCop)} pesos`} style={{ height: 278, borderRadius: 22, overflow: 'hidden', backgroundColor: '#0D5A37', padding: 22, justifyContent: 'space-between' }}>
-                <Svg style={StyleSheet.absoluteFill} width="100%" height="100%">
-                  <Defs>
-                    <RadialGradient id="hg" cx="50%" cy="50%" r="50%">
-                      <Stop offset="0" stopColor="#7DDBA8" stopOpacity={0.35} />
-                      <Stop offset="0.7" stopColor="#7DDBA8" stopOpacity={0} />
-                    </RadialGradient>
-                    <RadialGradient id="hv" cx="50%" cy="50%" r="50%">
-                      <Stop offset="0" stopColor="#7C66F0" stopOpacity={0.28} />
-                      <Stop offset="0.7" stopColor="#7C66F0" stopOpacity={0} />
-                    </RadialGradient>
-                  </Defs>
-                  <Circle cx="92%" cy="15" r="110" fill="url(#hg)" />
-                  <Circle cx="60" cy="288" r="100" fill="url(#hv)" />
-                </Svg>
+                <HeroGlows />
                 <Row>
                   <T v="s" w={600} color="#A9DCC2">
                     Presupuesto de los agentes
