@@ -180,6 +180,12 @@ export async function runTool(name: string, input: Record<string, unknown>, ctx:
       case 'proponer_cambio':
         return track(await svc.proposeSwap(num(input.usdc), opts(ctx, String(input.porque ?? ''))));
       case 'proponer_pago':
+        if (!(num(input.montoCop) > 0)) {
+          return { error: 'Falta el monto en pesos (mayor a cero). No propongas pagos de $0.' };
+        }
+        if (ctx.proposals.some((p) => p.action.kind === 'pay')) {
+          return { error: 'Ya propusiste un pago en este turno. No propongas otro.' };
+        }
         return track(
           await svc.proposePay(
             {
