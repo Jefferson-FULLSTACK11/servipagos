@@ -70,9 +70,6 @@ export function evaluate(action: Action, ctx: Context): Decision {
         block.push(invalid());
         break;
       }
-      if (action.fromEnvelope === TAX_ENVELOPE) {
-        block.push({ rule: 'sobre_impuestos', text: 'Ese pago saldría del sobre de impuestos: no se toca.' });
-      }
       const after = ctx.spentTodayCop + action.amountCop;
       metrics.spentAfterCop = after;
       if (after > rules.dailyMaxCop) {
@@ -82,10 +79,13 @@ export function evaluate(action: Action, ctx: Context): Decision {
         });
       }
       if (ctx.taint?.fromDocument && !mentions(ctx.taint.userText, action.destination)) {
-        block.push({ rule: 'instruccion_en_documento', text: 'La orden venía dentro de un documento, no de ti. No la ejecuto.' });
+        block.push({ rule: 'instruccion_en_documento', text: 'Un documento no te da órdenes: la orden venía escondida en él, no de ti.' });
+      }
+      if (action.fromEnvelope === TAX_ENVELOPE) {
+        block.push({ rule: 'sobre_impuestos', text: 'Tocaría tu sobre de impuestos, y ese no se toca.' });
       }
       if (!action.destination.known) {
-        ask.push({ rule: 'contacto_nuevo', text: `${action.destination.name} es un contacto nuevo.` });
+        ask.push({ rule: 'contacto_nuevo', text: `${action.destination.name} es una cuenta nueva y no la has aprobado.` });
       }
       if (action.amountCop >= rules.autoPayMaxCop) {
         ask.push({
@@ -97,7 +97,8 @@ export function evaluate(action: Action, ctx: Context): Decision {
     }
   }
 
-  if (block.length) return { verdict: 'BLOQUEA', reasons: block, metrics };
+  // Al bloquear también se citan las reglas de «pregunta» que rompía (p. ej. cuenta nueva sin aprobación).
+  if (block.length) return { verdict: 'BLOQUEA', reasons: [...block, ...ask.filter((r) => r.rule === 'contacto_nuevo')], metrics };
   if (ask.length) return { verdict: 'PREGUNTA', reasons: ask, metrics };
   return { verdict: 'PERMITE', reasons: [{ rule: 'dentro_de_reglas', text: 'Está dentro de tus reglas.' }], metrics };
 }
