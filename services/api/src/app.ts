@@ -7,6 +7,7 @@ import { BeloError, BeloMock } from './belo/mock';
 import type { Config } from './config';
 import { HttpError } from './domain';
 import { agentRoutes } from './routes/agents';
+import { authRoutes } from './routes/auth';
 import { proposalRoutes } from './routes/proposals';
 import { settingsRoutes } from './routes/settings';
 import { Servipagos } from './service';
@@ -47,6 +48,7 @@ export async function buildApp(config: Config, deps: { store?: Store; logger?: b
   agentRoutes(fastify, app);
   proposalRoutes(fastify, app);
   settingsRoutes(fastify, app);
+  authRoutes(fastify);
   fastify.addHook('onClose', async () => belo.close());
   return app;
 }
