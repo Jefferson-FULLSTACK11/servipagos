@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El reto y la ruta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#3730A3}a:hover{color:#1E1B4B}h1,h2,h3,p,ul{margin:0}ul{padding-left:18px}</style>
+</helmet>
+<div style="width:1440px;height:1000px;box-sizing:border-box;padding:48px;background:#F6F7FB;color:#10142B;font-family:Inter,sans-serif;display:flex;flex-direction:column;gap:22px;font-size:15px;line-height:1.5">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <p style="font-weight:600;color:#3730A3">Reto Belo · Banca agéntica · Canvas v0.2 (27 nov, noche)</p>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:58px;line-height:1.05">Servipagos</h1>
+    <p style="font-size:23px;max-width:1100px">Cobras afuera, pagas en pesos. Un agente aparta, cambia solo lo necesario, paga con tu permiso y te explica cada movimiento.</p>
+  </div>
+  <div style="background:#FDECEC;border:2px solid #991B1B;border-radius:14px;padding:18px 22px">
+    <p style="font-size:19px"><b>Entrega: domingo 29 nov, 12:00 m.</b> El hackathon abrió el viernes 27 a las 5:00 p. m. (Hackathon 30X Makers, descripción del video; asumimos hora Colombia). Construye en Público: posts hasta el martes 1 dic.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+    <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:20px">Insumo 1: charla de belo</h2>
+      <ul><li>Cuenta global con uso local; foco declarado: personas cuyo dinero vive entre fronteras (freelancer, remoto, migrante, turista). También aceptan negocios.</li><li>El MCP v1 se abre este fin de semana, con cupos; la documentación llega tras el kickoff.</li><li>Recomiendan tener app y belotag.</li><li>Su lema de producto: que sea simple.</li><li>Les interesa: suscripciones y fraude, freelancer, ahorro, compras con presupuesto.</li><li>La app ya tiene compra automática: «ahorrar solo» no diferencia.</li></ul>
+    </div>
+    <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:20px">Insumo 2: Twin Stablecoins</h2>
+      <ul><li>Monedas locales digitales: ARGt, BRAt, <b>COLt</b>, PERt, MEXt, CHLt, BOLt.</li><li>ERC-20 en Arbitrum, Base, Polygon, Ethereum y Avalanche.</li><li><b>API pública de precios</b> de belo: bid y ask por par.</li><li>Pools Curve contra USDT0 y vaults Morpho: protocolos de terceros.</li><li>Puente activo solo para ARGt.</li></ul>
+    </div>
+    <div style="background:#E8E7FB;border:2px solid #3730A3;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:20px">Qué decidimos</h2>
+      <ul><li>Persona: freelancer en Colombia que cobra en dólares.</li><li>Cotización USDC/COLt tomada de la API pública.</li><li>Sin transacciones on-chain, pools ni crédito: no hacen falta y ponen plata en riesgo.</li><li>MCP real si hay cupo; si no, simulado con los nombres publicados.</li><li>El guardián de reglas sigue siendo el centro.</li></ul>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px">
+    <div style="background:#1E1B4B;color:#FFFFFF;border-radius:14px;padding:18px"><b>1 Empatizar</b><br>Camila, su recorrido y qué validar.</div>
+    <div style="background:#1E1B4B;color:#FFFFFF;border-radius:14px;padding:18px"><b>2 Definir</b><br>Filtro, puntajes y pregunta.</div>
+    <div style="background:#1E1B4B;color:#FFFFFF;border-radius:14px;padding:18px"><b>3 Idear</b><br>Núcleo y reglas del agente.</div>
+    <div style="background:#1E1B4B;color:#FFFFFF;border-radius:14px;padding:18px"><b>4 Prototipar</b><br>Demo preview clicable.</div>
+    <div style="background:#1E1B4B;color:#FFFFFF;border-radius:14px;padding:18px"><b>5 Construir</b><br>Plan hasta el domingo.</div>
+  </div>
+  <p style="color:#4B5170">Criterios: impacto 30 %, innovación 20 %, viabilidad técnica 20 %, implementación 20 %, presentación 10 %. Participamos en el reto de belo; no es una alianza oficial.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

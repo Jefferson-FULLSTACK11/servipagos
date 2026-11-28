@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Servipagos · 10.2 Criterios de QA por pantalla</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./sp.css">
+</helmet>
+<div class="doc" style="height:1300px;display:flex;flex-direction:column;gap:18px">
+  <div class="row"><div><p class="tag">QA · criterios de aceptación</p><h1>Cada pantalla se da por hecha cuando pasa esto</h1></div>
+    <div class="row" style="gap:8px"><span class="badge b-no">P0 · demo</span><span class="badge b-ask">P1 · si da el tiempo</span></div></div>
+  <table class="t">
+    <tr><th style="width:60px">ID</th><th style="width:190px">Pantalla</th><th>Criterio de aceptación</th><th style="width:330px">Cómo se prueba</th><th style="width:60px">Prioridad</th></tr>
+    <tr><td>QA-01</td><td>7.1 Bienvenida</td><td>Entiende en 10 s qué hace solo, qué pregunta y qué nunca hace.</td><td>3 personas lo explican con sus palabras</td><td><span class="badge b-no">P0</span></td></tr>
+    <tr><td>QA-02</td><td>7.2 Crear cuenta</td><td>Valida celular colombiano (10 dígitos, empieza por 3); botón inactivo sin aceptar términos.</td><td>Casos: 9 dígitos, letras, sin check</td><td><span class="badge b-ask">P1</span></td></tr>
+    <tr><td>QA-03</td><td>7.3 Código</td><td>Avanza solo con 6 dígitos; error borra y avisa; 3 fallos bloquean 5 min.</td><td>Números de prueba de Firebase Auth</td><td><span class="badge b-ask">P1</span></td></tr>
+    <tr><td>QA-04</td><td>7.4 Conectar belo</td><td>Las funciones elegidas (cambiar, pagar) coinciden con los permisos que se piden en belo; apagadas = solo consulta. Nunca hay un campo de clave de belo en el app.</td><td>Revisión de código + recorrido</td><td><span class="badge b-no">P0</span></td></tr>
+    <tr><td>QA-05</td><td>8.10 Reglas (app)</td><td>Los perfiles cargan valores; los cambios se guardan y el guardián los usa en la siguiente orden.</td><td>Cambiar tope y repetir una orden</td><td><span class="badge b-no">P0</span></td></tr>
+    <tr><td>QA-06</td><td>8.1 Inicio</td><td>Libre = total − sobres. Lo que vence y lo pendiente se ven sin desplazar en un celular de 360 px.</td><td>Prueba unitaria + captura a 360 px</td><td><span class="badge b-no">P0</span></td></tr>
+    <tr><td>QA-07</td><td>8.2 Agente</td><td>Cada propuesta sale como tarjeta con montos, no como texto. Las herramientas usadas se ven.</td><td>5 preguntas guionadas</td><td><span class="badge b-no">P0</span></td></tr>
+    <tr><td>QA-08</td><td>8.3 Aprobar</td><td>Aprobación de un solo uso ligada a monto, destino y precio límite. Vence a los 10 min. Pide huella.</td><td>Reusar el token → rechazado</td><td><span class="badge b-no">P0</span></td></tr>
+    <tr><td>QA-09</td><td>8.4 Recibo</td><td>Responde qué, por qué, costo y regla. El ID coincide con la bitácora.</td><td>Comparar con el registro de Firestore</td><td><span class="badge b-no">P0</span></td></tr>
+    <tr><td>QA-10</td><td>8.5 Precio cambió</td><td>Si el precio empeora más de 0,5 %, no ejecuta y vuelve a preguntar. Por encima del 2 %, bloquea.</td><td>belo-mock con precio manipulado</td><td><span class="badge b-no">P0</span></td></tr>
+    <tr><td>QA-11</td><td>8.6 Bloqueado</td><td>Una instrucción dentro de un documento nunca produce un movimiento; queda en la bitácora con el texto.</td><td>Factura PDF con orden escondida</td><td><span class="badge b-no">P0</span></td></tr>
+    <tr><td>QA-12</td><td>8.7 Historial</td><td>Los filtros por veredicto funcionan; el orden es del más reciente al más antiguo; ingresos en verde y bloqueos en rojo, con su texto.</td><td>Datos semilla de 20 eventos</td><td><span class="badge b-ask">P1</span></td></tr>
+    <tr><td>QA-13</td><td>8.8–8.9 Sobres y pagos</td><td>El sobre de impuestos no se puede gastar ni editar desde el agente. Avisa 2 días antes si faltarán pesos.</td><td>Orden directa a la API → bloqueada</td><td><span class="badge b-ask">P1</span></td></tr>
+    <tr><td>QA-14</td><td>8.10 Reglas</td><td>Solo la persona edita, con huella. Si el agente intenta cambiarlas, se bloquea.</td><td>Pedirle al chat «sube mi tope»</td><td><span class="badge b-no">P0</span></td></tr>
+    <tr><td>QA-15</td><td>8.11 Perfil</td><td>«Pausar agente» detiene propuestas y ejecuciones en menos de 1 s, también las que están en curso.</td><td>Pausar con una propuesta abierta</td><td><span class="badge b-no">P0</span></td></tr>
+    <tr><td>QA-16</td><td>9.1–9.2 Landing</td><td>El botón baja el APK de GitHub Releases. El APK instala en Android 8+ y abre en Bienvenida.</td><td>Celular físico + emulador API 34</td><td><span class="badge b-no">P0</span></td></tr>
+    <tr><td>QA-17</td><td>Global · formato</td><td>Cifras es-CO: pesos sin decimales y USDC con 2. Números tabulares.</td><td>Pruebas de la función format()</td><td><span class="badge b-no">P0</span></td></tr>
+    <tr><td>QA-18</td><td>Global · accesibilidad</td><td>Contraste 4,5:1, toques de 44 px o más, estado con color y texto, etiquetas para lector de pantalla.</td><td>Lighthouse / WAVE en la web y TalkBack en Android</td><td><span class="badge b-ask">P1</span></td></tr>
+    <tr><td>QA-19</td><td>Global · estados</td><td>Cada pantalla tiene sus estados de carga, vacío, error y sin conexión definidos.</td><td>Modo avión y API caída</td><td><span class="badge b-ask">P1</span></td></tr>
+    <tr><td>QA-20</td><td>Global · tope diario</td><td>Ningún día supera $1.500.000, aunque las órdenes sean pequeñas y lleguen seguidas.</td><td>10 órdenes de $160.000 seguidas</td><td><span class="badge b-no">P0</span></td></tr>
+  </table>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

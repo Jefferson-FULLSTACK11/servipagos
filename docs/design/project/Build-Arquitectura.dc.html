@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Servipagos · 10.1 Stack, repo y GCP</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./sp.css">
+</helmet>
+<div class="doc" style="height:1000px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;align-content:start">
+  <div style="grid-column:1/-1" class="row"><div><p class="tag">Construcción · propuesta para arrancar</p><h1>Un repo, dos salidas: APK y web</h1></div>
+    <p class="muted" style="max-width:520px">Proyecto pequeño: todo escala a cero y reutiliza la organización GCP y las prácticas de Conflu, sin mezclar recursos ni la configuración de Servimax.</p></div>
+  <div class="panel stack" style="gap:10px"><h3>Repo público <span class="muted">servipagos/</span></h3>
+    <div style="font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.8;background:var(--bg);border-radius:12px;padding:12px 14px">
+      apps/mobile&nbsp;&nbsp;Expo (React Native)<br>&nbsp;&nbsp;→ APK con EAS Build + web demo<br>
+      apps/landing&nbsp;React + Vite<br>
+      packages/tokens&nbsp;sp.css → tokens.ts<br>
+      packages/guardian&nbsp;TS puro + pruebas<br>
+      services/api&nbsp;Fastify · agente<br>&nbsp;&nbsp;+ belo-mock + MCP real</div>
+    <p class="t-s muted">El guardián es código determinista, compartido por api y app (para mostrar el veredicto antes de enviar). Datos 100 % ficticios.</p></div>
+  <div class="panel stack" style="gap:8px"><h3>GCP (como en Conflu)</h3>
+    <table class="t"><tr><th>Pieza</th><th>Servicio</th></tr>
+      <tr><td>Proyecto</td><td><b>servipagos-dev</b>, nuevo, en la org de Conflu y con su cuenta de prueba; etiquetas <span class="num">app=servipagos</span></td></tr>
+      <tr><td>API + agente</td><td>Cloud Run us-east1, mín 0 · máx 2</td></tr>
+      <tr><td>Landing y web</td><td>Firebase Hosting (gratis)</td></tr>
+      <tr><td>Datos</td><td>Firestore: reglas, propuestas, bitácora</td></tr>
+      <tr><td>Ingreso</td><td>Firebase Auth por teléfono, con números de prueba</td></tr>
+      <tr><td>Secretos</td><td>Secret Manager</td></tr>
+      <tr><td>CI/CD</td><td>GitHub Actions + Workload Identity (sin llaves)</td></tr>
+      <tr><td>Costo</td><td>Presupuesto con avisos al 50, 90 y 100 %</td></tr></table></div>
+  <div class="panel stack" style="gap:10px"><h3>Decisiones que cuidan el plazo</h3>
+    <div class="li"><span class="ic ic-a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></span><p class="t-s"><b>El APK va en GitHub Releases</b>, no en un bucket: la org bloquea buckets públicos. La landing enlaza la última versión.</p></div>
+    <div class="li"><span class="ic ic-a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></span><p class="t-s"><b>El crédito de prueba no paga Claude en Vertex.</b> El agente usa la API de Anthropic con la llave en Secret Manager, o Gemini en Vertex. El proveedor se configura.</p></div>
+    <div class="li"><span class="ic ic-g"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><p class="t-s"><b>Sin Cloud SQL:</b> Firestore cabe en la capa gratis y no cobra por existir.</p></div>
+    <div class="li"><span class="ic ic-g"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><p class="t-s"><b>belo-mock primero</b>; el MCP real entra cuando haya acceso a la doc de Notion.</p></div>
+    <div class="li"><span class="ic ic-r"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><p class="t-s">Crear el proyecto y activar servicios cuesta: <b>se hace solo con tu aprobación.</b></p></div></div>
+  <div style="grid-column:1/-1" class="panel">
+    <h3>Flujo de una orden</h3>
+    <div class="row" style="gap:10px;margin-top:6px">
+      <div class="card flat stack" style="flex:1;gap:2px"><b>App Expo</b><span class="t-s muted">chat + hoja Aprobar</span></div><span class="muted"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <div class="card flat stack" style="flex:1;gap:2px;background:var(--v50);border-color:var(--v100)"><b style="color:var(--v700)">Agente (LLM)</b><span class="t-s muted">propone con herramientas</span></div><span class="muted"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <div class="card flat stack" style="flex:1.2;gap:2px;background:var(--g50);border-color:var(--g100)"><b class="money">Guardián</b><span class="t-s muted">permite · pregunta · bloquea · bitácora</span></div><span class="muted"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <div class="card flat stack" style="flex:1;gap:2px"><b>Aprobación de 1 uso</b><span class="t-s muted">monto + destino + precio límite</span></div><span class="muted"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <div class="card flat stack" style="flex:1;gap:2px"><b>belo-mock → MCP</b><span class="t-s muted">precio real de api.belo.app</span></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

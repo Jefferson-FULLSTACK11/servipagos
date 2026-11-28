@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Definir y pregunta de innovación</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#3730A3}a:hover{color:#1E1B4B}h1,h2,h3,p,ul{margin:0}ul{padding-left:18px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #D9DCEA}</style>
+</helmet>
+<div style="width:1440px;height:1000px;box-sizing:border-box;padding:48px;background:#F6F7FB;color:#10142B;font-family:Inter,sans-serif;display:flex;flex-direction:column;gap:20px;font-size:15px;line-height:1.5">
+  <h1 style="font-family:'Space Grotesk',sans-serif;font-size:40px">2 · Definir: elegir la necesidad real</h1>
+  <div style="background:#FFF4E5;border:1px solid #B45309;border-radius:14px;padding:16px 22px">
+    <p><b>Corrección frente a v0.1:</b> «plata entre varias monedas y países» está en el reto como <b>para quién es</b>. Lo tratamos como un puntaje más y debía ser un <b>filtro</b>. La charla de belo lo refuerza.</p>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:14px;padding:16px 22px">
+    <table>
+      <thead><tr><th>Problema candidato</th><th>¿Pasa el filtro?</th><th>Evidencia 30 %</th><th>Encaje 25 %</th><th>Demo 20 %</th><th>Diferencia 15 %</th><th>Acceso 10 %</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr style="background:#E8E7FB;font-weight:600"><td>F. Cobra afuera y la plata de sus pagos en pesos se confunde con la disponible</td><td>Sí</td><td>3</td><td>5</td><td>4</td><td>3</td><td>2</td><td>3,60</td></tr>
+        <tr><td>B. Freelancer: cobrar y convertir (idea sugerida)</td><td>Sí</td><td>3</td><td>5</td><td>4</td><td>2</td><td>2</td><td>3,45</td></tr>
+        <tr><td>A. Tienda: la plata del proveedor se gasta antes</td><td>No: una sola moneda</td><td>5</td><td>2</td><td>4</td><td>5</td><td>5</td><td>4,05</td></tr>
+        <tr><td>C. Suscripciones y cobros raros</td><td>Parcial</td><td>3</td><td>3</td><td>5</td><td>2</td><td>3</td><td>3,25</td></tr>
+        <tr><td>D. Ahorro automático</td><td>Parcial</td><td>2</td><td>3</td><td>4</td><td>1</td><td>3</td><td>2,60</td></tr>
+        <tr><td>E. Compras con presupuesto</td><td>Parcial</td><td>2</td><td>3</td><td>2</td><td>3</td><td>3</td><td>2,50</td></tr>
+      </tbody>
+    </table>
+    <p style="padding-top:10px;color:#4B5170">Juicio preliminar. A puntúa más, pero no pasa el filtro. F combina B con la causa raíz de A; su ventaja sobre B es pequeña y depende de ejecutar bien las reglas.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+    <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:20px">Punto de vista (POV)</h2>
+      <p style="font-size:19px"><b>Camila</b>, que cobra en dólares y vive en pesos, necesita <b>llegar a cada vencimiento con los pesos listos y los impuestos intactos</b>, porque <b>al ver un solo saldo gasta plata que ya estaba comprometida</b>.</p>
+      <p><b>Causa raíz (hipótesis):</b> la obligación futura no está separada de la plata disponible hoy, y además está en otra moneda.</p>
+    </div>
+    <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:20px">Competimos donde otros llegarán</h2>
+      <p>El freelancer es idea sugerida: muchos pueden tomarla. Nuestra diferencia <b>no es el caso, es el control</b>:</p>
+      <ul><li>Reglas que el modelo no puede cambiar ni saltarse.</li><li>El costo del cambio, en pesos, antes de aprobar.</li><li>Una aprobación atada a montos, destinatario y precio límite.</li><li>Pruebas de ataque en vivo.</li></ul>
+    </div>
+  </div>
+  <div style="background:#1E1B4B;color:#FFFFFF;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px">
+    <p style="font-weight:600">Pregunta de innovación</p>
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:29px;line-height:1.25">¿Cómo podríamos lograr que quien cobra en otra moneda llegue a cada pago local con la plata lista, delegando en un agente de IA sin perder nunca el control de su dinero?</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+    <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:14px;padding:16px"><b>Éxito 1</b><br>Cobro, cambio y pago de punta a punta, sin duplicados.</div>
+    <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:14px;padding:16px"><b>Éxito 2</b><br>0 operaciones fuera de reglas en las pruebas de ataque.</div>
+    <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:14px;padding:16px"><b>Éxito 3</b><br>Quien prueba explica qué aprobó y cuánto cuesta.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

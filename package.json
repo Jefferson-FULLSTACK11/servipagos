@@ -1,0 +1,9 @@
+{
+  "name": "servipagos",
+  "private": true,
+  "workspaces": ["packages/*", "services/*", "apps/*"],
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "api": "npm run dev -w services/api"
+  }
+}

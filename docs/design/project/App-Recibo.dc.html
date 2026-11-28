@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Servipagos · 8.4 Recibo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./sp.css">
+</helmet>
+<div class="ph">
+  <div class="sb"><span class="num">9:41</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b></b></i></div>
+  <div class="body" style="gap:16px">
+    <div class="topbar"><span style="width:44px"></span><span class="t-s muted">Comprobante</span><span class="iconbtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span></div>
+    <div style="width:84px;height:84px;border-radius:50%;background:var(--g600);color:#fff;display:flex;align-items:center;justify-content:center;align-self:center;box-shadow:0 0 0 12px var(--g100)"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+    <div class="stack" style="text-align:center;gap:4px"><p class="muted">Pagaste tu arriendo</p><p class="t-xl num">$1.400.000</p><span class="badge b-ok" style="align-self:center">Hecho · 7:52 p. m.</span></div>
+    <div class="card stack" style="gap:10px">
+      <div class="row t-s"><span class="muted">Qué hice</span><span style="text-align:right">Cambié 363,47 USDC y pagué</span></div><div class="hr"></div>
+      <div class="row t-s"><span class="muted">Por qué</span><span style="text-align:right">Vencía mañana y faltaban pesos</span></div><div class="hr"></div>
+      <div class="row t-s"><span class="muted">Costo</span><b class="num">$16.150 · 1,28 %</b></div><div class="hr"></div>
+      <div class="row t-s"><span class="muted">Regla</span><span style="text-align:right">Pasaba tus límites · lo aprobaste</span></div><div class="hr"></div>
+      <div class="row t-s"><span class="muted">Operación</span><span class="num muted">SP-2611-0042</span></div>
+    </div>
+    <div class="row" style="gap:8px"><div class="env" style="background:var(--g50)"><span class="t-s muted">Libre</span><b class="num money">696,53 USDC</b></div><div class="env" style="background:var(--white);border:1px solid var(--line)"><span class="t-s muted">Impuestos</span><b class="num">180,00 USDC</b></div></div>
+    <div class="stack" style="margin-top:auto"><a class="btn btn-p" href="App-Inicio.dc.html">Listo</a><a class="btn btn-g" href="App-Historial.dc.html">Ver en historial</a></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

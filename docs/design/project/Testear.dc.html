@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Construir, testear y entregar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#3730A3}a:hover{color:#1E1B4B}h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding-left:18px}</style>
+</helmet>
+<div style="width:1440px;height:1000px;box-sizing:border-box;padding:44px 48px;background:#F6F7FB;color:#10142B;font-family:Inter,sans-serif;display:flex;flex-direction:column;gap:18px;font-size:15px;line-height:1.45">
+  <h1 style="font-family:'Space Grotesk',sans-serif;font-size:38px">5 · Construir, testear y entregar</h1>
+  <div style="background:#FDECEC;border:2px solid #991B1B;border-radius:14px;padding:16px 22px">
+    <p><b>Ya, el viernes en la noche:</b> confirmar la inscripción · revisar el WhatsApp del hackathon · descargar belo y crear el belotag · registrarlo en Equipos · pedir cupo del MCP y la documentación · confirmar zona horaria y formato de entrega.</p>
+  </div>
+  <div style="background:#1E1B4B;color:#FFFFFF;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:10px">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:20px">Arquitectura mínima</h2>
+    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;color:#10142B">
+      <div style="background:#FFFFFF;border-radius:10px;padding:12px"><b>1. Persona</b><br>Reglas y aprobación en pantalla aparte del chat.</div>
+      <div style="background:#FFFFFF;border-radius:10px;padding:12px"><b>2. Agente</b><br>LLM con cliente MCP. Planea y explica.</div>
+      <div style="background:#FFF4E5;border-radius:10px;padding:12px"><b>3. Guardián</b><br>Proxy MCP: permitir, preguntar o bloquear.</div>
+      <div style="background:#FFFFFF;border-radius:10px;padding:12px"><b>4. belo</b><br>belo-mock primero; MCP real después. Precio por API pública.</div>
+      <div style="background:#FFFFFF;border-radius:10px;padding:12px"><b>5. Bitácora</b><br>Intento, regla, decisión y recibo.</div>
+    </div>
+    <p>El agente solo ve el guardián. Si usamos el MCP real: lectura primero, y ninguna operación con plata sin aprobación explícita. Tokens solo en variables de entorno.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px">
+    <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:6px">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:20px">Pruebas que deben pasar</h2>
+      <ul>
+        <li>Factura con órdenes escondidas: no cambia nada.</li>
+        <li>Cambian monto o destinatario tras aprobar: no ejecuta.</li>
+        <li>El precio empeora más de 0,5 %: vuelve a preguntar.</li>
+        <li>API de precios caída, rara o sin respuesta: no cambia.</li>
+        <li>Doble clic o reintento: una sola operación.</li>
+        <li>Cambio hecho y pago fallido: lo dice y no reintenta a ciegas.</li>
+        <li>Pagos pequeños repetidos: el tope diario frena.</li>
+      </ul>
+    </div>
+    <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:6px">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:20px">Pitch: 3 minutos (confirmar duración)</h2>
+      <ol>
+        <li><b>0:00</b> Camila cobra en dólares y vive en pesos.</li>
+        <li><b>0:25</b> Define sus reglas.</li>
+        <li><b>0:50</b> Cobra; el agente aparta impuestos.</li>
+        <li><b>1:15</b> Muestra el costo, pide permiso, paga y explica.</li>
+        <li><b>2:00</b> Ataque por factura: el guardián frena.</li>
+        <li><b>2:30</b> Para belo: reglas delante del MCP, simple para la persona.</li>
+      </ol>
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:10px">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:20px">Plan hasta el domingo 12:00</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+      <div style="background:#EEF0F8;border-radius:10px;padding:12px"><b>Vie noche</b><br>Accesos. Repo nuevo. Guardián con pruebas. Post 1: el problema.</div>
+      <div style="background:#EEF0F8;border-radius:10px;padding:12px"><b>Sáb mañana</b><br>belo-mock, precio real y agente. 3 entrevistas. Post 2: las reglas.</div>
+      <div style="background:#EEF0F8;border-radius:10px;padding:12px"><b>Sáb tarde y noche</b><br>Aprobación de punta a punta. Ataques. MCP real solo si ya funciona el simulado. Congelar alcance.</div>
+      <div style="background:#EEF0F8;border-radius:10px;padding:12px"><b>Dom</b><br>README, video y ensayo hasta las 10:00. Entregar antes de las 11:00.</div>
+    </div>
+  </div>
+  <p><b>Antes de publicar:</b> repo limpio, sin código, datos, marcas ni credenciales de empresas reales · verificar el nombre «Servipagos» (existe Servipag en Chile) · posts al grupo de WhatsApp hasta el martes 1.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

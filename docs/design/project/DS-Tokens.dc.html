@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Servipagos · 6.1 Tokens: color, tipo y espacio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./sp.css">
+</helmet>
+<div class="doc" style="height:1000px;display:flex;flex-direction:column;gap:26px">
+  <div class="row" style="align-items:flex-end">
+    <div><p class="tag">Sistema de diseño · nivel 0 · tokens</p><h1>El color dice qué pasa con tu plata</h1></div>
+    <p class="muted" style="max-width:460px">Una sola fuente (<b>sp.css</b> → <b>tokens.ts</b>) para la web en React y el app en React Native. Ningún color se usa sin su texto: el estado siempre se lee también en palabras.</p>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="panel stack"><h3 class="money">Verde · dinero tuyo y éxito</h3>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:6px">
+        <div class="sw" style="background:#073B26;color:#fff">900</div><div class="sw" style="background:#0B6B3F;color:#fff">700</div><div class="sw" style="background:#0E8A4F;color:#fff">600</div><div class="sw" style="background:#16A862;color:#fff">500</div>
+        <div class="sw" style="background:#7DDBA8">300</div><div class="sw" style="background:#D6F5E3">100</div><div class="sw" style="background:#EEFBF3;border:1px solid var(--line)">50</div><div></div></div>
+      <p class="t-s muted">Saldos, ingresos, botón principal, «hecho». 600 sobre blanco: 4,6:1.</p></div>
+    <div class="panel stack"><h3 class="alert">Rojo · atención clave</h3>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:6px">
+        <div class="sw" style="background:#B42330;color:#fff">700</div><div class="sw" style="background:#D63B47;color:#fff">600</div><div class="sw" style="background:#E5545F;color:#fff">500</div><div class="sw" style="background:#FBDDE0">100</div>
+        <div class="sw" style="background:#FEF1F2;border:1px solid var(--line)">50</div></div>
+      <p class="t-s muted">Solo para lo que no se puede ignorar: vence, bloqueado, irreversible, pausar agente. Nunca decorativo.</p></div>
+    <div class="panel stack"><h3 style="color:var(--a800)">Ámbar · te pregunta</h3>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:6px">
+        <div class="sw" style="background:#8A5300;color:#fff">800</div><div class="sw" style="background:#F2A93B">500</div><div class="sw" style="background:#FDE7C2">100</div><div class="sw" style="background:#FFF6E6;border:1px solid var(--line)">50</div></div>
+      <p class="t-s muted">Decisiones pendientes y precio que se movió. Es la pausa, no el error.</p>
+      <h3 style="color:var(--v700);margin-top:6px">Violeta · el agente (IA)</h3>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:6px">
+        <div class="sw" style="background:#5B3FD1;color:#fff">700</div><div class="sw" style="background:#7C66F0;color:#fff">500</div><div class="sw" style="background:#E2DCFD">100</div><div class="sw" style="background:#F3F0FF;border:1px solid var(--line)">50</div></div>
+      <p class="t-s muted">Todo lo que dice o propone el agente. Así se distingue de lo que ya pasó.</p></div>
+    <div class="panel stack"><h3>Neutros · bosque</h3>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:6px">
+        <div class="sw" style="background:#0B1F17;color:#fff">ink</div><div class="sw" style="background:#13201B;color:#fff">text</div><div class="sw" style="background:#55655E;color:#fff">muted</div><div class="sw" style="background:#8A9892;color:#fff">faint</div>
+        <div class="sw" style="background:#E2E8E4">line</div><div class="sw" style="background:#F4F7F5;border:1px solid var(--line)">bg</div><div class="sw" style="background:#fff;border:1px solid var(--line)">white</div></div>
+      <p class="t-s muted">Fondo gris verdoso, no blanco puro: descansa la vista y hace resaltar las tarjetas.</p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.3fr 1fr 1fr">
+    <div class="panel stack" style="gap:10px"><h3>Tipografía</h3>
+      <div class="row"><span class="t-xl">1.060,00 USDC</span><span class="t-s muted">Display 34 · Space Grotesk 700 · montos héroe</span></div>
+      <div class="row"><span class="t-l">Cambiar y pagar</span><span class="t-s muted">Título 26 · pantallas</span></div>
+      <div class="row"><span class="t-m">Tus sobres</span><span class="t-s muted">Sección 19</span></div>
+      <div class="row"><span>Te quedan libres 696,53 USDC.</span><span class="t-s muted">Cuerpo 15 · Inter</span></div>
+      <div class="row"><span class="t-s">Vence mañana, 28 nov.</span><span class="t-s muted">Apoyo 13</span></div>
+      <div class="row"><span class="t-xs">Necesita tu OK</span><span class="t-s muted">Etiqueta 11 · mayúsculas</span></div>
+      <p class="t-s muted">Cifras siempre con números tabulares, formato es-CO: puntos de miles y coma decimal. USDC con 2 decimales; pesos sin decimales.</p></div>
+    <div class="panel stack"><h3>Espacio · radio · sombra</h3>
+      <div class="row" style="justify-content:flex-start;align-items:flex-end;gap:10px">
+        <div style="width:4px;height:4px;background:var(--g500)"></div><div style="width:8px;height:8px;background:var(--g500)"></div><div style="width:12px;height:12px;background:var(--g500)"></div><div style="width:16px;height:16px;background:var(--g500)"></div><div style="width:24px;height:24px;background:var(--g500)"></div><div style="width:32px;height:32px;background:var(--g500)"></div></div>
+      <p class="t-s muted">Escala de 4 px: 4 · 8 · 12 · 16 · 20 · 24 · 32. Margen de pantalla 20.</p>
+      <div class="row" style="justify-content:flex-start;gap:10px">
+        <div style="width:48px;height:48px;border:2px solid var(--g600);border-radius:10px"></div><div style="width:48px;height:48px;border:2px solid var(--g600);border-radius:14px"></div><div style="width:48px;height:48px;border:2px solid var(--g600);border-radius:20px"></div><div style="width:48px;height:48px;border:2px solid var(--g600);border-radius:28px"></div></div>
+      <p class="t-s muted">Radios 10 · 14 · 20 · 28 (hoja inferior). Sombra suave sh1 en tarjetas; sh2 solo en hojas y modales.</p></div>
+    <div class="panel stack"><h3>Reglas de accesibilidad</h3>
+      <div class="li"><span class="ic ic-g"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="t-s">Texto 4,5:1 mínimo; montos grandes 3:1.</span></div>
+      <div class="li"><span class="ic ic-g"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="t-s">Toques de 44 px como mínimo; botones principales de 52 px en la zona del pulgar.</span></div>
+      <div class="li"><span class="ic ic-g"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="t-s">Color + palabra + icono en cada estado (daltonismo: probar con Color Oracle).</span></div>
+      <div class="li"><span class="ic ic-g"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="t-s">Lectores de pantalla: el monto se lee completo («mil sesenta dólares digitales»).</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

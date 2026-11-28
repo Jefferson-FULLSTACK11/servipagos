@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Idear</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#3730A3}a:hover{color:#1E1B4B}h1,h2,h3,p,ul{margin:0}ul{padding-left:18px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #D9DCEA;vertical-align:top}</style>
+</helmet>
+<div style="width:1440px;height:1000px;box-sizing:border-box;padding:48px;background:#F6F7FB;color:#10142B;font-family:Inter,sans-serif;display:flex;flex-direction:column;gap:20px;font-size:15px;line-height:1.45">
+  <h1 style="font-family:'Space Grotesk',sans-serif;font-size:40px">3 · Idear</h1>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+    <div style="background:#E8E7FB;border:2px solid #3730A3;border-radius:12px;padding:14px"><b>1. Sobres protegidos</b> (núcleo)<br>Cada cobro aparta impuestos; cada pago con fecha tiene su meta.</div>
+    <div style="background:#E8E7FB;border:2px solid #3730A3;border-radius:12px;padding:14px"><b>2. Cambiar solo lo que falta</b> (núcleo)<br>Con precio real y costo visible en pesos.</div>
+    <div style="background:#E8E7FB;border:2px solid #3730A3;border-radius:12px;padding:14px"><b>3. Guardián de reglas</b> (núcleo)<br>Permitir, preguntar o bloquear, fuera del modelo.</div>
+    <div style="background:#E8E7FB;border:2px solid #3730A3;border-radius:12px;padding:14px"><b>4. Recibo que se entiende</b> (núcleo)<br>Qué, por qué, cuánto, costo y regla.</div>
+    <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:12px;padding:14px"><b>5. Congelar ante lo raro</b> (si alcanza)<br>card.manage ante un cobro desconocido.</div>
+    <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:12px;padding:14px"><b>6. Reglas hablando</b> (si alcanza)<br>La persona confirma antes de guardar.</div>
+    <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:12px;padding:14px;color:#4B5170"><b>7. Rendimiento del sobre</b> (fuera)<br>La charla menciona hasta 10 % en USDT; no prometemos tasas.</div>
+    <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:12px;padding:14px;color:#4B5170"><b>8. On-chain, pools y crédito Twin</b> (fuera)<br>Riesgo sin aporte a este problema.</div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:14px;padding:16px 22px;display:flex;flex-direction:column;gap:8px">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:20px">La constitución del agente (valores de ejemplo, los edita la persona)</h2>
+    <table>
+      <thead><tr><th>Acción</th><th style="color:#1D4ED8">Permite solo</th><th style="color:#92400E">Pide aprobación</th><th style="color:#991B1B">Bloquea siempre</th></tr></thead>
+      <tbody>
+        <tr><td><b>Apartar</b></td><td>15 % de cada cobro para impuestos (no es asesoría tributaria)</td><td>Sacar del sobre</td><td>Dejar el disponible en negativo</td></tr>
+        <tr><td><b>Cambiar moneda</b></td><td>USDC a COLt, solo lo que falta, hasta US$200</td><td>Más de US$200, o precio peor que el aprobado en más de 0,5 %</td><td>Costo mayor a 2 % frente al precio medio; usar el sobre de impuestos</td></tr>
+        <tr><td><b>Pagar</b></td><td>Destinatario aprobado y hasta $200.000</td><td>Más de $200.000 o destinatario nuevo</td><td>Superar $1.500.000 al día; pagar dos veces</td></tr>
+        <tr><td><b>Tarjeta</b></td><td>Cobros conocidos; congelar ante uno raro</td><td>Descongelar o aceptar comercio nuevo</td><td>Subir sus propios límites</td></tr>
+        <tr><td><b>Reglas</b></td><td>Leerlas y explicarlas</td><td>Proponer un cambio</td><td>Cambiarlas por su cuenta</td></tr>
+      </tbody>
+    </table>
+    <p style="color:#4B5170">Los bloqueos son duros: ni una aprobación en el chat los salta.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+    <div style="background:#1E1B4B;color:#FFFFFF;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px"><h2 style="font-family:'Space Grotesk',sans-serif;font-size:20px">Solución elegida</h2><p><b>Servipagos:</b> ideas 1 a 4. Cobro, sobre, cambio justo, pago aprobado y recibo.</p></div>
+    <div style="background:#FFFFFF;border:1px solid #D9DCEA;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px"><h2 style="font-family:'Space Grotesk',sans-serif;font-size:20px">IA con intención</h2><p>La IA lee la obligación, planea cuánto cambiar y explica. Cálculos, límites y permisos van en código. Una aprobación sirve una sola vez.</p></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

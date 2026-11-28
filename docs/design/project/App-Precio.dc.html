@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Servipagos · 8.5 El precio cambió</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./sp.css">
+</helmet>
+<div class="ph">
+  <div class="sb"><span class="num">9:41</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b></b></i></div>
+  <div class="body" style="gap:16px">
+    <div class="topbar"><a class="iconbtn" href="App-Agente.dc.html" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><span></span><span style="width:44px"></span></div>
+    <div style="width:72px;height:72px;border-radius:22px;background:var(--a100);color:var(--a800);display:flex;align-items:center;justify-content:center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></div>
+    <div class="stack"><span class="badge b-ask" style="align-self:flex-start">No ejecuté nada</span><h1 class="t-l">El precio se movió mientras decidías</h1></div>
+    <div class="card stack" style="gap:10px">
+      <div class="row"><span class="muted">Aprobaste a</span><b class="num">3.439,10</b></div>
+      <div class="row"><span class="muted">Ahora está en</span><b class="num alert">3.410,20 · −0,84 %</b></div>
+      <div class="hr"></div>
+      <div class="row"><span>Tendrías que vender</span><b class="num">366,55 USDC</b></div>
+      <div class="row"><span>El cambio costaría</span><b class="num">$26.700 · 1,89 %</b></div>
+    </div>
+    <div class="card ai row" style="gap:10px;justify-content:flex-start;align-items:flex-start"><span class="av ai-av" style="width:32px;height:32px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><p class="t-s">Tu regla dice que si empeora más de 0,5 % te vuelvo a preguntar. Sigue por debajo de tu tope de 2 %.</p></div>
+    <div class="stack" style="margin-top:auto"><a class="btn btn-p" href="App-Recibo.dc.html">Aprobar con el precio nuevo</a><a class="btn btn-s" href="App-Inicio.dc.html">Esperar y avisarme</a></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

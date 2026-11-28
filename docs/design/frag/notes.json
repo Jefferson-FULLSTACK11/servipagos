@@ -1,0 +1,10 @@
+{
+"t6":{"x":0,"y":2240,"text":"6 · Sistema de diseño atómico","kind":"title1","maxW":4480},
+"t7":{"x":0,"y":3640,"text":"7 · Onboarding e ingreso (7 pantallas)","kind":"title1","maxW":3210},
+"n7":{"x":3290,"y":3900,"w":390,"size":"s","fill":"green","text":"Sigue el reto de onboarding de UX Tools para apps de pagos: cuenta, permisos, conectar la billetera y entender costos y reglas. Meta: llegar a «Listo» en menos de 3 min. Play: empieza en 7.1."},
+"t8":{"x":0,"y":4960,"text":"8 · App: operación diaria (11 pantallas)","kind":"title1","maxW":5090},
+"n8":{"x":5170,"y":5220,"w":390,"size":"s","fill":"red","text":"Rojo solo para atención: vence, bloqueado, pausar. Verde = tu plata y lo hecho. Ámbar = te pregunta. Violeta = lo dice el agente. Flujo de demo: 8.1 → 8.2 → 8.3 → 8.4; trampa: 8.7 → 8.6; precio: 8.7 → 8.5."},
+"t9":{"x":0,"y":6280,"text":"9 · Landing con descarga del APK","kind":"title1","maxW":1910},
+"t10":{"x":2000,"y":6280,"text":"10 · Construcción: stack, GCP y QA","kind":"title1","maxW":1440},
+"n9":{"x":1520,"y":7420,"w":390,"size":"s","fill":"orange","text":"La landing enlaza el APK de GitHub Releases (la org de GCP bloquea buckets públicos). El QR y el tamaño son de muestra."}
+}

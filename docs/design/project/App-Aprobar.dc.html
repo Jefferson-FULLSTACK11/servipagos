@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Servipagos · 8.3 Aprobar (hoja inferior)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./sp.css">
+</helmet>
+<div class="ph">
+  <div class="sb"><span class="num">9:41</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b></b></i></div>
+  <div class="body" style="gap:10px;opacity:.9"><div class="msg ai">Tienes $150.000 en pesos; faltan $1.250.000…</div><div class="msg me">¿Me alcanza para el arriendo?</div></div>
+  <div class="scrim"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="row"><span class="badge b-ask">Necesita tu aprobación</span><a class="iconbtn" href="App-Agente.dc.html" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a></div>
+    <h1 class="t-l">Cambiar y pagar el arriendo</h1>
+    <div class="stack" style="gap:12px">
+      <div class="step"><b>1</b><div style="flex:1"><div class="row"><span>Vendes</span><b class="num" style="white-space:nowrap">363,47 USDC</b></div><div class="row t-s muted"><span>Recibes cerca de</span><span class="num">$1.250.010</span></div></div></div>
+      <div class="step"><b>2</b><div style="flex:1"><div class="row"><span>Pagas el arriendo</span><b class="num" style="white-space:nowrap">$1.400.000</b></div><div class="t-s muted">A Inmobiliaria Prado</div><div class="row t-s muted"><span>Cuenta guardada · 3er pago</span><span class="money"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg> conocida</span></div></div></div>
+    </div>
+    <div class="card flat stack" style="gap:6px;background:var(--bg);border:0">
+      <div class="row"><span>Te cuesta</span><b class="num">$16.150 · 1,28 %</b></div>
+      <div class="row"><span>Impuestos</span><b class="money">Intactos · 180 USDC</b></div>
+      <div class="row"><span>Te quedan libres</span><b class="num">696,53 USDC</b></div>
+    </div>
+    <div class="card warn t-s stack" style="gap:4px;box-shadow:none"><p><b>¿Por qué te pregunto?</b> Pasa de tu tope de $200.000.</p><p class="muted">Precio límite 3.421,90 (−0,5 %): si empeora, no ejecuto. Sirve una sola vez.</p></div>
+    <a class="slide" href="App-Recibo.dc.html"><span class="k" style="color:#fff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v5"/><path d="M8.5 15V10a3.5 3.5 0 0 1 7 0v2"/><path d="M5.5 13v-3a6.5 6.5 0 0 1 13 0v4"/><path d="M15.5 16c0 2-.5 3.5-1.5 5M8.5 18c0 1-.3 2-.8 3"/></svg></span><span>Desliza para aprobar</span></a>
+    <a class="btn btn-g" href="App-Agente.dc.html" style="min-height:44px">No, gracias</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

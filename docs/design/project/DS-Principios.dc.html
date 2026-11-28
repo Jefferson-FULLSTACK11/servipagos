@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Servipagos · 6.3 Principios UX y arquitectura de información</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./sp.css">
+</helmet>
+<div class="doc" style="height:1000px;display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-content:start">
+  <div style="grid-column:1/-1"><p class="tag">Cómo decidimos · lo aprendido de UX Tools (Entender → Idear → Probar → Implementar)</p><h1>Ocho reglas que cada pantalla debe cumplir</h1></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px">
+    <div class="panel"><h3>1 · Estado siempre visible</h3><p class="t-s muted">Qué hizo, qué espera y qué frenó el agente se ve en Inicio sin buscarlo.</p></div>
+    <div class="panel"><h3>2 · Una decisión por pantalla</h3><p class="t-s muted">Máximo dos botones (ley de Hick). El principal, verde y abajo.</p></div>
+    <div class="panel"><h3>3 · El dinero en pesos antes de decidir</h3><p class="t-s muted">Costo del cambio en $ y %, nunca solo la tasa.</p></div>
+    <div class="panel"><h3>4 · Prevenir antes que corregir</h3><p class="t-s muted">Deslizar para aprobar, precio límite y aprobación de un solo uso.</p></div>
+    <div class="panel"><h3>5 · Control y salida</h3><p class="t-s muted">«Ahora no» siempre visible; botón «Pausar agente» a dos toques.</p></div>
+    <div class="panel"><h3>6 · Reconocer, no recordar</h3><p class="t-s muted">Chips de sugerencia en el chat; reglas con valores a la vista.</p></div>
+    <div class="panel"><h3>7 · Revelar de a poco</h3><p class="t-s muted">Primero el resumen; el detalle técnico (herramientas MCP) se despliega.</p></div>
+    <div class="panel"><h3>8 · Pulgar primero</h3><p class="t-s muted">Acciones en el tercio inferior, objetivos de 44–52 px (ley de Fitts).</p></div>
+    <div class="panel" style="grid-column:1/-1;background:var(--g50);border-color:var(--g100)"><h3 class="money">Onboarding, según el reto de UX Tools para apps de pagos</h3>
+      <p class="t-s">Cuenta (7.2–7.3) → conectar belo y elegir qué hace el agente (7.4) → ver el perfil de reglas y ajustarlo después (7.5 y 8.10). Métrica de éxito: llegar a «Listo» en menos de 3 minutos y explicar con sus palabras qué hace solo el agente.</p></div>
+  </div>
+  <div class="panel stack" style="gap:14px"><h3>Mapa del app (arquitectura de información)</h3>
+    <div style="font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.75;background:var(--bg);border-radius:12px;padding:14px 16px">
+      Bienvenida → Crear cuenta → Código<br>
+      &nbsp;&nbsp;→ Conectar belo y elegir funciones → Listo<br>
+      <b>Pestañas</b><br>
+      ├─ Inicio · saldo libre, sobres, pendiente, actividad<br>
+      │&nbsp;&nbsp;&nbsp;├─ Sobres · Pagos programados<br>
+      │&nbsp;&nbsp;&nbsp;└─ Notificaciones<br>
+      ├─ Historial · filtros por veredicto → detalle / recibo<br>
+      ├─ <span style="color:var(--v700)"><b>Agente</b></span> · chat → hoja «Aprobar»<br>
+      │&nbsp;&nbsp;&nbsp;├─ Recibo · Precio cambió · Bloqueado<br>
+      ├─ Reglas · hace solo / pregunta / nunca<br>
+      └─ Perfil · pausar agente, conexión belo, huella, bitácora
+    </div>
+    <h3>Flujo principal (demo de 3 minutos)</h3>
+    <div class="row t-s" style="flex-wrap:wrap;justify-content:flex-start;gap:6px">
+      <span class="badge b-ok">Llega pago</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="badge b-ok">Aparta 15 %</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="badge b-ai">Propone</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="badge b-ask">Aprobación</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="badge b-ok">Paga</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="badge b-no">Frena la trampa</span></div>
+    <p class="t-s muted">Inspiración visual: los kits de chat IA (burbujas, chips de sugerencia, caja de texto fija abajo), adaptados a dinero: cada propuesta del agente es una tarjeta con montos, no un párrafo.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>
