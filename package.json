@@ -1,9 +1,17 @@
 {
   "name": "servipagos",
   "private": true,
-  "workspaces": ["packages/*", "services/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
   "scripts": {
     "test": "npm test --workspaces --if-present",
     "api": "npm run dev -w services/api"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
   }
 }

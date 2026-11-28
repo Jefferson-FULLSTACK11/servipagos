@@ -1,0 +1,81 @@
+import { useState, type ReactNode } from 'react';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
+import { c } from '../theme';
+import { T } from './ui';
+
+let gid = 0;
+
+/** Degradado lineal de fondo (sp.css usa linear-gradient en hero, logo y avatar del agente). */
+export function Gradient({
+  from,
+  to,
+  angle = 135,
+  radius = 0,
+  style,
+  children,
+  glow,
+}: {
+  from: string;
+  to: string;
+  angle?: number;
+  radius?: number;
+  style?: StyleProp<ViewStyle>;
+  children?: ReactNode;
+  /** Brillo radial verde arriba a la derecha (pantalla de bienvenida). */
+  glow?: boolean;
+}) {
+  const [id] = useState(() => `g${++gid}`);
+  const [size, setSize] = useState<{ w: number; h: number }>();
+  const a = ((angle - 90) * Math.PI) / 180;
+  const x1 = 0.5 - Math.cos(a) / 2;
+  const y1 = 0.5 - Math.sin(a) / 2;
+  return (
+    <View
+      style={[{ borderRadius: radius, overflow: 'hidden', backgroundColor: to }, style]}
+      onLayout={(e) => {
+        const { width: w, height: h } = e.nativeEvent.layout;
+        if (!size || Math.abs(size.w - w) > 0.5 || Math.abs(size.h - h) > 0.5) setSize({ w, h });
+      }}
+    >
+      {size ? (
+      <Svg style={StyleSheet.absoluteFill} width={size.w} height={size.h}>
+        <Defs>
+          <LinearGradient id={id} x1={x1} y1={y1} x2={1 - x1} y2={1 - y1}>
+            <Stop offset="0" stopColor={from} />
+            <Stop offset="1" stopColor={to} />
+          </LinearGradient>
+          {glow ? (
+            <RadialGradient id={`${id}r`} cx="0.8" cy="0.1" rx="0.9" ry="0.55">
+              <Stop offset="0" stopColor={c.g500} stopOpacity={0.35} />
+              <Stop offset="1" stopColor={c.g500} stopOpacity={0} />
+            </RadialGradient>
+          ) : null}
+        </Defs>
+        <Rect x="0" y="0" width={size.w} height={size.h} fill={`url(#${id})`} />
+        {glow ? <Rect x="0" y="0" width={size.w} height={size.h} fill={`url(#${id}r)`} /> : null}
+      </Svg>
+      ) : null}
+      {children}
+    </View>
+  );
+}
+
+export function Logo({ size = 40 }: { size?: number }) {
+  return (
+    <Gradient from={c.g500} to={c.g900} angle={140} radius={size * 0.3} style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+      <T v="m" color="#fff" style={{ fontSize: size * 0.5, lineHeight: size * 0.62 }}>
+        S
+      </T>
+    </Gradient>
+  );
+}
+
+/** Avatar del agente: degradado violeta → verde con su emoji. */
+export function AgentAvatar({ emoji, size = 44 }: { emoji?: string; size?: number }) {
+  return (
+    <Gradient from={c.v500} to={c.g500} radius={size / 2} style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+      <T style={{ fontSize: size * 0.45, lineHeight: size * 0.6 }}>{emoji || '✨'}</T>
+    </Gradient>
+  );
+}

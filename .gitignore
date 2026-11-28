@@ -10,3 +10,11 @@ web-build/
 *.apk
 *.aab
 service-account*.json
+
+# App móvil: nativo generado, firmas y binarios
+android/
+ios/
+*.keystore
+*.jks
+*.apk
+apps/mobile/dist/
