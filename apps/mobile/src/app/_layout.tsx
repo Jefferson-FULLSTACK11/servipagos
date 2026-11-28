@@ -8,6 +8,8 @@ import { WifiOff } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { GooglePicker } from '../components/GooglePicker';
+import { LockGate } from '../components/LockGate';
 import { T } from '../components/ui';
 import { useOffline } from '../hooks/useApi';
 import { loadSettings } from '../store/settings';
@@ -63,6 +65,8 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
       </Stack>
       <OfflineBanner />
+      <LockGate />
+      <GooglePicker />
     </SafeAreaProvider>
   );
 }

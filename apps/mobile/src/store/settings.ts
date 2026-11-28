@@ -6,7 +6,15 @@ export const DEFAULT_API_URL = process.env.EXPO_PUBLIC_API_URL || 'https://servi
 /** API local del PC del demo en la red Wi-Fi (opción en Perfil › Demo; requiere cleartext). */
 export const LAN_API_URL = 'http://192.168.1.40:8080';
 
-export type OnbStep = 'bienvenida' | 'cuenta' | 'codigo' | 'belo' | 'listo' | 'done';
+export type OnbStep = 'bienvenida' | 'cuenta' | 'google' | 'ingresar' | 'codigo' | 'belo' | 'listo' | 'done';
+
+/** Versión vigente de Términos y Política de datos (Ley 1581 de 2012). */
+export const TERMS_VERSION = '2026-11-28';
+
+export interface Consents {
+  terms: { accepted: boolean; at: string; version: string };
+  analytics: { accepted: boolean; at: string };
+}
 
 export interface Settings {
   apiUrl: string;
@@ -16,6 +24,15 @@ export interface Settings {
   email: string;
   perms: { swap: boolean; pay: boolean };
   biometric: boolean;
+  /** Ruta: crear con celular (código → belo), ingresar (código → Inicio) o crear con Google (sin código). */
+  mode: 'signup' | 'login' | 'google';
+  /** Cómo se creó la cuenta guardada; sin valor = no hay cuenta en el equipo. */
+  authProvider?: 'google' | 'phone';
+  /** Cuenta creada con celular a la que luego se vinculó Google (QA-38). */
+  googleLinked?: boolean;
+  /** Cuenta de Google elegida en el selector, mientras se completa 7.9. */
+  googleDraft?: { name: string; email: string };
+  consents?: Consents;
 }
 
 const KEY = 'sp.settings.v1';
@@ -28,6 +45,7 @@ const initial: Settings = {
   email: '',
   perms: { swap: true, pay: true },
   biometric: true,
+  mode: 'signup',
 };
 
 let current: Settings = initial;
@@ -67,6 +85,23 @@ export async function setSettings(patch: Partial<Settings>) {
 /** Borra el avance del onboarding (conserva la URL de la API). */
 export async function resetOnboarding() {
   await setSettings({ ...initial, apiUrl: current.apiUrl });
+}
+
+/** Cerrar sesión: va a Ingresar; conserva cuenta, permisos, huella y consentimientos (las reglas viven en la API). */
+export async function logout(step: 'ingresar' | 'bienvenida' = 'ingresar') {
+  await setSettings({ step, mode: step === 'ingresar' ? 'login' : 'signup' });
+}
+
+/** Borrar mi cuenta: vacía todo el almacenamiento local (conserva la URL de la API en memoria). */
+export async function wipeLocal() {
+  const apiUrl = current.apiUrl;
+  try {
+    await AsyncStorage.clear();
+  } catch {
+    // Sin almacenamiento: igual se limpia la memoria.
+  }
+  current = { ...initial, apiUrl };
+  listeners.forEach((l) => l());
 }
 
 function subscribe(l: () => void) {

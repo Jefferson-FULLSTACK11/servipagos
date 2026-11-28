@@ -1,0 +1,127 @@
+import { StatusBar } from 'expo-status-bar';
+import { router } from 'expo-router';
+import { Fingerprint, LogIn } from 'lucide-react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState, BackHandler, Pressable, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { confirmIdentity } from '../auth/biometric';
+import { getSettings, logout, setSettings, useSettings } from '../store/settings';
+import { c } from '../theme';
+import { Button, T } from './ui';
+import { Gradient, Logo } from './visual';
+
+const AWAY_MS = 60_000;
+
+function shouldLock() {
+  const s = getSettings();
+  return s.step === 'done' && s.biometric;
+}
+
+/**
+ * Desbloqueo con huella: al abrir en frío y al volver del fondo tras más de 60 s,
+ * si la persona activó «Aprobar con huella». Sin huella cae al PIN del sistema;
+ * sin ninguno (emulador), muestra «Entrar».
+ */
+export function LockGate() {
+  const [locked, setLocked] = useState(shouldLock);
+  const [phase, setPhase] = useState<'asking' | 'retry' | 'fallback'>('asking');
+  const awayAt = useRef<number | null>(null);
+  const asking = useRef(false);
+
+  const ask = useCallback(async () => {
+    if (asking.current) return;
+    asking.current = true;
+    setPhase('asking');
+    const r = await confirmIdentity('Desbloquea Servipagos');
+    asking.current = false;
+    if (r === 'ok') setLocked(false);
+    else setPhase(r === 'unavailable' ? 'fallback' : 'retry');
+  }, []);
+
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'background') {
+        // El diálogo de huella también manda el app al fondo: no cuenta como salida.
+        if (!asking.current && awayAt.current === null) awayAt.current = Date.now();
+      } else if (st === 'active') {
+        const away = awayAt.current;
+        awayAt.current = null;
+        if (away !== null && Date.now() - away > AWAY_MS && shouldLock()) setLocked(true);
+      }
+    });
+    return () => sub.remove();
+  }, []);
+
+  useEffect(() => {
+    if (!locked) return;
+    void ask();
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => true);
+    return () => sub.remove();
+  }, [locked, ask]);
+
+  const { name } = useSettings();
+  const first = (name || 'Camila').split(' ')[0];
+
+  if (!locked) return null;
+  return (
+    <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}>
+      <Gradient from="#0B3A26" to="#06180F" angle={170} glow style={{ flex: 1 }}>
+        <StatusBar style="light" />
+        <SafeAreaView style={{ flex: 1, padding: 20, gap: 10 }}>
+          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 18 }}>
+            <Logo size={56} />
+            <T v="xl" color="#fff" center>
+              Hola, {first}
+            </T>
+            {phase === 'fallback' ? (
+              <View style={{ width: '100%', gap: 8, marginTop: 12 }}>
+                <T v="s" color="#A9BDB4" center>
+                  Este equipo no tiene huella ni bloqueo de pantalla
+                </T>
+                <Button label="Entrar" icon={LogIn} onPress={() => setLocked(false)} />
+              </View>
+            ) : (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Desbloquear con huella"
+                accessibilityState={{ busy: phase === 'asking' }}
+                onPress={() => void ask()}
+                style={({ pressed }) => ({ width: 104, height: 104, borderRadius: 52, marginTop: 12, backgroundColor: pressed ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.08)', borderWidth: 1, borderColor: 'rgba(255,255,255,.18)', alignItems: 'center', justifyContent: 'center' })}
+              >
+                <Fingerprint size={52} color={c.g300} />
+              </Pressable>
+            )}
+            {phase !== 'fallback' ? (
+              <T v="s" color="#A9BDB4" center>
+                Toca para desbloquear
+              </T>
+            ) : null}
+          </View>
+          <Button
+            kind="ghostDark"
+            label="Usar código por SMS"
+            onPress={() => {
+              void setSettings({ step: 'ingresar', mode: 'login' });
+              setLocked(false);
+              router.replace('/onboarding/ingresar');
+            }}
+          />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`No soy ${first}`}
+            onPress={() => {
+              void logout('bienvenida');
+              setLocked(false);
+              router.replace('/onboarding/bienvenida');
+            }}
+            style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}
+          >
+            <T v="s" w={600} color="#A9BDB4" style={{ textDecorationLine: 'underline' }}>
+              No soy {first}
+            </T>
+          </Pressable>
+        </SafeAreaView>
+      </Gradient>
+    </View>
+  );
+}

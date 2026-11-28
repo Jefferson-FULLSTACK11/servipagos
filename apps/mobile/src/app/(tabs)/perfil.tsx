@@ -12,6 +12,7 @@ import {
   Play,
   Receipt,
   RotateCcw,
+  ShieldCheck,
   SlidersHorizontal,
   TrendingDown,
   Wallet,
@@ -22,7 +23,7 @@ import { api, errorText, usingFake } from '../../api/client';
 import { Async, Badge, Button, Card, Chip, Hr, ListItem, Row, Screen, T, Toggle } from '../../components/ui';
 import { useApi } from '../../hooks/useApi';
 import { prettyPhone } from '../../lib/validate';
-import { DEFAULT_API_URL, LAN_API_URL, resetOnboarding, setSettings, useSettings } from '../../store/settings';
+import { DEFAULT_API_URL, LAN_API_URL, logout, resetOnboarding, setSettings, useSettings } from '../../store/settings';
 import { c, fonts } from '../../theme';
 
 function Demo({ onChanged }: { onChanged: () => void }) {
@@ -155,7 +156,7 @@ export default function Perfil() {
           <View style={{ flex: 1 }}>
             <T v="m">{s.name || 'Camila Ríos'}</T>
             <T v="s" color={c.muted} num>
-              {prettyPhone(s.phone || '3005550142')}
+              {s.phone ? prettyPhone(s.phone) : s.email || prettyPhone('3005550142')}
             </T>
           </View>
         </Row>
@@ -207,7 +208,14 @@ export default function Perfil() {
         Conexiones
       </T>
       <Card style={{ paddingVertical: 4, gap: 4 }}>
-        <ListItem icon={Link2} tone="n" title="Cuenta belo" subtitle="Conectada · permisos limitados" subtitleColor={c.g700} />
+        <ListItem
+          icon={Link2}
+          tone="n"
+          title="Cuenta belo"
+          subtitle="Conectada"
+          subtitleColor={c.g700}
+          right={<Button sm kind="s" label="Reconectar" onPress={() => router.push('/onboarding/belo?desde=perfil')} />}
+        />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingBottom: 10 }}>
           <Badge label="Consultar" kind="ok" />
           <Badge label={s.perms.swap ? 'Cambiar' : 'Cambiar: no'} kind={s.perms.swap ? 'ok' : 'muted'} />
@@ -220,7 +228,18 @@ export default function Perfil() {
       </T>
       <Card style={{ paddingVertical: 4 }}>
         <ListItem icon={Fingerprint} tone="g" title="Aprobar con huella" right={<Toggle label="Aprobar con huella" value={s.biometric} onChange={(v) => void setSettings({ biometric: v })} />} />
+        <Hr />
+        <ListItem icon={ShieldCheck} tone="g" title="Privacidad y datos" a11y="Privacidad y datos" onPress={() => router.push('/privacidad')} right={<ChevronRight size={18} color={c.muted} />} />
       </Card>
+
+      <Button
+        kind="s"
+        label="Cerrar sesión"
+        icon={LogOut}
+        onPress={() => {
+          void logout().then(() => router.replace('/onboarding/ingresar'));
+        }}
+      />
 
       <Demo onChanged={r.reload} />
     </Screen>

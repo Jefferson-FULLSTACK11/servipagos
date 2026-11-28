@@ -1,14 +1,32 @@
 import { StatusBar } from 'expo-status-bar';
-import { Home, Lock, ShieldX } from 'lucide-react-native';
-import { View } from 'react-native';
+import { Home, Lock, ShieldX, Smartphone } from 'lucide-react-native';
+import { useState } from 'react';
+import { Pressable, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { goStep } from '../../components/onb';
+import { signInWithGoogle } from '../../auth/google';
+import { GoogleButton } from '../../components/GoogleButton';
+import { ProtoChip, goStep } from '../../components/onb';
+import { setSettings } from '../../store/settings';
 import { Badge, Button, Card, ListItem, T } from '../../components/ui';
 import { Gradient, Logo } from '../../components/visual';
-import { setSettings } from '../../store/settings';
 import { c } from '../../theme';
 
 export default function Bienvenida() {
+  const [busy, setBusy] = useState(false);
+
+  async function google() {
+    setBusy(true);
+    try {
+      const g = await signInWithGoogle();
+      await setSettings({ googleDraft: g, mode: 'google' });
+      goStep('google');
+    } catch {
+      // Canceló el selector: se queda en Bienvenida.
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <Gradient from="#0B3A26" to="#06180F" angle={170} glow style={{ flex: 1 }}>
       <StatusBar style="light" />
@@ -18,6 +36,9 @@ export default function Bienvenida() {
           <T v="m" color="#fff" style={{ fontSize: 20 }}>
             Servipagos
           </T>
+          <View style={{ marginLeft: 'auto' }}>
+            <ProtoChip />
+          </View>
         </View>
 
         <View
@@ -62,18 +83,16 @@ export default function Bienvenida() {
         </View>
 
         <View style={{ marginTop: 'auto', gap: 10 }}>
-          <Button label="Crear mi cuenta" onPress={() => goStep('cuenta')} />
-          <Button
-            label="Ya tengo cuenta"
-            kind="ghostDark"
-            onPress={() => {
-              void setSettings({ name: 'Camila Ríos', phone: '3005550142' });
-              goStep('done');
-            }}
-          />
-          <T v="s" color="#A9BDB4" center>
-            Funciona con tu cuenta belo
-          </T>
+          <GoogleButton loading={busy} onPress={() => void google()} />
+          <Button label="Usar mi celular" kind="ghostDark" icon={Smartphone} onPress={() => goStep('cuenta')} />
+          <Pressable accessibilityRole="link" accessibilityLabel="Ya tengo cuenta. Ingresar" onPress={() => goStep('ingresar')} style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
+            <T v="s" color="#A9BDB4">
+              Ya tengo cuenta ·{' '}
+              <T v="s" w={700} color="#fff" style={{ textDecorationLine: 'underline' }}>
+                Ingresar
+              </T>
+            </T>
+          </Pressable>
         </View>
       </SafeAreaView>
     </Gradient>

@@ -1,7 +1,8 @@
-import { Check } from 'lucide-react-native';
+import { useLocalSearchParams } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Pressable, TextInput, View } from 'react-native';
-import { OnbHeader, goStep } from '../../components/onb';
+import { ConsentChecks, buildConsents } from '../../components/ConsentChecks';
+import { OnbHeader, ProtoChip, goStep } from '../../components/onb';
 import { Button, Screen, T } from '../../components/ui';
 import { validPhone } from '../../lib/validate';
 import { getSettings, setSettings } from '../../store/settings';
@@ -30,10 +31,13 @@ const inputStyle = { flex: 1, fontSize: 17, fontFamily: fonts.body[400], color: 
 
 export default function Cuenta() {
   const s = getSettings();
-  const [name, setName] = useState(s.name || '');
-  const [phone, setPhone] = useState(s.phone || '');
-  const [email, setEmail] = useState(s.email || '');
+  const { tel } = useLocalSearchParams<{ tel?: string }>();
+  const fresh = !!tel;
+  const [name, setName] = useState(fresh ? '' : s.name || '');
+  const [phone, setPhone] = useState(tel || s.phone || '');
+  const [email, setEmail] = useState(fresh ? '' : s.email || '');
   const [terms, setTerms] = useState(false);
+  const [analytics, setAnalytics] = useState(false);
   const [focus, setFocus] = useState<string>();
 
   const phoneOk = validPhone(phone);
@@ -49,7 +53,15 @@ export default function Cuenta() {
               label="Enviarme el código"
               disabled={!canGo}
               onPress={() => {
-                void setSettings({ name: name.trim(), phone, email: email.trim() });
+                void setSettings({
+                  name: name.trim(),
+                  phone,
+                  email: email.trim(),
+                  mode: 'signup',
+                  authProvider: 'phone',
+                  googleLinked: false,
+                  consents: buildConsents(analytics),
+                });
                 goStep('codigo');
               }}
             />
@@ -89,21 +101,8 @@ export default function Cuenta() {
         <Field label="Correo (opcional)" focus={focus === 'e'}>
           <TextInput value={email} onChangeText={setEmail} placeholder="camila@correo.co" placeholderTextColor={c.faint} keyboardType="email-address" autoCapitalize="none" style={inputStyle} accessibilityLabel="Correo" onFocus={() => setFocus('e')} />
         </Field>
-        <Pressable
-          accessibilityRole="checkbox"
-          accessibilityState={{ checked: terms }}
-          accessibilityLabel="Acepto los términos y el tratamiento de datos"
-          onPress={() => setTerms(!terms)}
-          style={{ flexDirection: 'row', gap: 12, alignItems: 'center', minHeight: 44 }}
-        >
-          <View style={{ width: 26, height: 26, borderRadius: 7, backgroundColor: terms ? c.g600 : c.white, borderWidth: terms ? 0 : 1.5, borderColor: '#C9D3CE', alignItems: 'center', justifyContent: 'center' }}>
-            {terms ? <Check size={16} color="#fff" /> : null}
-          </View>
-          <T v="s" style={{ flex: 1 }}>
-            Acepto los <T v="s" style={{ textDecorationLine: 'underline' }}>términos</T> y el{' '}
-            <T v="s" style={{ textDecorationLine: 'underline' }}>tratamiento de datos</T>.
-          </T>
-        </Pressable>
+        <ConsentChecks terms={terms} analytics={analytics} onTerms={setTerms} onAnalytics={setAnalytics} />
+        <ProtoChip />
       </Screen>
     </KeyboardAvoidingView>
   );

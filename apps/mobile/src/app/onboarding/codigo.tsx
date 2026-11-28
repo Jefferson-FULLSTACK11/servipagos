@@ -2,15 +2,16 @@ import { Delete } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { OnbHeader, goStep } from '../../components/onb';
-import { Chip, Screen, T } from '../../components/ui';
+import { BackBtn, Chip, Screen, T } from '../../components/ui';
 import { DEMO_CODE, prettyPhone } from '../../lib/validate';
-import { useSettings } from '../../store/settings';
+import { setSettings, useSettings } from '../../store/settings';
 import { c } from '../../theme';
 
 const LOCK_MS = 5 * 60_000;
 
 export default function Codigo() {
-  const { phone } = useSettings();
+  const { phone, mode } = useSettings();
+  const login = mode === 'login';
   const [code, setCode] = useState('');
   const [err, setErr] = useState('');
   const [fails, setFails] = useState(0);
@@ -35,7 +36,8 @@ export default function Codigo() {
     setCode(next);
     if (next.length === 6) {
       if (next === DEMO_CODE) {
-        goStep('belo');
+        if (login) void setSettings({ mode: 'signup' });
+        goStep(login ? 'done' : 'belo');
         return;
       }
       const f = fails + 1;
@@ -55,12 +57,18 @@ export default function Codigo() {
 
   return (
     <Screen scroll={false}>
-      <OnbHeader n={2} back="cuenta" />
+      {login ? (
+        <View style={{ minHeight: 44, justifyContent: 'center' }}>
+          <BackBtn onPress={() => goStep('ingresar')} />
+        </View>
+      ) : (
+        <OnbHeader n={2} back="cuenta" />
+      )}
       <View style={{ gap: 6 }}>
         <T v="l">Escribe el código</T>
         <T color={c.muted}>
           Lo enviamos al <T w={700} num>{prettyPhone(phone)}</T>.{' '}
-          <T color={c.g700} w={600} style={{ textDecorationLine: 'underline' }} onPress={() => goStep('cuenta')} accessibilityRole="link">
+          <T color={c.g700} w={600} style={{ textDecorationLine: 'underline' }} onPress={() => goStep(login ? 'ingresar' : 'cuenta')} accessibilityRole="link">
             Cambiar
           </T>
         </T>
