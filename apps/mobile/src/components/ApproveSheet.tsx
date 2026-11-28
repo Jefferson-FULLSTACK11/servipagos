@@ -1,6 +1,6 @@
 import { Clock, Fingerprint, ShieldCheck, X } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Modal, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api, errorText } from '../api/client';
 import type { Proposal, Receipt, Rules } from '../api/types';
@@ -103,8 +103,8 @@ export function ApproveSheet({
       {/* El velo va en el contenedor: en tablet cubre también los lados de la hoja centrada. */}
       <View style={{ flex: 1, backgroundColor: 'rgba(11,31,23,.5)' }}>
         <Pressable accessibilityLabel="Cerrar" onPress={working ? undefined : onClose} style={{ flex: 1 }} />
-        <KeyboardAvoidingView behavior="padding">
-          <View style={[{ backgroundColor: c.white, borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 20, paddingTop: 10, paddingBottom: insets.bottom + 20, maxHeight: '92%', ...shadow2 }, col]}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ maxHeight: '94%' }}>
+          <View style={[{ backgroundColor: c.white, borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 20, paddingTop: 10, paddingBottom: insets.bottom + 20, flexShrink: 1, ...shadow2 }, col]}>
             <View style={{ width: 44, height: 5, borderRadius: 9, backgroundColor: '#C9D3CE', alignSelf: 'center', marginBottom: 8 }} />
             <ScrollView contentContainerStyle={{ gap: 14 }} keyboardShouldPersistTaps="handled">
               <Row>
