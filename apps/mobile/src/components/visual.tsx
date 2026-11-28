@@ -1,6 +1,8 @@
+import { ArrowLeftRight, PiggyBank, ReceiptText, Users, type LucideIcon } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
+import type { Purpose } from '../api/types';
 import { c } from '../theme';
 import { T } from './ui';
 
@@ -78,4 +80,23 @@ export function AgentAvatar({ emoji, size = 44 }: { emoji?: string; size?: numbe
       <T style={{ fontSize: size * 0.45, lineHeight: size * 0.6 }}>{emoji || '✨'}</T>
     </Gradient>
   );
+}
+
+/** Tipo de agente visible (8.15). La API no tiene «equipo»: se guarda como `general`. */
+export type AgentKind = 'cobros' | 'pagos' | 'equipo' | 'ahorro';
+
+export const AGENT_KINDS: Record<AgentKind, { icon: LucideIcon; bg: string; fg: string; purpose: Purpose }> = {
+  cobros: { icon: ArrowLeftRight, bg: c.g100, fg: c.g700, purpose: 'cobros' },
+  pagos: { icon: ReceiptText, bg: c.a100, fg: c.a800, purpose: 'pagos' },
+  equipo: { icon: Users, bg: c.v100, fg: c.v700, purpose: 'general' },
+  ahorro: { icon: PiggyBank, bg: c.line, fg: c.muted, purpose: 'ahorro' },
+};
+
+/** purpose / emoji de la API → tipo visible. */
+export function agentKind(a?: { purpose?: string; emoji?: string } | null): AgentKind {
+  const p = a?.purpose;
+  if (p === 'cobros' || a?.emoji === '💱') return 'cobros';
+  if (p === 'pagos' || a?.emoji === '🧾') return 'pagos';
+  if (p === 'ahorro' || a?.emoji === '🐷') return 'ahorro';
+  return 'equipo';
 }
