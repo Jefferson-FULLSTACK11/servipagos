@@ -65,7 +65,7 @@ export default function Ingresar() {
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingTop: 10 }}>
               <KeyRound size={14} color={c.muted} />
               <T v="s" color={c.muted}>
-                Sin contraseñas
+                Entras con tu clave o tu huella
               </T>
             </View>
           </View>

@@ -37,7 +37,7 @@ export default function Codigo() {
     if (next.length === 6) {
       if (next === DEMO_CODE) {
         if (login) void setSettings({ mode: 'signup' });
-        goStep(login ? 'done' : 'belo');
+        goStep(login ? 'done' : 'clave');
         return;
       }
       const f = fails + 1;

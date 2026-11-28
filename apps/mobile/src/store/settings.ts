@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
+import { clearPin } from '../lib/pin';
 
 /** API en Cloud Run (HTTPS). Se cambia con EXPO_PUBLIC_API_URL al compilar o en Perfil › Demo. */
 export const DEFAULT_API_URL = process.env.EXPO_PUBLIC_API_URL || 'https://servipagos-api-372527136105.us-east1.run.app';
@@ -98,6 +99,7 @@ export async function logout(step: 'ingresar' | 'bienvenida' = 'ingresar') {
 /** Borrar mi cuenta: vacía todo el almacenamiento local (conserva la URL de la API en memoria). */
 export async function wipeLocal() {
   const apiUrl = current.apiUrl;
+  await clearPin();
   try {
     await AsyncStorage.clear();
   } catch {

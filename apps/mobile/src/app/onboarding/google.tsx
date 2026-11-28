@@ -50,7 +50,7 @@ export default function GoogleConfirm() {
                   mode: 'google',
                   consents: buildConsents(analytics),
                 });
-                goStep('belo');
+                goStep('clave');
               }}
             />
           </View>

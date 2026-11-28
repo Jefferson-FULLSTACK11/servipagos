@@ -39,7 +39,7 @@ export default function Belo() {
           <BackBtn onPress={() => router.back()} />
         </View>
       ) : (
-        <OnbHeader n={viaGoogle ? 2 : 3} total={viaGoogle ? 2 : 3} back={viaGoogle ? 'google' : 'codigo'} />
+        <OnbHeader n={viaGoogle ? 2 : 3} total={viaGoogle ? 2 : 3} back="clave" />
       )}
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 14, paddingVertical: 4 }} accessible accessibilityLabel="Servipagos se conecta con belo">
         <Logo size={56} />
