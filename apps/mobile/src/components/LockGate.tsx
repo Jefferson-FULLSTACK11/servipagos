@@ -14,6 +14,12 @@ import { useColumn } from '../lib/layout';
 
 const AWAY_MS = 60_000;
 
+/** Al abrir desde «Aprobar» de la notificación no se bloquea: la hoja 8.19 ya pide huella o clave. */
+let skipUntil = 0;
+export function skipNextLock() {
+  skipUntil = Date.now() + 5_000;
+}
+
 function shouldLock() {
   const s = getSettings();
   return s.step === 'done' && s.biometric;
@@ -49,7 +55,7 @@ export function LockGate() {
       } else if (st === 'active') {
         const away = awayAt.current;
         awayAt.current = null;
-        if (away !== null && Date.now() - away > AWAY_MS && shouldLock()) setLocked(true);
+        if (away !== null && Date.now() - away > AWAY_MS && shouldLock() && Date.now() > skipUntil) setLocked(true);
       }
     });
     return () => sub.remove();

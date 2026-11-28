@@ -26,7 +26,8 @@
       },
       "permissions": [
         "android.permission.USE_BIOMETRIC",
-        "android.permission.USE_FINGERPRINT"
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.POST_NOTIFICATIONS"
       ],
       "predictiveBackGestureEnabled": false
     },
@@ -58,7 +59,14 @@
       "expo-web-browser",
       "expo-sharing",
       "expo-screen-orientation",
-      "@react-native-google-signin/google-signin"
+      "@react-native-google-signin/google-signin",
+      [
+        "expo-notifications",
+        {
+          "color": "#0E8A4F"
+        }
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": false

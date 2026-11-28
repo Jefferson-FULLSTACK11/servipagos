@@ -2,7 +2,7 @@ import type { Verdict } from '@servipagos/guardian';
 import { getSettings } from '../store/settings';
 import { fakeApi } from './fake';
 import { ApiError } from './errors';
-import type { Api, ProposalStatus } from './types';
+import type { Api, Proposal, ProposalStatus } from './types';
 
 export { ApiError, errorText } from './errors';
 
@@ -71,10 +71,49 @@ const realApi: Api = {
   demoReset: () => req('POST', '/demo/reset', {}),
 };
 
+const agentNames: Record<string, string> = {};
+
+/** Toda respuesta con propuestas PREGUNTA dispara la notificación 8.18 (una vez por propuesta). */
+async function notify(ps: Proposal[]) {
+  if (!ps.some((p) => p.status === 'awaiting_approval')) return;
+  try {
+    if (ps.some((p) => !agentNames[p.agentId])) {
+      const impl = usingFake() ? fakeApi : realApi;
+      for (const a of await impl.agents()) agentNames[a.id] = a.name;
+    }
+  } catch {
+    // Sin nombres: el cuerpo dice «Tu agente».
+  }
+  const { notifyAwaiting } = await import('../lib/notify');
+  await notifyAwaiting(ps, agentNames);
+}
+
+const tap = <T,>(pick: (r: T) => Proposal[]) => (r: T) => {
+  void notify(pick(r)).catch(() => {});
+  return r;
+};
+
+function withNotify(impl: Api): Api {
+  return {
+    ...impl,
+    agents: () =>
+      impl.agents().then((as) => {
+        for (const a of as) agentNames[a.id] = a.name;
+        return as;
+      }),
+    chat: (id, body) => impl.chat(id, body).then(tap((r) => r.proposals)),
+    proposals: (status) => impl.proposals(status).then(tap((r) => r)),
+    proposal: (id) => impl.proposal(id).then(tap((r) => [r])),
+  };
+}
+
+const realN = withNotify(realApi);
+const fakeN = withNotify(fakeApi);
+
 /** Proxy: decide en cada llamada si va a la API real o a la de prueba. */
 export const api: Api = new Proxy({} as Api, {
   get(_t, prop: keyof Api) {
-    const impl = usingFake() ? fakeApi : realApi;
+    const impl = usingFake() ? fakeN : realN;
     return impl[prop];
   },
 });

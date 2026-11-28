@@ -7,6 +7,7 @@ import type { Proposal, Receipt, Rules } from '../api/types';
 import { confirmIdentity } from '../auth/biometric';
 import { costText, destinationText, expiresAt, formatPrice, lines, mmss, priceLimit, TEN_MIN } from '../lib/proposal';
 import { useColumn } from '../lib/layout';
+import { dismissFor } from '../lib/notify';
 import { c, fonts, shadow2 } from '../theme';
 import { useNow } from './ProposalCard';
 import { Badge, Button, Card, IconBtn, Row, T } from './ui';
@@ -54,6 +55,7 @@ export function ApproveSheet({
     setPhase('working');
     try {
       const r = await api.execute(p.id, { approvalToken, otp: code });
+      dismissFor(p.id);
       onResult(r);
     } catch (e) {
       setErr(errorText(e));
@@ -93,6 +95,7 @@ export function ApproveSheet({
     } catch {
       // Si falla, la propuesta igual vence sola.
     }
+    dismissFor(p.id);
     onClose();
   }
 

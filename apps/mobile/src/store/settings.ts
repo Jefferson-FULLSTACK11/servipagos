@@ -6,7 +6,7 @@ export const DEFAULT_API_URL = process.env.EXPO_PUBLIC_API_URL || 'https://servi
 /** API local del PC del demo en la red Wi-Fi (opción en Perfil › Demo; requiere cleartext). */
 export const LAN_API_URL = 'http://192.168.1.40:8080';
 
-export type OnbStep = 'bienvenida' | 'cuenta' | 'google' | 'ingresar' | 'codigo' | 'belo' | 'listo' | 'done';
+export type OnbStep = 'bienvenida' | 'cuenta' | 'google' | 'ingresar' | 'codigo' | 'clave' | 'belo' | 'listo' | 'done';
 
 /** Versión vigente de Términos y Política de datos (Ley 1581 de 2012). */
 export const TERMS_VERSION = '2026-11-28';
@@ -24,6 +24,8 @@ export interface Settings {
   email: string;
   perms: { swap: boolean; pay: boolean };
   biometric: boolean;
+  /** «Avisarme para aprobar»: notificación con Aprobar / Rechazar (8.18). */
+  notify: boolean;
   /** Ruta: crear con celular (código → belo), ingresar (código → Inicio) o crear con Google (sin código). */
   mode: 'signup' | 'login' | 'google';
   /** Cómo se creó la cuenta guardada; sin valor = no hay cuenta en el equipo. */
@@ -45,6 +47,7 @@ const initial: Settings = {
   email: '',
   perms: { swap: true, pay: true },
   biometric: true,
+  notify: true,
   mode: 'signup',
 };
 

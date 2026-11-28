@@ -1,6 +1,8 @@
 import { formatCop } from '@servipagos/guardian';
 import { router } from 'expo-router';
 import {
+  Bell,
+  BellRing,
   ChevronDown,
   ChevronRight,
   DollarSign,
@@ -23,6 +25,7 @@ import { api, errorText, usingFake } from '../../api/client';
 import { signOutGoogle } from '../../auth/google';
 import { Async, Badge, Button, Card, Chip, Hr, ListItem, Row, Screen, T, Toggle } from '../../components/ui';
 import { useApi } from '../../hooks/useApi';
+import { askNotifPermission, delayNextNotification } from '../../lib/notify';
 import { prettyPhone } from '../../lib/validate';
 import { DEFAULT_API_URL, LAN_API_URL, logout, resetOnboarding, setSettings, useSettings } from '../../store/settings';
 import { c, fonts } from '../../theme';
@@ -59,6 +62,31 @@ function Demo({ onChanged }: { onChanged: () => void }) {
       </Pressable>
       {open ? (
         <Card kind="flat" style={{ gap: 10 }}>
+          <Button
+            sm
+            label={busy === 'push' ? 'Enviando…' : 'Simular pedido de pago (10 s)'}
+            icon={BellRing}
+            loading={busy === 'push'}
+            onPress={() =>
+              void run(
+                'push',
+                async () => {
+                  if (!(await askNotifPermission())) throw new Error('Activa las notificaciones de Servipagos en Ajustes');
+                  if (!s.notify) await setSettings({ notify: true });
+                  const agents = await api.agents();
+                  const a = agents.find((x) => /equipo/i.test(x.name)) ?? agents.find((x) => x.purpose === 'pagos') ?? agents[0];
+                  if (!a) throw new Error('Crea un agente primero');
+                  delayNextNotification(10);
+                  const r = await api.chat(a.id, { text: 'Págale 250 mil a Laura' });
+                  if (!r.proposals.some((x) => x.status === 'awaiting_approval')) {
+                    delayNextNotification(0);
+                    throw new Error('El agente no dejó el pago en espera');
+                  }
+                },
+                'Listo: sal al escritorio. El aviso llega en 10 s.',
+              )
+            }
+          />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
             <Chip icon={DollarSign} label={busy === 'inc' ? '…' : 'Ingreso US$ 100'} onPress={() => void run('inc', () => api.demoIncome(100), 'Entró un pago de US$ 100,00')} />
             <Chip icon={TrendingDown} label={busy === 'p1' ? '…' : 'Precio peor +1 %'} onPress={() => void run('p1', () => api.demoPrice(1), 'El precio empeoró 1 %')} />
@@ -230,6 +258,23 @@ export default function Perfil() {
       </T>
       <Card style={{ paddingVertical: 4 }}>
         <ListItem icon={Fingerprint} tone="g" title="Aprobar con huella" right={<Toggle label="Aprobar con huella" value={s.biometric} onChange={(v) => void setSettings({ biometric: v })} />} />
+        <Hr />
+        <ListItem
+          icon={Bell}
+          tone="v"
+          title="Avisarme para aprobar"
+          subtitle="Notificación con botones"
+          right={
+            <Toggle
+              label="Avisarme para aprobar"
+              value={s.notify}
+              onChange={(v) => {
+                if (!v) return void setSettings({ notify: false });
+                void askNotifPermission().then((ok) => setSettings({ notify: ok }));
+              }}
+            />
+          }
+        />
         <Hr />
         <ListItem icon={ShieldCheck} tone="g" title="Privacidad y datos" a11y="Privacidad y datos" onPress={() => router.push('/privacidad')} right={<ChevronRight size={18} color={c.muted} />} />
       </Card>
