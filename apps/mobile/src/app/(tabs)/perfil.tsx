@@ -229,7 +229,7 @@ export default function Perfil() {
       <Card style={{ paddingVertical: 4 }}>
         <ListItem icon={SlidersHorizontal} tone="g" title="Mis reglas" onPress={() => router.push('/reglas')} right={<ChevronRight size={18} color={c.muted} />} a11y="Mis reglas" />
         <Hr />
-        <ListItem icon={Wallet} tone="g" title="Sobres" onPress={() => router.push('/sobres')} right={<ChevronRight size={18} color={c.muted} />} a11y="Sobres" />
+        <ListItem icon={Wallet} tone="g" title="Cofres" onPress={() => router.push('/sobres')} right={<ChevronRight size={18} color={c.muted} />} a11y="Cofres" />
         <Hr />
         <ListItem icon={Receipt} tone="v" title="Pagos" onPress={() => router.push('/pagos')} right={<ChevronRight size={18} color={c.muted} />} a11y="Pagos" />
       </Card>

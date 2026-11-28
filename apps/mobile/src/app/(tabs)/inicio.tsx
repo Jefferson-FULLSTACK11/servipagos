@@ -1,15 +1,17 @@
-import { formatCop, formatUsdc } from '@servipagos/guardian';
+import { formatCop } from '@servipagos/guardian';
 import { router } from 'expo-router';
-import { ArrowDownLeft, Bell, CalendarClock, DollarSign, Home, Lock, Plus, Receipt as ReceiptIcon, TrendingDown } from 'lucide-react-native';
-import { Pressable, RefreshControl, View } from 'react-native';
+import { ArrowDown, Bell } from 'lucide-react-native';
+import { Pressable, RefreshControl, StyleSheet, View } from 'react-native';
+import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { api } from '../../api/client';
-import { Async, Badge, Button, Card, Chip, IconBtn, IconTile, ListItem, Row, Screen, T } from '../../components/ui';
-import { AGENT_KINDS, AgentAvatar, Gradient } from '../../components/visual';
+import { BellIcon3D, ChestIcon, ShieldIcon3D } from '../../components/Icons3D';
+import { Async, Badge, IconBtn, Row, Screen, T } from '../../components/ui';
+import { AgentAvatar, GradientPill } from '../../components/visual';
 import { useApi } from '../../hooks/useApi';
-import { formatPrice, isOpen, lines } from '../../lib/proposal';
+import { formatPrice, isOpen } from '../../lib/proposal';
 import { whenLabel } from '../../lib/validate';
 import { useSettings } from '../../store/settings';
-import { c, shadow1 } from '../../theme';
+import { c, fonts, shadow1 } from '../../theme';
 
 function initials(name: string) {
   return (
@@ -22,27 +24,14 @@ function initials(name: string) {
   );
 }
 
-/** Quita del último mensaje del agente el título de sus propuestas pendientes (ya está en la tarjeta amarilla). */
-function withoutTitles(msg: string | null, titles: string[]): string | null {
-  if (!msg) return msg;
-  let out = msg;
-  for (const t of titles) {
-    const i = out.toLowerCase().indexOf(t.toLowerCase());
-    if (i >= 0) out = out.slice(0, i) + out.slice(i + t.length);
-  }
-  if (out === msg) return msg;
-  out = out.replace(/\s+([.,;:!?])/g, '$1').replace(/([:,;])\s*([.!?])/g, '$2').replace(/^[\s.,;:!?¿¡-]+/, '').replace(/\s{2,}/g, ' ').trim();
-  return /[\p{L}\p{N}]/u.test(out) ? out : 'Espera tu OK';
-}
-
 export default function Inicio() {
   const s = useSettings();
   const r = useApi(async () => {
     const [state, agents, proposals, history] = await Promise.all([api.state(), api.agents(), api.proposals(), api.history()]);
     const pending = proposals.filter(isOpen);
-    // La propuesta pendiente vive SOLO en la tarjeta amarilla: la actividad reciente muestra lo ya resuelto.
-    const open = new Set(pending.map((p) => p.id));
-    return { state, agents, pending, last: history.find((h) => !h.proposalId || !open.has(h.proposalId)) };
+    const today = new Date().toDateString();
+    const incomeTodayCop = history.filter((h) => h.kind === 'income' && new Date(h.at).toDateString() === today).reduce((a, h) => a + (h.amountCop ?? 0), 0);
+    return { state, agents, pending, incomeTodayCop };
   });
   const first = (s.name || 'Camila').split(' ')[0];
 
@@ -63,153 +52,157 @@ export default function Inicio() {
       </Row>
 
       <Async r={r} loadingLabel="Cargando tu plata…">
-        {({ state, agents, pending, last }) => {
-          const tax = state.envelopes.find((e) => e.id === 'impuestos');
-          const others = state.envelopes.filter((e) => e.id !== 'impuestos').reduce((a, e) => a + e.balanceCop, 0);
-          const top = agents[0];
+        {({ state, agents, pending, incomeTodayCop }) => {
+          const price = state.refPrice || 1;
+          const taxCop = state.envelopes.filter((e) => e.locked || e.id === 'impuestos').reduce((a, e) => a + e.balanceCop, 0);
+          const chestsCop = state.envelopes.filter((e) => !(e.locked || e.id === 'impuestos')).reduce((a, e) => a + e.balanceCop, 0);
+          const totalCop = Math.round(state.balances.cop + state.balances.usdc * price);
+          const freeCop = Math.max(0, totalCop - chestsCop - taxCop);
+          const pct = (n: number) => (totalCop > 0 ? (n / totalCop) * 100 : 0);
+          const withPending = agents.find((a) => pending.some((p) => p.agentId === a.id));
+          const top = withPending ?? agents[0];
+          const topPending = top ? pending.find((p) => p.agentId === top.id) : undefined;
+          const payCount = pending.length;
           return (
             <>
-              <Gradient from="#0D5A37" to={c.g900} angle={155} radius={20} style={{ gap: 4, padding: 18 }}>
+              <View accessible accessibilityLabel={`Presupuesto de los agentes ${formatCop(totalCop)} pesos`} style={{ height: 278, borderRadius: 22, overflow: 'hidden', backgroundColor: '#0D5A37', padding: 22, justifyContent: 'space-between' }}>
+                <Svg style={StyleSheet.absoluteFill} width="100%" height="100%">
+                  <Defs>
+                    <RadialGradient id="hg" cx="50%" cy="50%" r="50%">
+                      <Stop offset="0" stopColor="#7DDBA8" stopOpacity={0.35} />
+                      <Stop offset="0.7" stopColor="#7DDBA8" stopOpacity={0} />
+                    </RadialGradient>
+                    <RadialGradient id="hv" cx="50%" cy="50%" r="50%">
+                      <Stop offset="0" stopColor="#7C66F0" stopOpacity={0.28} />
+                      <Stop offset="0.7" stopColor="#7C66F0" stopOpacity={0} />
+                    </RadialGradient>
+                  </Defs>
+                  <Circle cx="92%" cy="15" r="110" fill="url(#hg)" />
+                  <Circle cx="60" cy="288" r="100" fill="url(#hv)" />
+                </Svg>
                 <Row>
-                  <T v="s" color="#A9DCC2">
-                    Libre para gastar
+                  <T v="s" w={600} color="#A9DCC2">
+                    Presupuesto de los agentes
                   </T>
-                  {state.paused ? <Badge label="Agente pausado" kind="no" /> : null}
-                </Row>
-                <T v="xl" num color="#fff" accessibilityLabel={`Libre para gastar ${formatCop(state.freeCop)}`}>
-                  {formatCop(state.freeCop)}
-                </T>
-                <T v="s" num color="#A9DCC2">
-                  Total en pesos {formatCop(state.balances.cop)} − sobres
-                </T>
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
-                  <Chip small icon={DollarSign} label={formatUsdc(state.balances.usdc)} a11y={`Saldo en dólares ${formatUsdc(state.balances.usdc)}`} style={{ backgroundColor: 'rgba(125,219,168,.18)', borderWidth: 0 }} color={c.g300} />
-                  <Chip small icon={Lock} label={formatCop(tax?.balanceCop ?? 0)} a11y="Apartado para impuestos" style={{ backgroundColor: 'rgba(255,255,255,.1)', borderWidth: 0 }} color="#fff" />
-                  <Chip small icon={TrendingDown} label={formatPrice(state.refPrice)} a11y={`Precio del dólar ${formatPrice(state.refPrice)} pesos`} style={{ backgroundColor: 'rgba(255,255,255,.1)', borderWidth: 0 }} color="#fff" />
-                </View>
-              </Gradient>
-
-              {pending.length ? (
-                <View style={{ gap: 8 }}>
-                  {pending.slice(0, 2).map((p) => (
-                    <Pressable
-                      key={p.id}
-                      accessibilityRole="button"
-                      accessibilityLabel={`Por aprobar: ${p.title}`}
-                      onPress={() => router.push(`/agente/${p.agentId}`)}
-                      style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 16, backgroundColor: c.a50, borderWidth: 1, borderColor: c.a100, opacity: pressed ? 0.7 : 1 }]}
-                    >
-                      <IconTile icon={CalendarClock} tone="a" />
-                      <View style={{ flex: 1, minWidth: 0 }}>
-                        <T w={600} numberOfLines={1}>
-                          {p.title}
-                        </T>
-                        <T v="s" color={c.muted} num numberOfLines={1}>
-                          {lines(p).map((l) => l.value).join(' → ')}
-                        </T>
-                      </View>
-                      <Badge label={p.status === 'price_changed' ? 'Precio' : 'Tu OK'} kind="ask" />
-                    </Pressable>
-                  ))}
-                </View>
-              ) : null}
-
-              {top ? (
-                <>
-                  <Row>
-                    <T v="m">Tus agentes</T>
-                    <Pressable accessibilityRole="link" onPress={() => router.push('/agentes')} style={{ minHeight: 44, justifyContent: 'center' }}>
-                      <T v="s" w={600} color={c.g700}>
-                        Ver todos
-                      </T>
-                    </Pressable>
-                  </Row>
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={`Abrir ${top.name}`}
-                    onPress={() => router.push(`/agente/${top.id}`)}
-                    style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, paddingLeft: 10, paddingRight: 14, borderRadius: 999, backgroundColor: c.white, borderWidth: 1, borderColor: c.v100, opacity: pressed ? 0.7 : 1 }, shadow1]}
-                  >
-                    <AgentAvatar agent={top} />
-                    <View style={{ flex: 1, minWidth: 0 }}>
-                      <T w={700} numberOfLines={1}>
-                        {top.name}
-                      </T>
-                      <T v="s" color={c.muted} numberOfLines={1}>
-                        {withoutTitles(top.lastMessage, pending.filter((p) => p.agentId === top.id).map((p) => p.title)) ?? 'Sin mensajes'}
+                  <Row gap={6}>
+                    {state.paused ? <Badge label="Pausado" kind="no" /> : null}
+                    <View style={{ minHeight: 28, paddingHorizontal: 12, borderRadius: 999, backgroundColor: 'rgba(255,255,255,.16)', justifyContent: 'center' }}>
+                      <T w={700} color="#fff" style={{ fontSize: 13, letterSpacing: 0.8 }}>
+                        COP
                       </T>
                     </View>
-                    {pending.some((p) => p.agentId === top.id) ? <Badge label="Tu OK" kind="ask" /> : <T v="s" color={c.faint}>{whenLabel(top.lastMessageAt)}</T>}
+                  </Row>
+                </Row>
+                <View>
+                  <T num color="#fff" adjustsFontSizeToFit numberOfLines={1} style={{ fontFamily: fonts.display[700], fontSize: 46, lineHeight: 52, letterSpacing: -0.9 }}>
+                    {formatCop(totalCop)}{' '}
+                    <T color="#A9DCC2" style={{ fontFamily: fonts.display[700], fontSize: 18, letterSpacing: 0.7 }}>
+                      COP
+                    </T>
+                  </T>
+                  <T v="s" num color="#A9DCC2" style={{ marginTop: 6 }}>
+                    ≈ US$ {formatPrice(totalCop / price)} · precio belo {Math.round(price).toLocaleString('es-CO').replace(/,/g, '.')}
+                  </T>
+                </View>
+                <View style={{ gap: 10 }}>
+                  <View style={{ flexDirection: 'row', height: 8, borderRadius: 99, overflow: 'hidden', backgroundColor: 'rgba(255,255,255,.12)' }}>
+                    <View style={{ width: `${pct(freeCop)}%`, backgroundColor: '#7DDBA8' }} />
+                    <View style={{ width: `${pct(chestsCop)}%`, backgroundColor: '#F2A93B' }} />
+                    <View style={{ width: `${pct(taxCop)}%`, backgroundColor: '#A89BFF' }} />
+                  </View>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                    {(
+                      [
+                        ['Libre', '#7DDBA8', freeCop],
+                        ['Cofres', '#F2A93B', chestsCop],
+                        ['Impuestos', '#A89BFF', taxCop],
+                      ] as const
+                    ).map(([l, col, v]) => (
+                      <View key={l} accessible accessibilityLabel={`${l} ${formatCop(v)}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                        <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: col }} />
+                        <T v="s" w={500} color="#CFE9DC" style={{ fontSize: 12 }}>
+                          {l}
+                        </T>
+                      </View>
+                    ))}
+                    {incomeTodayCop > 0 ? (
+                      <View style={{ marginLeft: 'auto', flexDirection: 'row', alignItems: 'center', gap: 3 }}>
+                        <ArrowDown size={14} color="#CFE9DC" />
+                        <T v="s" w={500} num color="#CFE9DC" style={{ fontSize: 12 }}>
+                          +US$ {formatPrice(incomeTodayCop / price).replace(/,00$/, '')} hoy
+                        </T>
+                      </View>
+                    ) : null}
+                  </View>
+                </View>
+              </View>
+
+              <Row>
+                <T v="m">Tus agentes</T>
+                {top ? (
+                  <Pressable accessibilityRole="link" onPress={() => router.push('/agentes')} style={{ minHeight: 44, justifyContent: 'center' }}>
+                    <T v="s" w={600} color={c.g700}>
+                      Ver todos
+                    </T>
                   </Pressable>
-                </>
-              ) : (
-                <Card style={{ alignItems: 'center', gap: 12, paddingVertical: 28, borderStyle: 'dashed', borderWidth: 1.5, borderColor: c.v100, backgroundColor: c.v50, elevation: 0 }}>
-                  <AgentAvatar kind="equipo" size={64} />
-                  <View style={{ gap: 4, alignItems: 'center' }}>
-                    <T v="m">Sin agentes aún</T>
-                    <T v="s" color={c.muted}>
-                      Uno para cada meta
+                ) : null}
+              </Row>
+              {top ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Abrir ${top.name}`}
+                  onPress={() => router.push(`/agente/${top.id}`)}
+                  style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, paddingLeft: 10, paddingRight: 14, borderRadius: 999, backgroundColor: c.white, borderWidth: 1, borderColor: c.v100, opacity: pressed ? 0.7 : 1 }, shadow1]}
+                >
+                  <AgentAvatar agent={top} />
+                  <View style={{ flex: 1, minWidth: 0 }}>
+                    <T w={700} numberOfLines={1}>
+                      {top.name}
+                    </T>
+                    <T v="s" color={c.muted} numberOfLines={1}>
+                      {topPending ? `¿${topPending.title}?` : top.lastMessage ?? 'Escríbele o toca una frase'}
                     </T>
                   </View>
-                  <Row gap={8} style={{ justifyContent: 'center' }}>
-                    <Chip small icon={AGENT_KINDS.cobros.icon} label="Cobros" />
-                    <Chip small icon={AGENT_KINDS.pagos.icon} label="Pagos" />
-                    <Chip small icon={AGENT_KINDS.ahorro.icon} label="Ahorro" />
-                  </Row>
-                  <Button label="Crea tu primer agente" icon={Plus} onPress={() => router.push('/agente/nuevo')} style={{ alignSelf: 'stretch' }} />
-                </Card>
+                  {topPending ? <Badge label="Tu OK" kind="ask" /> : <T v="s" color={c.faint}>{whenLabel(top.lastMessageAt)}</T>}
+                </Pressable>
+              ) : (
+                <View style={{ alignItems: 'center', gap: 12, paddingTop: 8, paddingBottom: 4 }}>
+                  <T w={600} color={c.faint} style={{ fontSize: 16 }}>
+                    Aún no tienes ningún agente
+                  </T>
+                  <GradientPill label="Crear tu primer agente" onPress={() => router.push('/agente/nuevo')} />
+                </View>
               )}
 
-              <View style={{ flexDirection: 'row', gap: 10 }}>
-                <Pressable accessibilityRole="button" accessibilityLabel={`Sobre de impuestos ${formatCop(tax?.balanceCop ?? 0)}`} onPress={() => router.push('/sobres')} style={tile}>
-                  <IconTile icon={Lock} tone="g" size={34} />
-                  <T w={700} num>
-                    {formatCop(tax?.balanceCop ?? 0)}
+              <View style={{ flexDirection: 'row', gap: 10, alignItems: 'stretch' }}>
+                <Pressable accessibilityRole="button" accessibilityLabel={`Tus cofres ${formatCop(chestsCop)}`} onPress={() => router.push('/sobres')} style={({ pressed }) => [tile, shadow1, pressed && { opacity: 0.75 }]}>
+                  <ChestIcon />
+                  <T v="s" w={700}>
+                    Tus cofres
                   </T>
-                  <T v="s" color={c.muted}>
+                  <T v="s" w={700} num color={c.g700}>
+                    {formatCop(chestsCop)}
+                  </T>
+                </Pressable>
+                <Pressable accessibilityRole="button" accessibilityLabel={`Por aprobar: ${payCount}`} onPress={() => router.push(payCount ? { pathname: '/agentes', params: { f: 'pending' } } : '/agentes')} style={({ pressed }) => [tile, shadow1, pressed && { opacity: 0.75 }]}>
+                  <BellIcon3D count={payCount} />
+                  <T v="s" w={700}>
+                    Por aprobar
+                  </T>
+                  <T v="s" w={700} num color={c.a800}>
+                    {payCount} {payCount === 1 ? 'pago' : 'pagos'}
+                  </T>
+                </Pressable>
+                <Pressable accessibilityRole="button" accessibilityLabel={`Impuestos ${formatCop(taxCop)}`} onPress={() => router.navigate('/mis-reglas')} style={({ pressed }) => [tile, shadow1, pressed && { opacity: 0.75 }]}>
+                  <ShieldIcon3D />
+                  <T v="s" w={700}>
                     Impuestos
                   </T>
-                </Pressable>
-                <Pressable accessibilityRole="button" accessibilityLabel={`Otros sobres ${formatCop(others)}`} onPress={() => router.push('/sobres')} style={tile}>
-                  <IconTile icon={Home} tone="a" size={34} />
-                  <T w={700} num>
-                    {formatCop(others)}
-                  </T>
-                  <T v="s" color={c.muted}>
-                    Sobres
-                  </T>
-                </Pressable>
-                <Pressable accessibilityRole="button" accessibilityLabel="Pagos" onPress={() => router.push('/pagos')} style={tile}>
-                  <IconTile icon={ReceiptIcon} tone="v" size={34} />
-                  <T w={700} num>
-                    {pending.filter((p) => p.action.kind === 'pay').length} {pending.filter((p) => p.action.kind === 'pay').length === 1 ? 'pago' : 'pagos'}
-                  </T>
-                  <T v="s" color={c.muted}>
-                    Por aprobar
+                  <T v="s" w={700} num color={c.v700}>
+                    {formatCop(taxCop)}
                   </T>
                 </Pressable>
               </View>
-
-              {last ? (
-                <Card kind="flat" style={{ paddingVertical: 4 }}>
-                  <ListItem
-                    icon={last.kind === 'income' ? ArrowDownLeft : last.kind === 'blocked' ? Lock : ReceiptIcon}
-                    tone={last.kind === 'blocked' ? 'r' : last.kind === 'income' ? 'g' : 'n'}
-                    title={last.title}
-                    subtitle={whenLabel(last.at)}
-                    onPress={() => router.push('/historial')}
-                    a11y={`Último movimiento: ${last.title}`}
-                    right={
-                      last.amountCop !== undefined ? (
-                        <T w={700} num color={last.kind === 'income' ? c.g700 : last.kind === 'blocked' ? c.r700 : c.text}>
-                          {last.kind === 'income' ? '+' : (last.kind === 'pay' || last.kind === 'swap') && last.receiptId ? '−' : ''}
-                          {formatCop(last.amountCop)}
-                        </T>
-                      ) : null
-                    }
-                  />
-                </Card>
-              ) : null}
             </>
           );
         }}
@@ -218,4 +211,4 @@ export default function Inicio() {
   );
 }
 
-const tile = { flex: 1, borderRadius: 14, padding: 12, gap: 4, backgroundColor: c.white, borderWidth: 1, borderColor: c.line, minHeight: 44 } as const;
+const tile = { flex: 1, borderRadius: 18, padding: 12, gap: 6, backgroundColor: c.white, borderWidth: 1, borderColor: c.line, minHeight: 44 } as const;

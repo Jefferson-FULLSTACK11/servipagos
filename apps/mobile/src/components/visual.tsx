@@ -1,6 +1,6 @@
-import { ArrowLeftRight, PiggyBank, ReceiptText, Users, type LucideIcon } from 'lucide-react-native';
+import { ArrowLeftRight, PiggyBank, ReceiptText, Sparkles, Users, type LucideIcon } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 import type { Purpose } from '../api/types';
 import { c } from '../theme';
@@ -108,5 +108,24 @@ export function AgentAvatar({ agent, kind, size = 44 }: { agent?: { purpose?: st
     <Gradient from={from} to={to} radius={size / 2} style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
       <Icon size={Math.round(size * 0.48)} color="#fff" />
     </Gradient>
+  );
+}
+
+/** Píldora con degradado violeta → verde y sombra («Crear tu primer agente», «Crear agente»). */
+export function GradientPill({ label, onPress, icon: Icon = Sparkles, style }: { label: string; onPress: () => void; icon?: LucideIcon; style?: StyleProp<ViewStyle> }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      style={({ pressed }) => [{ borderRadius: 999, shadowColor: '#5B3FD1', shadowOpacity: 0.3, shadowRadius: 24, shadowOffset: { width: 0, height: 10 }, elevation: 8, opacity: pressed ? 0.85 : 1 }, style]}
+    >
+      <Gradient from={c.v500} to={c.g600} radius={999} style={{ minHeight: 50, paddingHorizontal: 24, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+        <Icon size={18} color="#fff" />
+        <T w={700} color="#fff">
+          {label}
+        </T>
+      </Gradient>
+    </Pressable>
   );
 }

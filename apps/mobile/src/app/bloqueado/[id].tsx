@@ -8,7 +8,7 @@ import { timeLabel } from '../../lib/validate';
 import { c } from '../../theme';
 
 const RULE_TEXT: Record<string, string> = {
-  sobre_impuestos: 'Usar el sobre de impuestos',
+  sobre_impuestos: 'Usar el cofre de impuestos',
   contacto_nuevo: 'Cuenta nueva sin tu aprobación',
   instruccion_en_documento: 'Un documento no da órdenes',
   tope_diario: 'Pasaba tu tope diario',

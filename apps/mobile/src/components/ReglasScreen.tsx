@@ -196,7 +196,7 @@ export function ReglasScreen({ tab }: { tab?: boolean }) {
                 <Hr />
                 <Row style={{ minHeight: 52 }} gap={10}>
                   <ShieldX size={18} color={c.r700} />
-                  <T style={{ flex: 1 }}>Usar el sobre de impuestos</T>
+                  <T style={{ flex: 1 }}>Usar el cofre de impuestos</T>
                 </Row>
               </Card>
 

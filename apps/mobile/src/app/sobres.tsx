@@ -7,19 +7,19 @@ import { Async, BackBtn, Badge, Bar, Button, Card, EmptyView, Row, Screen, T, To
 import { useApi } from '../hooks/useApi';
 import { c } from '../theme';
 
-/** 8.8 Sobres, solo lectura. QA-13: el de impuestos lleva candado y el agente no lo toca. */
+/** 8.8 Cofres, solo lectura. QA-13: el de impuestos lleva candado y el agente no lo toca. */
 export default function Sobres() {
   const r = useApi(() => api.state());
   return (
     <Screen>
-      <TopBar left={<BackBtn />} title="Tus sobres" />
+      <TopBar left={<BackBtn />} title="Tus cofres" />
       <T v="s" color={c.muted}>
         Plata con destino. El agente nunca la usa para otra cosa.
       </T>
-      <Async r={r} loadingLabel="Cargando sobres…">
+      <Async r={r} loadingLabel="Cargando cofres…">
         {(state) => {
           const total = state.envelopes.reduce((a, e) => a + e.balanceCop, 0);
-          if (!state.envelopes.length) return <EmptyView icon={Wallet} title="Sin sobres" />;
+          if (!state.envelopes.length) return <EmptyView icon={Wallet} title="Sin cofres" />;
           return (
             <>
               {state.envelopes.map((e) => {
@@ -51,7 +51,7 @@ export default function Sobres() {
                   </T>
                 </Row>
                 <Row>
-                  <T color={c.muted}>En sobres</T>
+                  <T color={c.muted}>En cofres</T>
                   <T w={700} num>
                     − {formatCop(total)}
                   </T>

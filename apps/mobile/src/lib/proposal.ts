@@ -35,7 +35,7 @@ export function lines(p: Proposal): Line[] {
     case 'update_rules':
       return [{ label: 'Cambiar tus reglas', value: a.origin === 'agent' ? 'Pedido por el agente' : 'Por ti', kind: 'neutral' }];
     case 'use_envelope':
-      return [{ label: `Usar el sobre ${a.envelope}`, value: a.origin === 'agent' ? 'Pedido por el agente' : 'Por ti', kind: 'neutral' }];
+      return [{ label: `Usar el cofre ${a.envelope}`, value: a.origin === 'agent' ? 'Pedido por el agente' : 'Por ti', kind: 'neutral' }];
   }
 }
 
@@ -43,7 +43,7 @@ export function destinationText(p: Proposal): string | undefined {
   const a = p.action;
   if (a.kind === 'pay') return `${a.destination.name}${a.destination.known ? ' · conocido' : ' · nuevo'}`;
   if (a.kind === 'swap') return 'Tu saldo en pesos';
-  if (a.kind === 'reserve_tax') return 'Sobre de impuestos';
+  if (a.kind === 'reserve_tax') return 'Cofre de impuestos';
   return undefined;
 }
 
