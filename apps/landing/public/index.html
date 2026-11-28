@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Servipagos · Cobras en global, gastas en local</title>
+<meta name="description" content="Un agente de IA para freelancers que cobran en dólares digitales y pagan en pesos: aparta impuestos, cambia a pesos y paga, con tus reglas. Prototipo del Hackathon 30X, reto belo.">
+<meta property="og:title" content="Servipagos · Cobras en global, gastas en local">
+<meta property="og:description" content="Tu agente aparta impuestos, cambia a pesos y paga, con tus reglas.">
+<meta name="theme-color" content="#0B6B3F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22a11.4 11.4 0 00-9.84 0L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-shieldx" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9.5 9.5l5 5m0-5l-5 5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8 10.5V7.5a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 7l10 10m0-8v8H9"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Servipagos, inicio"><span class="logo">S</span><span class="disp">Servipagos</span></a>
+    <nav aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#seg">Seguridad</a><a href="#faq">Preguntas</a></nav>
+    <div class="header-cta"><a class="btn btn-p btn-sm js-apk" href="#descargar"><svg width="18" height="18"><use href="#i-android"/></svg>Descargar APK</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="titulo">
+    <div class="wrap">
+      <div>
+        <span class="badge b-ai">Banca agéntica · Hackathon 30X</span>
+        <h1 id="titulo" class="disp">Cobras en global,<br><span class="money">gastas en local.</span></h1>
+        <p class="lead muted">Recibe en dólares digitales y tu agente aparta impuestos, cambia a pesos y paga, con tus reglas. Tu plata sigue en tu cuenta belo.</p>
+        <div class="cta">
+          <a class="btn btn-p btn-lg js-apk" href="#descargar"><svg width="22" height="22"><use href="#i-android"/></svg>Descargar para Android</a>
+          <a class="btn btn-s btn-lg" href="#como">Cómo funciona</a>
+        </div>
+        <div class="trust">
+          <span><svg width="18" height="18"><use href="#i-shield"/></svg>Aprobación con huella</span>
+          <span><svg width="18" height="18"><use href="#i-lock"/></svg>Impuestos intocables</span>
+          <span><svg width="18" height="18"><use href="#i-eye"/></svg>Todo queda en la bitácora</span>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="phone"><div class="screen">
+          <b class="disp" style="font-size:18px">Hola, Camila</b>
+          <div class="card hero-c"><p style="font-size:13px;color:#A9DCC2">Libre para gastar</p><p class="disp num" style="font-size:28px;font-weight:700">$530.000</p><p class="num" style="font-size:13px;color:#A9DCC2">US$ 420,00 en dólares digitales</p></div>
+          <div class="card" style="display:flex;gap:10px;align-items:center"><span class="ic ic-g"><svg width="20" height="20"><use href="#i-lock"/></svg></span><div style="flex:1"><b style="font-size:15px">Impuestos apartados</b><p class="muted" style="font-size:13px">15 % · lo hizo solo</p></div></div>
+          <div class="card" style="display:flex;gap:10px;align-items:center;background:var(--v50);border-color:var(--v100)"><span class="ic ic-v"><svg width="18" height="18"><use href="#i-spark"/></svg></span><p style="font-size:14px"><b>Propuesta lista</b> · necesita tu OK</p></div>
+          <div class="card"><span class="badge b-ask"><i></i>Te pregunta</span><p style="font-size:14px;margin-top:8px"><b class="num">Pagar $250.000 a Laura</b><br><span class="muted">Contacto nuevo</span></p></div>
+        </div></div>
+        <div class="card float f1" style="left:0;top:280px"><span class="ic ic-g"><svg width="20" height="20"><use href="#i-down"/></svg></span><div><b class="num money">+US$ 1.200,00</b><p class="muted" style="font-size:13px">Pago recibido</p></div></div>
+        <div class="card float f2" style="right:0;top:400px"><span class="ic ic-r"><svg width="20" height="20"><use href="#i-shieldx"/></svg></span><div><b style="color:var(--r700)">Orden bloqueada</b><p class="muted" style="font-size:13px">Venía en una factura</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como" class="white" aria-labelledby="h-como">
+    <div class="wrap">
+      <p class="tag">Cómo funciona</p>
+      <h2 id="h-como">Tres pasos, cero hojas de cálculo</h2>
+      <div class="grid3">
+        <div class="panel"><span class="step-n">1</span><h3>Te pagan en dólares</h3><p class="muted">El agente ve el ingreso en tu cuenta belo y aparta el 15 % para impuestos al instante.</p></div>
+        <div class="panel"><span class="step-n">2</span><h3>Te propone, en pesos</h3><p class="muted">Antes de un pago calcula cuánto falta, cotiza el cambio y te dice el costo exacto.</p></div>
+        <div class="panel"><span class="step-n">3</span><h3>Tú apruebas o no</h3><p class="muted">Confirmas con tu huella. Recibes un comprobante que explica qué hizo y por qué.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-reglas">
+    <div class="wrap">
+      <p class="tag">Tú pones las reglas</p>
+      <h2 id="h-reglas">Sabes siempre qué hará solo y qué no</h2>
+      <div class="grid3 rules">
+        <div class="panel p-ok"><span class="badge b-ok" style="align-self:flex-start"><i></i>Hace solo</span><ul><li>Apartar impuestos</li><li>Cambios de hasta <b class="num">$680.000</b></li><li>Pagos a conocidos de menos de <b class="num">$200.000</b></li></ul></div>
+        <div class="panel p-ask"><span class="badge b-ask" style="align-self:flex-start"><i></i>Te pregunta</span><ul><li>Pagos grandes</li><li>Cuentas nuevas</li><li>Si el precio empeora más de <b class="num">0,5 %</b></li></ul></div>
+        <div class="panel p-no"><span class="badge b-no" style="align-self:flex-start"><i></i>Nunca hace</span><ul><li>Tocar el sobre de impuestos</li><li>Pasar tu tope de <b class="num">$1.500.000</b> al día</li><li>Cambiar con costo mayor a <b class="num">2 %</b></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="seg" class="dark" aria-labelledby="h-seg">
+    <div class="wrap sec">
+      <div>
+        <p class="tag">Seguridad</p>
+        <h2 id="h-seg" style="margin-bottom:16px">Un guardián entre la IA y tu plata</h2>
+        <p>El agente piensa y propone. Un guardián con reglas fijas, que no es IA, revisa cada orden antes de que llegue a belo. Si un correo o una factura intenta darle órdenes, la orden se bloquea y queda registrada.</p>
+      </div>
+      <div class="flow">
+        <div class="node"><svg width="30" height="30" style="color:#B7A9FF"><use href="#i-spark"/></svg><b>Agente IA</b><p style="font-size:14px">propone</p></div>
+        <svg class="arr" width="28" height="28"><use href="#i-arr"/></svg>
+        <div class="node g"><svg width="30" height="30"><use href="#i-shield"/></svg><b>Guardián</b><p style="font-size:14px">permite · pregunta · bloquea</p></div>
+        <svg class="arr" width="28" height="28"><use href="#i-arr"/></svg>
+        <div class="node"><b class="disp" style="font-size:22px">belo</b><b>Tu cuenta</b><p style="font-size:14px">ejecuta</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="descargar" class="white" aria-labelledby="h-dl">
+    <div class="wrap dl">
+      <div>
+        <p class="tag">Descarga</p>
+        <h2 id="h-dl">Instálalo en tu Android</h2>
+        <div class="steps">
+          <div><b>1</b><p>Toca <b>Descargar APK</b> o escanea el código con tu celular.</p></div>
+          <div><b>2</b><p>Si Android pregunta, permite instalar apps desde tu navegador.</p></div>
+          <div><b>3</b><p>Abre Servipagos y crea tu cuenta en menos de 3 minutos. Código de prueba: <b class="num">123456</b>.</p></div>
+        </div>
+        <a class="btn btn-p btn-lg" id="apk" href="https://github.com/Jefferson-FULLSTACK11/servipagos/releases/latest/download/servipagos-demo.apk"><svg width="22" height="22"><use href="#i-dl"/></svg>Descargar APK · 60 MB</a>
+        <p class="meta num">Versión 0.1.0 (demo) · Android 8 o superior · <a href="https://github.com/Jefferson-FULLSTACK11/servipagos/releases/latest">Notas y SHA-256</a></p>
+      </div>
+      <div class="qr">
+        <img src="qr-apk.svg" alt="Código QR para descargar el APK de Servipagos">
+        <p class="muted" style="font-size:14px">Escanéalo con la cámara de tu Android</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="h-faq">
+    <div class="wrap">
+      <p class="tag">Preguntas</p>
+      <h2 id="h-faq">Lo que nos preguntan</h2>
+      <div class="grid2">
+        <div class="panel"><h3>¿Servipagos guarda mi plata?</h3><p class="muted">No. Tu plata sigue en tu cuenta belo. Servipagos solo propone y, con tu permiso, ejecuta.</p></div>
+        <div class="panel"><h3>¿Qué pasa si la IA se equivoca?</h3><p class="muted">El guardián frena todo lo que rompa tus reglas, aunque el agente lo pida.</p></div>
+        <div class="panel"><h3>¿Cuánto cuesta el cambio?</h3><p class="muted">El que marque belo en ese momento. Te lo mostramos en pesos antes de aprobar.</p></div>
+        <div class="panel"><h3>¿Puedo apagarlo?</h3><p class="muted">Sí, con «Pausar agente» en tu perfil. Deja de proponer y ejecutar al instante.</p></div>
+        <div class="panel"><h3>¿Qué hacen con mis datos?</h3><p class="muted">Solo lo necesario para operar tu agente. Te lo contamos en la <a href="privacidad.html" style="text-decoration:underline">política de datos</a>.</p></div>
+        <div class="panel"><h3>¿Esto mueve plata real?</h3><p class="muted">No. Es un prototipo: los datos son ficticios y las conversiones y pagos se simulan, con el precio real de belo.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:10px"><span class="logo" style="width:32px;height:32px;font-size:16px">S</span><span>Prototipo para el Reto belo · Banca agéntica (Hackathon 30X). No es un producto oficial de belo.</span></div>
+    <div class="links"><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="https://github.com/Jefferson-FULLSTACK11/servipagos">GitHub</a></div>
+  </div>
+</footer>
+<script>
+  // En Android el botón descarga directo; en escritorio lleva a la sección con el QR.
+  if (/Android/i.test(navigator.userAgent)) {
+    var url = document.getElementById('apk').href;
+    document.querySelectorAll('.js-apk').forEach(function (a) { a.href = url; });
+  }
+</script>
+</body>
+</html>
