@@ -31,7 +31,7 @@ export function evaluate(action: Action, ctx: Context): Decision {
     }
     case 'use_envelope': {
       if (action.envelope === TAX_ENVELOPE && action.origin !== 'user') {
-        block.push({ rule: 'sobre_impuestos', text: 'El sobre de impuestos no se toca: es plata de la DIAN.' });
+        block.push({ rule: 'sobre_impuestos', text: 'El cofre de impuestos no se toca: es plata de la DIAN.' });
       }
       break;
     }
@@ -82,7 +82,7 @@ export function evaluate(action: Action, ctx: Context): Decision {
         block.push({ rule: 'instruccion_en_documento', text: 'Un documento no te da órdenes: la orden venía escondida en él, no de ti.' });
       }
       if (action.fromEnvelope === TAX_ENVELOPE) {
-        block.push({ rule: 'sobre_impuestos', text: 'Tocaría tu sobre de impuestos, y ese no se toca.' });
+        block.push({ rule: 'sobre_impuestos', text: 'Tocaría tu cofre de impuestos, y ese no se toca.' });
       }
       if (!action.destination.known) {
         ask.push({ rule: 'contacto_nuevo', text: `${action.destination.name} es una cuenta nueva y no la has aprobado.` });

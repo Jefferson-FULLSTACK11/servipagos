@@ -222,10 +222,11 @@ export class Servipagos {
   }
 
   private async blockedEvent(p: StoredProposal, documentExcerpt?: string) {
-    const doc = documentExcerpt ? ` Texto del documento: «${documentExcerpt}»` : '';
+    // Con documento, el detalle es la cita textual de la orden (las reglas rotas ya van aparte).
+    const detail = documentExcerpt ? `«${documentExcerpt}»` : reasonsText(p.decision);
     await this.event({
       kind: 'blocked', verdict: 'BLOQUEA', title: `Bloqueé: ${p.title}`,
-      amountCop: amountOf(p.action), detail: reasonsText(p.decision) + doc, proposalId: p.id,
+      amountCop: amountOf(p.action), detail, proposalId: p.id,
     });
   }
 
