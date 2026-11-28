@@ -104,7 +104,7 @@ async function seenSet() {
   return seen;
 }
 
-/** Retraso de la próxima notificación (botón «Simular pedido de pago (10 s)» de Perfil › Demo). */
+/** Retraso de la próxima notificación (botón «Simular pedido de pago (10 s)» de Perfil › Demo); -1 = no avisar. */
 let nextDelaySec = 0;
 export function delayNextNotification(sec: number) {
   nextDelaySec = sec;
@@ -125,7 +125,9 @@ export async function notifyAwaiting(proposals: Proposal[], agentNames: Record<s
   nextDelaySec = 0;
   for (const p of todo) {
     s.add(p.id);
+    if (delay < 0) continue;
     const { title, body } = notifContent(p, agentNames[p.agentId]);
+    void scheduleReminder(p, agentNames[p.agentId], delay + REMIND_SEC);
     try {
       await Notifications.scheduleNotificationAsync({
         identifier: `aprobar-${p.id}`,
@@ -152,10 +154,35 @@ export async function notifyAwaiting(proposals: Proposal[], agentNames: Record<s
   }
 }
 
-/** Quita la notificación de una propuesta (ya se aprobó, rechazó o venció). */
+/** Recordatorio: si la aprobación sigue sin respuesta ~1 h después, se avisa otra vez. */
+const REMIND_SEC = 60 * 60;
+
+export async function scheduleReminder(p: Proposal, agentName: string | undefined, seconds: number) {
+  try {
+    await setupNotifications();
+    await Notifications.scheduleNotificationAsync({
+      identifier: `recordar-${p.id}`,
+      content: {
+        title: 'Servipagos · Recordatorio',
+        body: `${agentName || 'Tu agente'} sigue esperando: ¿${p.title}? · el precio se actualiza al aprobar`,
+        data: { proposalId: p.id, agentId: p.agentId, url: `/aprobar/${p.id}`, reminder: true },
+        priority: Notifications.AndroidNotificationPriority.MAX,
+        color: '#0E8A4F',
+        autoDismiss: true,
+      },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: Math.max(1, Math.round(seconds)), channelId: CHANNEL },
+    });
+  } catch {
+    // Sin recordatorio: el pedido sigue en el chat y en Agentes.
+  }
+}
+
+/** Quita la notificación y el recordatorio de una propuesta (ya se aprobó, rechazó o se volvió a proponer). */
 export function dismissFor(proposalId: string) {
-  void Notifications.dismissNotificationAsync(`aprobar-${proposalId}`).catch(() => {});
-  void Notifications.cancelScheduledNotificationAsync(`aprobar-${proposalId}`).catch(() => {});
+  for (const k of [`aprobar-${proposalId}`, `recordar-${proposalId}`]) {
+    void Notifications.dismissNotificationAsync(k).catch(() => {});
+    void Notifications.cancelScheduledNotificationAsync(k).catch(() => {});
+  }
 }
 
 const rejected = new Set<string>();

@@ -1,6 +1,7 @@
 import { formatCop } from '@servipagos/guardian';
 import { router } from 'expo-router';
 import {
+  AlarmClock,
   Bell,
   BellRing,
   ChevronDown,
@@ -25,7 +26,7 @@ import { api, errorText, usingFake } from '../../api/client';
 import { signOutGoogle } from '../../auth/google';
 import { Async, Badge, Button, Card, Chip, Hr, ListItem, Row, Screen, T, Toggle } from '../../components/ui';
 import { useApi } from '../../hooks/useApi';
-import { askNotifPermission, delayNextNotification } from '../../lib/notify';
+import { askNotifPermission, delayNextNotification, scheduleReminder } from '../../lib/notify';
 import { prettyPhone } from '../../lib/validate';
 import { DEFAULT_API_URL, LAN_API_URL, logout, resetOnboarding, setSettings, useSettings } from '../../store/settings';
 import { c, fonts } from '../../theme';
@@ -84,6 +85,36 @@ function Demo({ onChanged }: { onChanged: () => void }) {
                   }
                 },
                 'Listo: sal al escritorio. El aviso llega en 10 s.',
+              )
+            }
+          />
+          <Button
+            sm
+            kind="s"
+            label={busy === 'rem' ? 'Programando…' : 'Simular recordatorio (10 s)'}
+            icon={AlarmClock}
+            loading={busy === 'rem'}
+            onPress={() =>
+              void run(
+                'rem',
+                async () => {
+                  if (!(await askNotifPermission())) throw new Error('Activa las notificaciones de Servipagos en Ajustes');
+                  const agents = await api.agents();
+                  let p = (await api.proposals('awaiting_approval')).find((x) => x.action.kind === 'pay');
+                  if (!p) {
+                    const a = agents.find((x) => /equipo/i.test(x.name)) ?? agents.find((x) => x.purpose === 'pagos') ?? agents[0];
+                    if (!a) throw new Error('Crea un agente primero');
+                    delayNextNotification(-1);
+                    const r = await api.chat(a.id, { text: 'Págale 250 mil a Laura' });
+                    p = r.proposals.find((x) => x.status === 'awaiting_approval');
+                    if (!p) {
+                      delayNextNotification(0);
+                      throw new Error('El agente no dejó el pago en espera');
+                    }
+                  }
+                  await scheduleReminder(p, agents.find((x) => x.id === p!.agentId)?.name, 10);
+                },
+                'Listo: sal al escritorio. El recordatorio llega en 10 s.',
               )
             }
           />

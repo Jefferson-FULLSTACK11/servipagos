@@ -1,6 +1,6 @@
 import { formatCop } from '@servipagos/guardian';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Check, Clock, Fingerprint, LockKeyhole, ReceiptText, ShieldAlert, Users, X } from 'lucide-react-native';
+import { Check, Clock, Fingerprint, LockKeyhole, ReceiptText, RefreshCw, ShieldAlert, Users, X } from 'lucide-react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, BackHandler, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,7 +11,7 @@ import { Keypad, PinDots } from '../../components/Keypad';
 import { useNow } from '../../components/ProposalCard';
 import { Badge, Button, Card, IconBtn, Row, T } from '../../components/ui';
 import { useColumn } from '../../lib/layout';
-import { dismissFor } from '../../lib/notify';
+import { delayNextNotification, dismissFor } from '../../lib/notify';
 import { verifyPin } from '../../lib/pin';
 import { expiresAt, mmss } from '../../lib/proposal';
 import { c, shadow2 } from '../../theme';
@@ -37,6 +37,7 @@ export default function AprobarPush() {
   const [pin, setPin] = useState('');
   const [fails, setFails] = useState(0);
   const [receipt, setReceipt] = useState<Receipt | undefined>();
+  const [requoting, setRequoting] = useState(false);
   const asked = useRef(false);
 
   const approve = useCallback(
@@ -115,6 +116,32 @@ export default function AprobarPush() {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => phase === 'working');
     return () => sub.remove();
   }, [phase]);
+
+  /** Propuesta vencida (p. ej. desde el recordatorio): se pide de nuevo y la API recotiza. */
+  async function requote() {
+    if (!p || p.action.kind !== 'pay') return;
+    setRequoting(true);
+    setErr('');
+    try {
+      const a = p.action;
+      const miles = a.amountCop % 1000 === 0 ? `${a.amountCop / 1000} mil` : String(a.amountCop);
+      delayNextNotification(-1);
+      const r = await api.chat(p.agentId, { text: `Págale ${miles} a ${a.destination.name}` });
+      dismissFor(p.id);
+      const np = r.proposals.find((x) => x.status === 'awaiting_approval');
+      if (np) router.replace(`/aprobar/${np.id}`);
+      else {
+        delayNextNotification(0);
+        const last = r.messages.filter((m) => m.role === 'agent').pop();
+        setErr(last?.text ?? 'Tu agente no dejó un pago nuevo por aprobar.');
+      }
+    } catch (e) {
+      delayNextNotification(0);
+      setErr(errorText(e));
+    } finally {
+      setRequoting(false);
+    }
+  }
 
   async function reject() {
     if (!p) return close();
@@ -239,6 +266,14 @@ export default function AprobarPush() {
                             : 'Venció sin respuesta. No se pagó nada.')}
                     </T>
                   </Card>
+                  {pay && p.status !== 'rejected' && p.status !== 'blocked' && !err ? (
+                    <>
+                      <T v="s" color={c.muted} center>
+                        El precio se actualiza al aprobar: tu agente vuelve a cotizar y te pregunta otra vez.
+                      </T>
+                      <Button label="Volver a cotizar" icon={RefreshCw} loading={requoting} onPress={() => void requote()} />
+                    </>
+                  ) : null}
                   <Button kind="s" label="Cerrar" onPress={close} />
                 </View>
               ) : phase === 'pin' ? (
@@ -298,6 +333,9 @@ export default function AprobarPush() {
                     </T>
                   </Row>
                   <Button kind="g" label="Rechazar" disabled={phase === 'working'} onPress={() => void reject()} style={{ minHeight: 44, alignSelf: 'stretch' }} />
+                  <T v="s" color={c.faint} center style={{ fontSize: 12 }}>
+                    Sin respuesta en 1 h → te lo recordamos · el precio se actualiza al aprobar
+                  </T>
                 </>
               ) : null}
             </>

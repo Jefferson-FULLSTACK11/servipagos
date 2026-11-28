@@ -215,6 +215,9 @@ export function ApproveSheet({
                 <Button label={working ? 'Aprobando…' : 'Aprobar con huella'} icon={Fingerprint} loading={working} onPress={() => void start()} />
               )}
               <Button kind="g" label="No, gracias" disabled={working} onPress={() => void reject()} style={{ minHeight: 44 }} />
+              <T v="s" color={c.faint} center style={{ fontSize: 12 }}>
+                Sin respuesta en 1 h → te lo recordamos · el precio se actualiza al aprobar
+              </T>
             </ScrollView>
           </View>
         </KeyboardAvoidingView>
