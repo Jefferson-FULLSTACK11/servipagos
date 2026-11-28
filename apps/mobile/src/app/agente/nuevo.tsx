@@ -79,6 +79,7 @@ export default function NuevoAgente() {
             Nombre
           </T>
           <TextInput
+            maxFontSizeMultiplier={1.3}
             value={name}
             onChangeText={(t) => setName(t.slice(0, 30))}
             placeholder={sel.name}

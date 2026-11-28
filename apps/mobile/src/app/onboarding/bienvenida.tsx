@@ -9,10 +9,12 @@ import { ProtoChip, goStep } from '../../components/onb';
 import { setSettings } from '../../store/settings';
 import { Badge, Button, Card, ListItem, T } from '../../components/ui';
 import { Gradient, Logo } from '../../components/visual';
+import { useColumn } from '../../lib/layout';
 import { c } from '../../theme';
 
 export default function Bienvenida() {
   const [busy, setBusy] = useState(false);
+  const col = useColumn();
 
   async function google() {
     setBusy(true);
@@ -30,7 +32,7 @@ export default function Bienvenida() {
   return (
     <Gradient from="#0B3A26" to="#06180F" angle={170} glow style={{ flex: 1 }}>
       <StatusBar style="light" />
-      <SafeAreaView style={{ flex: 1, paddingHorizontal: 20, paddingBottom: 16, gap: 16 }}>
+      <SafeAreaView style={[{ flex: 1, paddingHorizontal: 20, paddingBottom: 16, gap: 16 }, col]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 16 }}>
           <Logo />
           <T v="m" color="#fff" style={{ fontSize: 20 }}>

@@ -4,6 +4,7 @@ import { ArrowUp, FileText, Paperclip, RefreshCw, ShieldCheck, SlidersHorizontal
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, KeyboardAvoidingView, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useGutter } from '../../lib/layout';
 import { api, errorText } from '../../api/client';
 import type { Agent, ChatDocument, Message, Proposal, State } from '../../api/types';
 import { ApproveSheet } from '../../components/ApproveSheet';
@@ -40,6 +41,8 @@ function ToolChip({ name }: { name: string }) {
 export default function AgentChat() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const listRef = useRef<FlatList<Item>>(null);
+  const gx = useGutter(16);
+  const gc = useGutter(14);
   const [extra, setExtra] = useState<Item[]>([]);
   const [props, setProps] = useState<Record<string, Proposal>>({});
   const [text, setText] = useState('');
@@ -184,7 +187,7 @@ export default function AgentChat() {
 
   return (
     <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1, backgroundColor: c.white }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: c.line }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: gx, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: c.line }}>
         <BackBtn />
         <AgentAvatar emoji={agent?.emoji} size={40} />
         <View style={{ flex: 1 }}>
@@ -209,7 +212,7 @@ export default function AgentChat() {
               keyExtractor={(m) => m.id}
               renderItem={renderItem}
               inverted
-              contentContainerStyle={{ padding: 16, gap: 10, flexGrow: 1 }}
+              contentContainerStyle={{ paddingVertical: 16, paddingHorizontal: gx, gap: 10, flexGrow: 1 }}
               keyboardShouldPersistTaps="handled"
               ListEmptyComponent={
                 <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, paddingTop: 60, transform: [{ scaleX: -1 }, { scaleY: -1 }] }}>
@@ -225,7 +228,7 @@ export default function AgentChat() {
           )}
         </View>
 
-        <View style={{ backgroundColor: c.white, borderTopWidth: 1, borderTopColor: c.line, paddingHorizontal: 14, paddingTop: 10, paddingBottom: 10, gap: 10 }}>
+        <View style={{ backgroundColor: c.white, borderTopWidth: 1, borderTopColor: c.line, paddingHorizontal: gc, paddingTop: 10, paddingBottom: 10, gap: 10 }}>
           {sendErr ? (
             <T v="s" color={c.r700} accessibilityLiveRegion="assertive">
               {sendErr}
@@ -255,6 +258,7 @@ export default function AgentChat() {
               <Paperclip size={20} color={doc ? c.g700 : c.muted} />
             </Pressable>
             <TextInput
+              maxFontSizeMultiplier={1.3}
               value={text}
               onChangeText={setText}
               placeholder="Pregúntale a tu agente…"

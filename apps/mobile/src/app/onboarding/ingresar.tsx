@@ -116,6 +116,7 @@ export default function Ingresar() {
             <T w={700}>+57</T>
             <View style={{ width: 1, height: 24, backgroundColor: c.line }} />
             <TextInput
+              maxFontSizeMultiplier={1.3}
               value={phone}
               onChangeText={(t) => {
                 setMissing(false);

@@ -7,6 +7,7 @@ import type { State } from '../api/types';
 import { confirmIdentity } from '../auth/biometric';
 import { Async, BackBtn, Badge, Button, Card, Chip, Hr, Row, Screen, T, TopBar, verdictBadge } from '../components/ui';
 import { useApi } from '../hooks/useApi';
+import { useColumn } from '../lib/layout';
 import { c, fonts } from '../theme';
 
 type Key = 'taxPct' | 'autoSwapMaxCop' | 'autoPayMaxCop' | 'maxPriceWorsenPct' | 'dailyMaxCop' | 'maxSwapCostPct';
@@ -63,6 +64,7 @@ export default function Reglas() {
     const [state, profiles] = await Promise.all([api.state(), api.profiles().catch(() => PROFILES)]);
     return { state, profiles };
   });
+  const col = useColumn();
   const [draft, setDraft] = useState<Rules>();
   const [editing, setEditing] = useState<Key>();
   const [input, setInput] = useState('');
@@ -241,11 +243,12 @@ export default function Reglas() {
       <Modal visible={!!editing} transparent animationType="fade" onRequestClose={() => setEditing(undefined)}>
         <KeyboardAvoidingView behavior="padding" style={{ flex: 1, backgroundColor: 'rgba(11,31,23,.5)', justifyContent: 'center', padding: 24 }}>
           {editing ? (
-            <Card style={{ gap: 12 }}>
+            <Card style={[{ gap: 12 }, col]}>
               <T w={700}>{LABEL[editing]}</T>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 56, borderRadius: 14, borderWidth: 1.5, borderColor: c.g600, paddingHorizontal: 16 }}>
                 {COP_KEYS.includes(editing) ? <T v="m">$</T> : null}
                 <TextInput
+                  maxFontSizeMultiplier={1.3}
                   value={COP_KEYS.includes(editing) ? (input.replace(/\D/g, '') ? Number(input.replace(/\D/g, '')).toLocaleString('es-CO').replace(/,/g, '.') : '') : input}
                   onChangeText={(t) => setInput(COP_KEYS.includes(editing) ? t.replace(/\D/g, '') : t.replace(/[^\d,.]/g, ''))}
                   keyboardType={COP_KEYS.includes(editing) ? 'number-pad' : 'decimal-pad'}

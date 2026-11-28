@@ -9,6 +9,7 @@ import { getSettings, logout, setSettings, useSettings } from '../store/settings
 import { c } from '../theme';
 import { Button, T } from './ui';
 import { Gradient, Logo } from './visual';
+import { useColumn } from '../lib/layout';
 
 const AWAY_MS = 60_000;
 
@@ -24,6 +25,7 @@ function shouldLock() {
  */
 export function LockGate() {
   const [locked, setLocked] = useState(shouldLock);
+  const col = useColumn();
   const [phase, setPhase] = useState<'asking' | 'retry' | 'fallback'>('asking');
   const awayAt = useRef<number | null>(null);
   const asking = useRef(false);
@@ -67,7 +69,7 @@ export function LockGate() {
     <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}>
       <Gradient from="#0B3A26" to="#06180F" angle={170} glow style={{ flex: 1 }}>
         <StatusBar style="light" />
-        <SafeAreaView style={{ flex: 1, padding: 20, gap: 10 }}>
+        <SafeAreaView style={[{ flex: 1, padding: 20, gap: 10 }, col]}>
           <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 18 }}>
             <Logo size={56} />
             <T v="xl" color="#fff" center>

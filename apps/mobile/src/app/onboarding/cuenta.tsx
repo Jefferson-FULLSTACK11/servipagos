@@ -74,13 +74,14 @@ export default function Cuenta() {
           <T color={c.muted}>Te enviamos un código por WhatsApp o SMS.</T>
         </View>
         <Field label="Nombre" focus={focus === 'n'}>
-          <TextInput value={name} onChangeText={setName} placeholder="Camila Ríos" placeholderTextColor={c.faint} style={inputStyle} accessibilityLabel="Nombre" onFocus={() => setFocus('n')} autoCapitalize="words" />
+          <TextInput maxFontSizeMultiplier={1.3} value={name} onChangeText={setName} placeholder="Camila Ríos" placeholderTextColor={c.faint} style={inputStyle} accessibilityLabel="Nombre" onFocus={() => setFocus('n')} autoCapitalize="words" />
         </Field>
         <View>
           <Field label="Celular" focus={focus === 'p'} err={phoneErr}>
             <T w={700}>+57</T>
             <View style={{ width: 1, height: 24, backgroundColor: c.line }} />
             <TextInput
+              maxFontSizeMultiplier={1.3}
               value={phone}
               onChangeText={(t) => setPhone(t.replace(/\s/g, '').slice(0, 10))}
               placeholder="300 555 0142"
@@ -99,7 +100,7 @@ export default function Cuenta() {
           ) : null}
         </View>
         <Field label="Correo (opcional)" focus={focus === 'e'}>
-          <TextInput value={email} onChangeText={setEmail} placeholder="camila@correo.co" placeholderTextColor={c.faint} keyboardType="email-address" autoCapitalize="none" style={inputStyle} accessibilityLabel="Correo" onFocus={() => setFocus('e')} />
+          <TextInput maxFontSizeMultiplier={1.3} value={email} onChangeText={setEmail} placeholder="camila@correo.co" placeholderTextColor={c.faint} keyboardType="email-address" autoCapitalize="none" style={inputStyle} accessibilityLabel="Correo" onFocus={() => setFocus('e')} />
         </Field>
         <ConsentChecks terms={terms} analytics={analytics} onTerms={setTerms} onAnalytics={setAnalytics} />
         <ProtoChip />

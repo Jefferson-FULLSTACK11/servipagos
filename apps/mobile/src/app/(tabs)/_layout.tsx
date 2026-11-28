@@ -4,6 +4,7 @@ import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { T } from '../../components/ui';
 import { Gradient } from '../../components/visual';
+import { useColumn } from '../../lib/layout';
 import { c } from '../../theme';
 
 const TABS: Record<string, { label: string; icon: LucideIcon; fab?: boolean }> = {
@@ -15,10 +16,11 @@ const TABS: Record<string, { label: string; icon: LucideIcon; fab?: boolean }> =
 
 function TabBar({ state, navigateToTab }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
-  return (
+  const col = useColumn();
+  const bar = (
     <View
       accessibilityRole="tablist"
-      style={{
+      style={[{
         flexDirection: 'row',
         justifyContent: 'space-around',
         alignItems: 'flex-start',
@@ -27,7 +29,7 @@ function TabBar({ state, navigateToTab }: BottomTabBarProps) {
         borderTopColor: c.line,
         paddingTop: 8,
         paddingBottom: Math.max(insets.bottom, 10),
-      }}
+      }, col && { borderLeftWidth: 1, borderRightWidth: 1, borderColor: c.line, borderTopLeftRadius: 20, borderTopRightRadius: 20 }, col]}
     >
       {state.routes.map((route, i) => {
         const meta = TABS[route.name];
@@ -63,6 +65,8 @@ function TabBar({ state, navigateToTab }: BottomTabBarProps) {
       })}
     </View>
   );
+  // Tablet: la barra mide lo que la columna y queda centrada sobre el fondo.
+  return col ? <View style={{ backgroundColor: c.bg }}>{bar}</View> : bar;
 }
 
 export default function TabsLayout() {

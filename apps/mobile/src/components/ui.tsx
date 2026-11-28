@@ -17,6 +17,7 @@ import {
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import type { Verdict } from '@servipagos/guardian';
 import { ApiError } from '../api/errors';
+import { useColumn } from '../lib/layout';
 import { c, radius, shadow1, text, tnum, weight, type Variant } from '../theme';
 
 /* ---------- Texto ---------- */
@@ -34,6 +35,7 @@ export function T({ v = 'b', color, w, num, center, style, ...rest }: TProps) {
   const display = v === 'xl' || v === 'l' || v === 'm';
   return (
     <Text
+      maxFontSizeMultiplier={1.3}
       {...rest}
       style={[
         text[v],
@@ -68,7 +70,8 @@ export function Screen({
   footer?: ReactNode;
   refresh?: ReactNode;
 }) {
-  const inner = [styles.body, contentStyle];
+  const col = useColumn();
+  const inner = [styles.body, col, contentStyle];
   return (
     <SafeAreaView edges={edges} style={[{ flex: 1, backgroundColor: dark ? c.ink : c.bg }, style]}>
       {scroll ? (
@@ -78,7 +81,7 @@ export function Screen({
       ) : (
         <View style={[inner, { flex: 1 }]}>{children}</View>
       )}
-      {footer}
+      {footer ? <View style={col}>{footer}</View> : null}
     </SafeAreaView>
   );
 }

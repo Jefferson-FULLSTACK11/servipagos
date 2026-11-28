@@ -68,6 +68,7 @@ function Demo({ onChanged }: { onChanged: () => void }) {
             URL de la API
           </T>
           <TextInput
+            maxFontSizeMultiplier={1.3}
             value={url}
             onChangeText={setUrl}
             autoCapitalize="none"

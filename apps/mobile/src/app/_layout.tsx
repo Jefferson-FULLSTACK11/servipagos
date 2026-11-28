@@ -12,10 +12,12 @@ import { GooglePicker } from '../components/GooglePicker';
 import { LockGate } from '../components/LockGate';
 import { T } from '../components/ui';
 import { useOffline } from '../hooks/useApi';
+import { applyOrientation } from '../lib/layout';
 import { loadSettings } from '../store/settings';
 import { c } from '../theme';
 
 void SplashScreen.preventAutoHideAsync().catch(() => {});
+applyOrientation();
 
 function OfflineBanner() {
   const offline = useOffline();
