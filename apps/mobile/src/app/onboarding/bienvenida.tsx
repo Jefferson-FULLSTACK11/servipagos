@@ -45,7 +45,7 @@ export default function Bienvenida() {
         </View>
 
         <T v="xl" color="#fff">
-          Cobras en dólares.{'\n'}Vives en pesos.{'\n'}
+          Cobras en global,{'\n'}gastas en local.{'\n'}
           <T v="xl" color={c.g300}>
             Tu agente lo cuadra.
           </T>
