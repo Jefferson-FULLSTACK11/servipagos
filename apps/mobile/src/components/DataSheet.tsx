@@ -1,39 +1,43 @@
 import * as WebBrowser from 'expo-web-browser';
 import { Database, ExternalLink, Scale, Target, Users } from 'lucide-react-native';
+import { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { RIGHTS_URL } from '../lib/consent';
 import { c } from '../theme';
 import { Sheet } from './Sheet';
 import { Button, Chip, Hr, IconTile, T, type Tone } from './ui';
 
-const ROWS: { icon: typeof Database; tone: Tone; label: string; text: string }[] = [
-  { icon: Database, tone: 'g', label: 'Guardamos', text: 'Nombre, celular, reglas, chat y movimientos' },
-  { icon: Target, tone: 'g', label: 'Para qué', text: 'Que tu agente proponga y cumpla tus reglas' },
-  { icon: Users, tone: 'v', label: 'Con quién', text: 'belo · Anthropic (EE. UU.) · Google Cloud' },
-  { icon: Scale, tone: 'g', label: 'Tus derechos', text: 'Conocer, corregir, borrar y revocar' },
+const ROWS: { icon: typeof Database; tone: Tone; chip: string; label: string; text: string }[] = [
+  { icon: Database, tone: 'g', chip: 'Qué', label: 'Guardamos', text: 'Nombre, celular, reglas, chat y movimientos' },
+  { icon: Target, tone: 'v', chip: 'Para qué', label: 'Para qué', text: 'Que tu agente proponga y cumpla tus reglas' },
+  { icon: Users, tone: 'a', chip: 'Con quién', label: 'Con quién', text: 'belo · Anthropic (EE. UU.) · Google Cloud' },
+  { icon: Scale, tone: 'n', chip: 'Derechos', label: 'Tus derechos', text: 'Conocer, corregir, borrar y revocar' },
 ];
 
 /** 7.8 «Tus datos» (Ley 1581 de 2012): qué, para qué, con quién y derechos. */
 export function DataSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+  const [sel, setSel] = useState(0);
+  useEffect(() => {
+    if (visible) setSel(0);
+  }, [visible]);
   return (
     <Sheet visible={visible} title="Tus datos" onClose={onClose}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-        <Chip small icon={Database} label="Qué" />
-        <Chip small icon={Target} label="Para qué" />
-        <Chip small icon={Users} label="Con quién" />
-        <Chip small icon={Scale} label="Derechos" />
+        {ROWS.map((r, i) => (
+          <Chip key={r.chip} small label={r.chip} on={sel === i} onPress={() => setSel(i)} />
+        ))}
       </View>
       <View>
         {ROWS.map((r, i) => (
           <View key={r.label}>
             {i ? <Hr /> : null}
-            <View accessible accessibilityLabel={`${r.label}: ${r.text}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, paddingVertical: 8 }}>
+            <View accessible accessibilityLabel={`${r.label}: ${r.text}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, paddingVertical: 8, paddingHorizontal: 8, marginHorizontal: -8, borderRadius: 12, backgroundColor: sel === i ? c.g50 : 'transparent' }}>
               <IconTile icon={r.icon} tone={r.tone} size={36} />
               <View style={{ flex: 1 }}>
-                <T v="xs" color={c.muted}>
+                <T v="s" w={700}>
                   {r.label}
                 </T>
-                <T v="s" w={600}>
+                <T v="s" color={c.muted}>
                   {r.text}
                 </T>
               </View>

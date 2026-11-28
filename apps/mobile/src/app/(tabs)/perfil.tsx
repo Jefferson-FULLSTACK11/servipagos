@@ -234,6 +234,18 @@ export default function Perfil() {
         <ListItem icon={Receipt} tone="v" title="Pagos" onPress={() => router.push('/pagos')} right={<ChevronRight size={18} color={c.muted} />} a11y="Pagos" />
       </Card>
 
+      <Card kind="ok" style={{ paddingVertical: 4 }}>
+        <ListItem
+          icon={ShieldCheck}
+          tone="g"
+          title={<T w={700}>Privacidad y datos</T>}
+          subtitle="Permisos · qué guardamos · descargar o borrar"
+          a11y="Privacidad y datos"
+          onPress={() => router.push('/privacidad')}
+          right={<ChevronRight size={18} color={c.g700} />}
+        />
+      </Card>
+
       <T v="xs" color={c.muted}>
         Conexiones
       </T>
@@ -275,8 +287,6 @@ export default function Perfil() {
             />
           }
         />
-        <Hr />
-        <ListItem icon={ShieldCheck} tone="g" title="Privacidad y datos" a11y="Privacidad y datos" onPress={() => router.push('/privacidad')} right={<ChevronRight size={18} color={c.muted} />} />
       </Card>
 
       <Button

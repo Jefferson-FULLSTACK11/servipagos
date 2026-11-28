@@ -104,7 +104,7 @@ export default function Privacidad() {
         <Hr />
         <ListItem
           icon={BarChart3}
-          tone="n"
+          tone="v"
           title="Datos de uso anónimos"
           subtitle={analytics?.at ? `${analytics.accepted ? 'Sí' : 'No'} · ${dayLabel(analytics.at)}` : 'No'}
           right={<Toggle label="Datos de uso anónimos" value={!!analytics?.accepted} onChange={setAnalytics} />}
@@ -115,11 +115,11 @@ export default function Privacidad() {
         Tus datos
       </T>
       <Card style={{ paddingVertical: 4 }}>
-        <ListItem icon={Database} tone="g" title="Qué guardamos" a11y="Qué guardamos" onPress={() => setSheet(true)} right={<ChevronRight size={18} color={c.muted} />} />
+        <ListItem icon={Database} tone="n" title="Qué guardamos y con quién" subtitle="Tus datos · Ley 1581" a11y="Qué guardamos y con quién" onPress={() => setSheet(true)} right={<ChevronRight size={18} color={c.muted} />} />
         <Hr />
         <ListItem
           icon={Download}
-          tone="g"
+          tone="n"
           title={busy === 'dl' ? 'Preparando…' : 'Descargar mis datos'}
           subtitle="Archivo JSON"
           a11y="Descargar mis datos"
@@ -138,7 +138,7 @@ export default function Privacidad() {
       ) : null}
 
       <Card kind="danger" style={{ paddingVertical: 4 }}>
-        <ListItem icon={Trash2} tone="r" title={<T w={700} color={c.r700}>Borrar mi cuenta</T>} subtitle="No se puede deshacer" a11y="Borrar mi cuenta" onPress={() => setConfirm(true)} right={<ChevronRight size={18} color={c.r700} />} />
+        <ListItem icon={Trash2} tone="r" title={<T w={700} color={c.r700}>Borrar mi cuenta</T>} subtitle="Revoca permisos y borra tus datos" a11y="Borrar mi cuenta" onPress={() => setConfirm(true)} right={<ChevronRight size={18} color={c.r700} />} />
       </Card>
 
       {s.consents?.terms ? (
