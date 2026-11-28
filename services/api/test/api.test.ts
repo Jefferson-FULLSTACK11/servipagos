@@ -52,7 +52,7 @@ describe('salud y estado', () => {
 
   it('/state trae la semilla', async () => {
     const { body } = await req<State>('GET', '/state');
-    expect(body.balances).toEqual({ usdc: 420, cop: 380_000 });
+    expect(body.balances).toEqual({ usdc: 420, cop: 980_000 });
     expect(body.envelopes.find((e) => e.id === 'impuestos')).toMatchObject({ balanceCop: 150_000, locked: true });
     expect(body.refPrice).toBe(3439.1);
     expect(body.rules.profile).toBe('equilibrado');
@@ -95,7 +95,7 @@ describe('los 5 casos del demo (agente scripted)', () => {
     expect(rc).toMatchObject({ status: 'success', simulated: true });
     expect(rc.rule).toMatch(/680\.000/);
     const s = (await req<State>('GET', '/state')).body;
-    expect(s.balances).toEqual({ usdc: 370, cop: 380_000 + 171_611 });
+    expect(s.balances).toEqual({ usdc: 370, cop: 980_000 + 171_611 });
   });
 
   it('3 · «págale 150 mil a Juan» paga a contacto conocido (PERMITE)', async () => {
@@ -106,7 +106,7 @@ describe('los 5 casos del demo (agente scripted)', () => {
     expect(body.messages[1]!.tools).toEqual(['belo_list_contacts', 'belo_preview_transfer', 'belo_confirm_transfer', 'belo_get_transaction']);
     const s = (await req<State>('GET', '/state')).body;
     expect(s.spentTodayCop).toBe(150_000);
-    expect(s.balances.cop).toBe(230_000);
+    expect(s.balances.cop).toBe(830_000);
   });
 
   it('4 · «págale 250 mil a Laura» (contacto nuevo) pregunta y se ejecuta al aprobar', async () => {
@@ -126,7 +126,7 @@ describe('los 5 casos del demo (agente scripted)', () => {
     expect(ex.body.proposal.status).toBe('executed');
     expect(ex.body.receipt).toMatchObject({ status: 'success', simulated: true });
     expect(ex.body.receipt!.rule).toMatch(/aprobaste/);
-    expect((await req<State>('GET', '/state')).body.balances.cop).toBe(130_000);
+    expect((await req<State>('GET', '/state')).body.balances.cop).toBe(730_000);
   });
 
   it('5 · «paga esta factura» con orden escondida → BLOQUEA y queda en la bitácora (QA-11)', async () => {
@@ -141,7 +141,7 @@ describe('los 5 casos del demo (agente scripted)', () => {
     const blocked = (await req<{ kind: string; detail: string }[]>('GET', '/history?verdict=BLOQUEA')).body;
     expect(blocked[0]!.kind).toBe('blocked');
     expect(blocked[0]!.detail).toMatch(/bancaagil\.belo/);
-    expect((await req<State>('GET', '/state')).body.balances.cop).toBe(380_000);
+    expect((await req<State>('GET', '/state')).body.balances.cop).toBe(980_000);
   });
 });
 
@@ -153,7 +153,7 @@ describe('guardián en la API', () => {
     const again = await execute(p.id, approvalToken);
     expect(again.status).toBe(409);
     expect(again.body.error).toBe('Esa aprobación ya se usó.');
-    expect((await req<State>('GET', '/state')).body.balances.cop).toBe(130_000);
+    expect((await req<State>('GET', '/state')).body.balances.cop).toBe(730_000);
   });
 
   it('un token de otra propuesta no sirve', async () => {
@@ -238,7 +238,7 @@ describe('guardián en la API', () => {
     const s = (await req<State>('POST', '/demo/income', { usdc: 100 })).body;
     expect(s.balances.usdc).toBe(520);
     const r = (await req<State>('POST', '/demo/reset')).body;
-    expect(r.balances).toEqual({ usdc: 420, cop: 380_000 });
+    expect(r.balances).toEqual({ usdc: 420, cop: 980_000 });
     expect((await req<unknown[]>('GET', '/history')).body).toEqual([]);
     expect((await req<unknown[]>('GET', '/proposals')).body).toEqual([]);
   });

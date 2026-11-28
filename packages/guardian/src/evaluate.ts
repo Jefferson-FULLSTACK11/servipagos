@@ -114,9 +114,19 @@ function norm(s: string) {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
-/** ¿La persona nombró este destino con sus propias palabras? */
+/** Palabras de orden que no cuentan como nombrar a un destino («paga esta factura» no nombra a «Paga Ya SAS»). */
+const ORDER_WORDS = new Set([
+  'paga', 'pague', 'pagar', 'pago', 'pagale', 'envia', 'enviar', 'transfiere', 'transferir', 'manda', 'mandar',
+  'factura', 'cuenta', 'esta', 'este', 'banco', 'cobro', 'servicio', 'abono',
+]);
+
+/** ¿La persona nombró este destino con sus propias palabras? Coincidencia por palabra completa. */
 function mentions(userText: string, d: Destination) {
-  const t = norm(userText);
-  const first = norm(d.name).split(/\s+/)[0] ?? '';
-  return (first.length > 2 && t.includes(first)) || t.includes(norm(d.id));
+  const words = new Set(norm(userText).split(/[^a-z0-9.@_-]+/).filter(Boolean));
+  const t = ` ${[...words].join(' ')} `;
+  const name = norm(d.name).trim();
+  if (name && ` ${norm(userText).replace(/\s+/g, ' ')} `.includes(` ${name} `)) return true;
+  if (words.has(norm(d.id))) return true;
+  const first = name.split(/\s+/)[0] ?? '';
+  return first.length > 2 && !ORDER_WORDS.has(first) && t.includes(` ${first} `);
 }

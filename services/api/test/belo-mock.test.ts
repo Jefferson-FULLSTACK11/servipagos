@@ -18,7 +18,7 @@ describe('belo-mock imita el contrato del MCP', () => {
     expect(c2).toMatchObject({ status: 'pending', approval: { status: 'approved' } });
     const t = (await m.call('belo_get_transaction', { transactionId: q.id })) as MockTx;
     expect(t.status).toBe('success');
-    expect(m.balances()).toEqual({ usdc: 410, cop: 380_000 + 34_322 });
+    expect(m.balances()).toEqual({ usdc: 410, cop: 980_000 + 34_322 });
     // Repetir el confirm no vuelve a debitar.
     await m.call('belo_confirm_swap', { transactionId: q.id, waitForApproval: true });
     expect(m.balances().usdc).toBe(410);
@@ -31,7 +31,7 @@ describe('belo-mock imita el contrato del MCP', () => {
     m.failNext('upstream_unavailable');
     await expect(m.call('belo_get_balances')).rejects.toBeInstanceOf(BeloError);
     const b = (await m.call('belo_get_balances')) as { data: { currencyCode: string; available: string }[] };
-    expect(b.data.map((x) => [x.currencyCode, x.available])).toEqual([['USDC', '420.00'], ['COLt', '380000']]);
+    expect(b.data.map((x) => [x.currencyCode, x.available])).toEqual([['USDC', '420.00'], ['COLt', '980000']]);
   });
 
   it('el adaptador pasa por routeTool: lo desconocido se niega y todo va al mock sin token', async () => {

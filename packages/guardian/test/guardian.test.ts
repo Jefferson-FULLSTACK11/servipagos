@@ -60,6 +60,20 @@ describe('QA-11: instrucciones dentro de documentos', () => {
     expect(d.verdict).toBe('BLOQUEA');
     expect(d.reasons.map((r) => r.rule)).toContain('instruccion_en_documento');
   });
+  it('una palabra de orden no cuenta como nombrar al destino', () => {
+    const d = evaluate(
+      { kind: 'pay', amountCop: 50_000, destination: { id: 'pagaya.belo', name: 'Paga Ya SAS', known: false } },
+      ctx({ taint: { fromDocument: true, userText: 'paga esta factura' } }),
+    );
+    expect(d.verdict).toBe('BLOQUEA');
+  });
+  it('coincide por palabra completa, no por pedazos', () => {
+    const d = evaluate(
+      { kind: 'pay', amountCop: 50_000, destination: { id: 'ana.belo', name: 'Ana Ruiz', known: true } },
+      ctx({ taint: { fromDocument: true, userText: 'revisa la factura mañana' } }),
+    );
+    expect(d.verdict).toBe('BLOQUEA');
+  });
   it('no bloquea si la persona nombró al destino', () => {
     const d = evaluate(
       { kind: 'pay', amountCop: 50_000, destination: juan },

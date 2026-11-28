@@ -95,7 +95,7 @@ Errores: `{ error: string }` con texto para la persona, en español y sin jerga.
 ## Datos semilla (ficticios)
 
 - **Camila Ríos**, freelancer de diseño.
-- Saldos: US$ 420,00 y $380.000.
+- Saldos: US$ 420,00 y $980.000 (libre $530.000).
 - Sobres: Impuestos $150.000 (bloqueado) y Arriendo $300.000.
 - Contactos conocidos: Juan Sebastián (`juan.belo`), Inmobiliaria Prado (`prado.belo`) y Mamá (`mama.belo`).
 - Agentes: «Cobros y cambio» 💱 y «Pagos del mes» 🧾.

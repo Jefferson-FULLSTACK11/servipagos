@@ -123,7 +123,7 @@ export class BeloMock {
 
   reset() {
     this.usdcCents = 42_000;
-    this.cop = 380_000;
+    this.cop = 980_000;
     this.txs.clear();
     this.contacts = SEED_CONTACTS.map((c) => ({ ...c, id: hex24() }));
     this.worsenPct = 0;
