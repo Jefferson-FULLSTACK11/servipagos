@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -24,7 +24,11 @@
   <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/></symbol>
   <symbol id="i-arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 7l10 10m0-8v8H9"/></symbol>
+  <symbol id="i-finger" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 11v3a8 8 0 0 1-1.2 4.2"/><path d="M8.5 7.6A5 5 0 0 1 17 11v1.5"/><path d="M6 10.5a6.5 6.5 0 0 1 .8-3.2"/><path d="M16.9 15.5a12 12 0 0 1-.9 4"/><path d="M9 11a3 3 0 0 1 6 0v2a10 10 0 0 1-1.4 5.4"/><path d="M6.2 14.5A9 9 0 0 0 7 11"/><path d="M5 4.8A9.5 9.5 0 0 1 21 11v1"/></g></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h14m0 0l-4-4m4 4l-4 4M20 16H6m0 0l4-4m-4 4l4 4"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-down"viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 7l10 10m0-8v8H9"/></symbol>
 </svg>
 
 <header>
@@ -47,9 +51,9 @@
           <a class="btn btn-s btn-lg" href="#como">Cómo funciona</a>
         </div>
         <div class="trust">
-          <span><svg width="18" height="18"><use href="#i-shield"/></svg>Aprobación con huella</span>
-          <span><svg width="18" height="18"><use href="#i-lock"/></svg>Impuestos intocables</span>
-          <span><svg width="18" height="18"><use href="#i-eye"/></svg>Todo queda en la bitácora</span>
+          <span><svg width="18" height="18"><use href="#i-finger"/></svg>Ingresa con huella</span>
+          <span><svg width="18" height="18"><use href="#i-swap"/></svg>Presupuesto en tu moneda</span>
+          <span><svg width="18" height="18"><use href="#i-pause"/></svg>Pausa cuando quieras</span>
         </div>
       </div>
       <div class="stage" aria-hidden="true">
@@ -69,11 +73,11 @@
   <section id="como" class="white" aria-labelledby="h-como">
     <div class="wrap">
       <p class="tag">Cómo funciona</p>
-      <h2 id="h-como">Tres pasos, cero hojas de cálculo</h2>
+      <h2 id="h-como">Úsalo en 3 simples pasos</h2>
       <div class="grid3">
-        <div class="panel"><span class="step-n">1</span><h3>Te pagan en dólares</h3><p class="muted">El agente ve el ingreso en tu cuenta belo y aparta el 15 % para impuestos al instante.</p></div>
-        <div class="panel"><span class="step-n">2</span><h3>Te propone, en pesos</h3><p class="muted">Antes de un pago calcula cuánto falta, cotiza el cambio y te dice el costo exacto.</p></div>
-        <div class="panel"><span class="step-n">3</span><h3>Tú apruebas o no</h3><p class="muted">Confirmas con tu huella. Recibes un comprobante que explica qué hizo y por qué.</p></div>
+        <div class="panel"><span class="ic ic-g step-ic"><svg width="22" height="22"><use href="#i-finger"/></svg></span><h3>1 · Crea tu cuenta y activa tu huella</h3><p class="muted"><span class="only-wide">Descarga la app, regístrate y configura tu biometría para entrar después en segundos, sin contraseñas que recordar.</span><span class="only-phone">Regístrate y configura tu biometría.</span></p></div>
+        <div class="panel"><span class="ic ic-v step-ic"><svg width="22" height="22"><use href="#i-pin"/></svg></span><h3>2 · Permite tu ubicación</h3><p class="muted"><span class="only-wide">Detectamos tu país y convertimos tu presupuesto a tu moneda local automáticamente, sin que configures nada.</span><span class="only-phone">Tu presupuesto pasa a tu moneda local solo.</span></p></div>
+        <div class="panel"><span class="ic ic-a step-ic"><svg width="22" height="22"><use href="#i-spark"/></svg></span><h3><span class="only-wide">3 · Crea tu agente y ajústalo a tus necesidades</span><span class="only-phone">3 · Crea tu agente</span></h3><p class="muted"><span class="only-wide">Elige qué quieres que haga por ti, como pagos, cambios o ahorro, y defínele tus reglas. Puedes pausarlo cuando quieras.</span><span class="only-phone">Ajústalo a tus necesidades y pausa cuando quieras.</span></p></div>
       </div>
     </div>
   </section>
