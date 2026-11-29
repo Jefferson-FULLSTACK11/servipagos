@@ -8,7 +8,7 @@
 |---|---|
 | 🌐 Landing y descarga de la APK | https://servipagos-web-372527136105.us-east1.run.app |
 | 📱 APK (Android) | [Releases › servipagos-demo.apk](https://github.com/Jefferson-FULLSTACK11/servipagos/releases/latest/download/servipagos-demo.apk) |
-| 🎬 Pitch (3 min) | PITCH_URL |
+| 🎬 Pitch (3 min) | https://youtu.be/mvkSAgNa8ZA |
 | 🎨 Mockup y diseño | [`docs/mockup/`](docs/mockup/) · [`docs/design/`](docs/design/) |
 | 📊 Portal admin (métricas, con token) | https://servipagos-web-372527136105.us-east1.run.app/admin/ |
 | 🔌 API | https://servipagos-api-372527136105.us-east1.run.app |
