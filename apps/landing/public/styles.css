@@ -38,6 +38,18 @@ nav a:hover{color:var(--text)}
 .btn-p:hover{background:var(--g700)}
 .btn-s{background:#fff;border-color:var(--line);color:var(--text)}
 .btn-sm{min-height:44px;padding:0 18px;font-size:15px}
+.header-cta{display:flex;align-items:center;gap:10px}
+.lang{position:relative}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--text);font:600 14px Inter,sans-serif;cursor:pointer}
+.lang-btn:hover{border-color:var(--g500)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.12);padding:6px;min-width:160px;z-index:20}
+.lang-menu[hidden]{display:none}
+.lang-menu button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:none;border-radius:10px;font:500 15px Inter,sans-serif;color:var(--text);cursor:pointer}
+.lang-menu button:hover{background:var(--g50,#eef7f1)}
+/* Ocultar la barra de Google Translate */
+body{top:0!important}
+.skiptranslate iframe,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
 .btn-lg{min-height:58px;padding:0 28px;font-size:17px}
 
 /* Chips */
@@ -149,6 +161,8 @@ footer .links a{text-decoration:underline}
   .grid2{grid-template-columns:1fr}
   .cta .btn{width:100%}
   .header-cta .btn-s{display:none}
+  .lang-cur{display:none}
+  .header-cta .btn-sm{padding:0 14px}
   .flow{flex-direction:column}
   .flow .arr{transform:rotate(90deg)}
   .only-wide{display:none}

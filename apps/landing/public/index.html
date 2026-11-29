@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -28,14 +28,15 @@
   <symbol id="i-swap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h14m0 0l-4-4m4 4l-4 4M20 16H6m0 0l4-4m-4 4l4 4"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></g></symbol>
   <symbol id="i-down"viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 7l10 10m0-8v8H9"/></symbol>
 </svg>
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Servipagos, inicio"><span class="logo">S</span><span class="disp">Servipagos</span></a>
+    <a class="brand" href="#" aria-label="Servipagos, inicio"><span class="logo">S</span><span class="disp notranslate">Servipagos</span></a>
     <nav aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#seg">Seguridad</a><a href="#faq">Preguntas</a></nav>
-    <div class="header-cta"><a class="btn btn-p btn-sm js-apk" href="#descargar"><svg width="18" height="18"><use href="#i-android"/></svg>Descargar APK</a></div>
+    <div class="header-cta"><div class="lang notranslate"><button type="button" class="lang-btn" id="lang-btn" aria-label="Idioma · Language" aria-haspopup="true" aria-expanded="false"><svg width="22" height="22"><use href="#i-globe"/></svg><span class="lang-cur" id="lang-cur">ES</span></button><div class="lang-menu" id="lang-menu" role="menu" hidden><button type="button" role="menuitem" data-l="es">Español</button><button type="button" role="menuitem" data-l="en">English</button><button type="button" role="menuitem" data-l="pt">Português</button></div></div><a class="btn btn-p btn-sm js-apk" href="#descargar"><svg width="18" height="18"><use href="#i-android"/></svg>Descargar APK</a></div>
   </div>
 </header>
 
@@ -75,7 +76,7 @@
       <p class="tag">Cómo funciona</p>
       <h2 id="h-como">Úsalo en 3 simples pasos</h2>
       <div class="grid3">
-        <div class="panel"><span class="ic ic-g step-ic"><svg width="22" height="22"><use href="#i-finger"/></svg></span><h3>1 · Crea tu cuenta y activa tu huella</h3><p class="muted"><span class="only-wide">Descarga la app, regístrate y configura tu biometría para entrar después en segundos, sin contraseñas que recordar.</span><span class="only-phone">Regístrate y configura tu biometría.</span></p></div>
+        <div class="panel"><span class="ic ic-g step-ic"><svg width="22" height="22"><use href="#i-finger"/></svg></span><h3>1 · Crea tu cuenta y activa tu huella</h3><p class="muted"><span class="only-wide">Descarga la app, regístrate con Google o tu celular, crea tu clave y activa tu huella para entrar en segundos.</span><span class="only-phone">Regístrate, crea tu clave y activa tu huella.</span></p></div>
         <div class="panel"><span class="ic ic-v step-ic"><svg width="22" height="22"><use href="#i-pin"/></svg></span><h3>2 · Permite tu ubicación</h3><p class="muted"><span class="only-wide">Detectamos tu país y convertimos tu presupuesto a tu moneda local automáticamente, sin que configures nada.</span><span class="only-phone">Tu presupuesto pasa a tu moneda local solo.</span></p></div>
         <div class="panel"><span class="ic ic-a step-ic"><svg width="22" height="22"><use href="#i-spark"/></svg></span><h3><span class="only-wide">3 · Crea tu agente y ajústalo a tus necesidades</span><span class="only-phone">3 · Crea tu agente</span></h3><p class="muted"><span class="only-wide">Elige qué quieres que haga por ti, como pagos, cambios o ahorro, y defínele tus reglas. Puedes pausarlo cuando quieras.</span><span class="only-phone">Ajústalo a tus necesidades y pausa cuando quieras.</span></p></div>
       </div>
@@ -159,6 +160,35 @@
     var url = document.getElementById('apk').href;
     document.querySelectorAll('.js-apk').forEach(function (a) { a.href = url; });
   }
+</script>
+<div id="gt" style="display:none"></div>
+<script>
+  // Traducción automática (Google Translate) desde el globo del header.
+  (function () {
+    var btn = document.getElementById('lang-btn'), menu = document.getElementById('lang-menu');
+    var m = document.cookie.match(/(?:^|; )googtrans=\/es\/(\w+)/), cur = m ? m[1] : 'es';
+    document.getElementById('lang-cur').textContent = cur.toUpperCase();
+    btn.addEventListener('click', function (e) { e.stopPropagation(); var o = menu.hidden; menu.hidden = !o; btn.setAttribute('aria-expanded', String(o)); });
+    document.addEventListener('click', function () { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); });
+    menu.addEventListener('click', function (e) {
+      var l = e.target.getAttribute('data-l'); if (!l) return;
+      var exp = l === 'es' ? '; expires=Thu, 01 Jan 1970 00:00:00 GMT' : '';
+      document.cookie = 'googtrans=/es/' + l + '; path=/' + exp;
+      document.cookie = 'googtrans=/es/' + l + '; path=/; domain=' + location.hostname + exp;
+      location.reload();
+    });
+    if (cur !== 'es') {
+      window.gtInit = function () {
+        new google.translate.TranslateElement({ pageLanguage: 'es', includedLanguages: 'en,pt,es', autoDisplay: false }, 'gt');
+        var n = 0, t = setInterval(function () {
+          var sel = document.querySelector('#gt select.goog-te-combo');
+          if (sel && sel.options.length > 1) { sel.value = cur; sel.dispatchEvent(new Event('change')); clearInterval(t); }
+          if (++n > 50) clearInterval(t);
+        }, 200);
+      };
+      var sc = document.createElement('script'); sc.src = 'https://translate.google.com/translate_a/element.js?cb=gtInit'; document.body.appendChild(sc);
+    }
+  })();
 </script>
 </body>
 </html>
