@@ -2,6 +2,7 @@
 import type { FastifyInstance } from 'fastify';
 import { OAuth2Client } from 'google-auth-library';
 import { HttpError } from '../domain';
+import { trackLogin, trackOnboarding } from '../metrics';
 
 const client = new OAuth2Client();
 
@@ -34,6 +35,13 @@ export function authRoutes(f: FastifyInstance) {
   f.post('/auth/google', async (req) => {
     const idToken = (req.body as { idToken?: unknown } | undefined)?.idToken;
     if (typeof idToken !== 'string' || idToken.length < 20) throw new HttpError(400, 'Falta el token de Google.');
-    return verifyGoogleIdToken(idToken);
+    const profile = await verifyGoogleIdToken(idToken);
+    trackLogin(profile.email);
+    return profile;
+  });
+  /** El app avisa que terminó el onboarding. Solo suma un contador; no recibe datos personales. */
+  f.post('/onboarding/complete', async () => {
+    trackOnboarding();
+    return { ok: true };
   });
 }

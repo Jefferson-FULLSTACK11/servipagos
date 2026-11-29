@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Servipagos · Portal admin</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css?v=5">
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+<main class="wrap adm">
+  <header class="adm-head">
+    <div class="brand"><span class="logo">S</span>Portal admin</div>
+    <span class="adm-tag">Datos ficticios · prototipo</span>
+  </header>
+
+  <form id="login" class="adm-card adm-login" autocomplete="off">
+    <label for="token">Token de admin</label>
+    <div class="adm-row">
+      <input id="token" type="password" required placeholder="Pega el token">
+      <button type="submit" class="adm-btn">Entrar</button>
+    </div>
+  </form>
+
+  <section id="panel" hidden>
+    <div class="adm-row adm-bar">
+      <span id="stamp" class="muted"></span>
+      <div class="adm-row">
+        <button id="refresh" type="button" class="adm-btn">Actualizar</button>
+        <button id="logout" type="button" class="adm-btn adm-ghost">Salir</button>
+      </div>
+    </div>
+    <div id="kpis" class="adm-kpis"></div>
+    <h2 class="disp adm-h2">Últimos 50 eventos</h2>
+    <div class="adm-card adm-scroll">
+      <table class="adm-table">
+        <thead><tr><th>Hora</th><th>Tipo</th><th>Veredicto</th><th>Evento</th><th class="r">COP</th></tr></thead>
+        <tbody id="events"></tbody>
+      </table>
+    </div>
+  </section>
+  <p id="msg" class="adm-msg" role="status"></p>
+</main>
+<script src="admin.js?v=1"></script>
+</body>
+</html>
