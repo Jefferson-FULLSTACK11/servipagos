@@ -1,0 +1,156 @@
+<!--@ DS-Tokens | 6.1 Tokens: color, tipo y espacio | 1440 | 1000 | 0 | 2500 -->
+<div class="doc" style="height:1000px;display:flex;flex-direction:column;gap:26px">
+  <div class="row" style="align-items:flex-end">
+    <div><p class="tag">Sistema de diseño · nivel 0 · tokens</p><h1>El color dice qué pasa con tu plata</h1></div>
+    <p class="muted" style="max-width:460px">Una sola fuente (<b>sp.css</b> → <b>tokens.ts</b>) para la web en React y el app en React Native. Ningún color se usa sin su texto: el estado siempre se lee también en palabras.</p>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="panel stack"><h3 class="money">Verde · dinero tuyo y éxito</h3>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:6px">
+        <div class="sw" style="background:#073B26;color:#fff">900</div><div class="sw" style="background:#0B6B3F;color:#fff">700</div><div class="sw" style="background:#0E8A4F;color:#fff">600</div><div class="sw" style="background:#16A862;color:#fff">500</div>
+        <div class="sw" style="background:#7DDBA8">300</div><div class="sw" style="background:#D6F5E3">100</div><div class="sw" style="background:#EEFBF3;border:1px solid var(--line)">50</div><div></div></div>
+      <p class="t-s muted">Saldos, ingresos, botón principal, «hecho». 600 sobre blanco: 4,6:1.</p></div>
+    <div class="panel stack"><h3 class="alert">Rojo · atención clave</h3>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:6px">
+        <div class="sw" style="background:#B42330;color:#fff">700</div><div class="sw" style="background:#D63B47;color:#fff">600</div><div class="sw" style="background:#E5545F;color:#fff">500</div><div class="sw" style="background:#FBDDE0">100</div>
+        <div class="sw" style="background:#FEF1F2;border:1px solid var(--line)">50</div></div>
+      <p class="t-s muted">Solo para lo que no se puede ignorar: vence, bloqueado, irreversible, pausar agente. Nunca decorativo.</p></div>
+    <div class="panel stack"><h3 style="color:var(--a800)">Ámbar · te pregunta</h3>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:6px">
+        <div class="sw" style="background:#8A5300;color:#fff">800</div><div class="sw" style="background:#F2A93B">500</div><div class="sw" style="background:#FDE7C2">100</div><div class="sw" style="background:#FFF6E6;border:1px solid var(--line)">50</div></div>
+      <p class="t-s muted">Decisiones pendientes y precio que se movió. Es la pausa, no el error.</p>
+      <h3 style="color:var(--v700);margin-top:6px">Violeta · el agente (IA)</h3>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:6px">
+        <div class="sw" style="background:#5B3FD1;color:#fff">700</div><div class="sw" style="background:#7C66F0;color:#fff">500</div><div class="sw" style="background:#E2DCFD">100</div><div class="sw" style="background:#F3F0FF;border:1px solid var(--line)">50</div></div>
+      <p class="t-s muted">Todo lo que dice o propone el agente. Así se distingue de lo que ya pasó.</p></div>
+    <div class="panel stack"><h3>Neutros · bosque</h3>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:6px">
+        <div class="sw" style="background:#0B1F17;color:#fff">ink</div><div class="sw" style="background:#13201B;color:#fff">text</div><div class="sw" style="background:#55655E;color:#fff">muted</div><div class="sw" style="background:#8A9892;color:#fff">faint</div>
+        <div class="sw" style="background:#E2E8E4">line</div><div class="sw" style="background:#F4F7F5;border:1px solid var(--line)">bg</div><div class="sw" style="background:#fff;border:1px solid var(--line)">white</div></div>
+      <p class="t-s muted">Fondo gris verdoso, no blanco puro: descansa la vista y hace resaltar las tarjetas.</p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.3fr 1fr 1fr">
+    <div class="panel stack" style="gap:10px"><h3>Tipografía</h3>
+      <div class="row"><span class="t-xl">1.060,00 USDC</span><span class="t-s muted">Display 34 · Space Grotesk 700 · montos héroe</span></div>
+      <div class="row"><span class="t-l">Cambiar y pagar</span><span class="t-s muted">Título 26 · pantallas</span></div>
+      <div class="row"><span class="t-m">Tus sobres</span><span class="t-s muted">Sección 19</span></div>
+      <div class="row"><span>Te quedan libres 696,53 USDC.</span><span class="t-s muted">Cuerpo 15 · Inter</span></div>
+      <div class="row"><span class="t-s">Vence mañana, 28 nov.</span><span class="t-s muted">Apoyo 13</span></div>
+      <div class="row"><span class="t-xs">Necesita tu OK</span><span class="t-s muted">Etiqueta 11 · mayúsculas</span></div>
+      <p class="t-s muted">Cifras siempre con números tabulares, formato es-CO: puntos de miles y coma decimal. USDC con 2 decimales; pesos sin decimales.</p></div>
+    <div class="panel stack"><h3>Espacio · radio · sombra</h3>
+      <div class="row" style="justify-content:flex-start;align-items:flex-end;gap:10px">
+        <div style="width:4px;height:4px;background:var(--g500)"></div><div style="width:8px;height:8px;background:var(--g500)"></div><div style="width:12px;height:12px;background:var(--g500)"></div><div style="width:16px;height:16px;background:var(--g500)"></div><div style="width:24px;height:24px;background:var(--g500)"></div><div style="width:32px;height:32px;background:var(--g500)"></div></div>
+      <p class="t-s muted">Escala de 4 px: 4 · 8 · 12 · 16 · 20 · 24 · 32. Margen de pantalla 20.</p>
+      <div class="row" style="justify-content:flex-start;gap:10px">
+        <div style="width:48px;height:48px;border:2px solid var(--g600);border-radius:10px"></div><div style="width:48px;height:48px;border:2px solid var(--g600);border-radius:14px"></div><div style="width:48px;height:48px;border:2px solid var(--g600);border-radius:20px"></div><div style="width:48px;height:48px;border:2px solid var(--g600);border-radius:28px"></div></div>
+      <p class="t-s muted">Radios 10 · 14 · 20 · 28 (hoja inferior). Sombra suave sh1 en tarjetas; sh2 solo en hojas y modales.</p></div>
+    <div class="panel stack"><h3>Reglas de accesibilidad</h3>
+      <div class="li"><span class="ic ic-g">{{check:18}}</span><span class="t-s">Texto 4,5:1 mínimo; montos grandes 3:1.</span></div>
+      <div class="li"><span class="ic ic-g">{{check:18}}</span><span class="t-s">Toques de 44 px como mínimo; botones principales de 52 px en la zona del pulgar.</span></div>
+      <div class="li"><span class="ic ic-g">{{check:18}}</span><span class="t-s">Color + palabra + icono en cada estado (daltonismo: probar con Color Oracle).</span></div>
+      <div class="li"><span class="ic ic-g">{{check:18}}</span><span class="t-s">Lectores de pantalla: el monto se lee completo («mil sesenta dólares digitales»).</span></div>
+    </div>
+  </div>
+</div>
+
+<!--@ DS-Componentes | 6.2 Átomos, moléculas y organismos | 1440 | 1000 | 1520 | 2500 -->
+<div class="doc" style="height:1000px;display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:22px;align-content:start">
+  <div style="grid-column:1/-1" class="row"><div><p class="tag">Sistema de diseño · diseño atómico</p><h1>Piezas pequeñas que se repiten</h1></div>
+    <div class="row t-s muted" style="gap:8px"><span class="badge b-ok">Átomos</span>{{arr:16}}<span class="badge b-ai">Moléculas</span>{{arr:16}}<span class="badge b-ask">Organismos</span>{{arr:16}}<span class="badge" style="background:#E2E8E4;color:var(--text)">Plantillas</span>{{arr:16}}<span class="badge b-no">Páginas (filas 7 y 8)</span></div></div>
+  <div class="panel stack" style="gap:12px"><p class="tag">Átomos</p>
+    <button class="btn btn-p">Aprobar cambio y pago</button>
+    <div class="row"><button class="btn btn-s">Ahora no</button><button class="btn btn-d">Pausar agente</button></div>
+    <div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:8px"><span class="chip on">Todo</span><span class="chip">Hecho solo</span><span class="chip">{{spark:16}} Sugerencia</span></div>
+    <div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:8px"><span class="badge b-ok">Hecho</span><span class="badge b-ask">Necesita tu OK</span><span class="badge b-no">Bloqueado</span><span class="badge b-ai">Agente</span></div>
+    <div><p class="label">Celular</p><div class="input focus"><b>+57</b><span class="num">300 555 0142</span></div></div>
+    <div><div class="input err"><span class="num">3005</span></div><p class="t-s alert" style="margin-top:6px">Faltan 6 dígitos.</p></div>
+    <div class="row"><span class="toggle on"></span><span class="toggle"></span><div class="bar" style="flex:1"><i style="width:62%"></i></div><span class="av ai-av">{{spark:18}}</span><span class="logo">S</span></div>
+  </div>
+  <div class="panel stack" style="gap:12px"><p class="tag">Moléculas</p>
+    <div class="card flat"><div class="li"><span class="ic ic-g">{{down}}</span><div class="grow"><b>Pago de Studio Norte</b><p class="t-s muted">Hoy, 7:40 p. m.</p></div><b class="num money">+1.200,00 USDC</b></div></div>
+    <div class="card flat"><div class="row"><span class="row" style="gap:8px">{{lock:18}}<b>Impuestos</b></span><b class="num">180,00 USDC</b></div><p class="t-s muted">Nunca se toca · 15 % de cada cobro</p></div>
+    <div class="card flat stack"><div class="row"><b>Arriendo</b><span class="t-s num muted">$150.000 de $1.400.000</span></div><div class="bar red"><i style="width:11%"></i></div><p class="t-s alert">Vence mañana · faltan $1.250.000</p></div>
+    <div class="stack" style="background:var(--bg);border-radius:16px;padding:12px">
+      <div class="msg ai">Aparté 180 USDC para impuestos.</div>
+      <div class="tool">{{check:14}} exchange.fx · guardián: PREGUNTAR</div>
+      <div class="msg me">¿Me alcanza para el arriendo?</div></div>
+    <div class="card flat row"><span>Pago mayor a</span><b class="num">$200.000</b><span class="badge b-ask">Pregunta</span></div>
+  </div>
+  <div class="panel stack" style="gap:12px"><p class="tag">Organismos</p>
+    <div style="border:1px solid var(--line);border-radius:16px;overflow:hidden;padding-top:26px;background:var(--white)">{{TAB:home}}</div>
+    <div style="background:rgba(11,31,23,.5);border-radius:18px;padding:30px 10px 0">
+      <div style="background:#fff;border-radius:22px 22px 0 0;padding:10px 16px 16px" class="stack"><div class="grab"></div>
+        <span class="badge b-ask" style="align-self:flex-start">Necesita tu aprobación</span><b class="t-m">Cambiar y pagar arriendo</b>
+        <div class="row t-s"><span>Te cuesta</span><b class="num">$16.150 (1,28 %)</b></div>
+        <div class="slide"><span class="k" style="color:#fff">{{arr}}</span><span>Desliza para aprobar</span></div></div></div>
+    <div style="border:1px solid var(--line);border-radius:16px;overflow:hidden"><div class="composer" style="padding-bottom:12px"><div class="row" style="justify-content:flex-start;gap:8px"><span class="chip">¿Cuánto me queda libre?</span><span class="chip">Paga el internet</span></div><div class="cbox">Pregúntale a tu agente…<span style="margin-left:auto">{{mic}}</span><span class="send" style="color:#fff;margin-left:0">{{up:20}}</span></div></div></div>
+    <p class="t-s muted"><b>Plantilla teléfono:</b> barra de estado 44 · encabezado 44 · cuerpo con margen 20 · acción principal abajo · barra de pestañas 84 con el agente al centro.</p>
+  </div>
+</div>
+
+<!--@ DS-Principios | 6.3 Principios UX y arquitectura de información | 1440 | 1000 | 3040 | 2500 -->
+<div class="doc" style="height:1000px;display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-content:start">
+  <div style="grid-column:1/-1"><p class="tag">Cómo decidimos · lo aprendido de UX Tools (Entender → Idear → Probar → Implementar)</p><h1>Ocho reglas que cada pantalla debe cumplir</h1></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px">
+    <div class="panel"><h3>1 · Estado siempre visible</h3><p class="t-s muted">Qué hizo, qué espera y qué frenó el agente se ve en Inicio sin buscarlo.</p></div>
+    <div class="panel"><h3>2 · Una decisión por pantalla</h3><p class="t-s muted">Máximo dos botones (ley de Hick). El principal, verde y abajo.</p></div>
+    <div class="panel"><h3>3 · El dinero en pesos antes de decidir</h3><p class="t-s muted">Costo del cambio en $ y %, nunca solo la tasa.</p></div>
+    <div class="panel"><h3>4 · Prevenir antes que corregir</h3><p class="t-s muted">Deslizar para aprobar, precio límite y aprobación de un solo uso.</p></div>
+    <div class="panel"><h3>5 · Control y salida</h3><p class="t-s muted">«Ahora no» siempre visible; botón «Pausar agente» a dos toques.</p></div>
+    <div class="panel"><h3>6 · Reconocer, no recordar</h3><p class="t-s muted">Chips de sugerencia en el chat; reglas con valores a la vista.</p></div>
+    <div class="panel"><h3>7 · Revelar de a poco</h3><p class="t-s muted">Primero el resumen; el detalle técnico (herramientas MCP) se despliega.</p></div>
+    <div class="panel"><h3>8 · Pulgar primero</h3><p class="t-s muted">Acciones en el tercio inferior, objetivos de 44–52 px (ley de Fitts).</p></div>
+    <div class="panel" style="grid-column:1/-1;background:var(--g50);border-color:var(--g100)"><h3 class="money">Onboarding, según el reto de UX Tools para apps de pagos</h3>
+      <p class="t-s">Cuenta (7.2–7.3) → conectar belo y elegir qué hace el agente (7.4) → ver el perfil de reglas y ajustarlo después (7.5 y 8.10). Métrica de éxito: llegar a «Listo» en menos de 3 minutos y explicar con sus palabras qué hace solo el agente.</p></div>
+  </div>
+  <div class="panel stack" style="gap:14px"><h3>Mapa del app (arquitectura de información)</h3>
+    <div style="font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.75;background:var(--bg);border-radius:12px;padding:14px 16px">
+      Bienvenida → Crear cuenta → Código<br>
+      &nbsp;&nbsp;→ Conectar belo y elegir funciones → Listo<br>
+      <b>Pestañas</b><br>
+      ├─ Inicio · saldo libre, sobres, pendiente, actividad<br>
+      │&nbsp;&nbsp;&nbsp;├─ Sobres · Pagos programados<br>
+      │&nbsp;&nbsp;&nbsp;└─ Notificaciones<br>
+      ├─ Historial · filtros por veredicto → detalle / recibo<br>
+      ├─ <span style="color:var(--v700)"><b>Agente</b></span> · chat → hoja «Aprobar»<br>
+      │&nbsp;&nbsp;&nbsp;├─ Recibo · Precio cambió · Bloqueado<br>
+      ├─ Reglas · hace solo / pregunta / nunca<br>
+      └─ Perfil · pausar agente, conexión belo, huella, bitácora
+    </div>
+    <h3>Flujo principal (demo de 3 minutos)</h3>
+    <div class="row t-s" style="flex-wrap:wrap;justify-content:flex-start;gap:6px">
+      <span class="badge b-ok">Llega pago</span>{{arr:14}}<span class="badge b-ok">Aparta 15 %</span>{{arr:14}}<span class="badge b-ai">Propone</span>{{arr:14}}<span class="badge b-ask">Aprobación</span>{{arr:14}}<span class="badge b-ok">Paga</span>{{arr:14}}<span class="badge b-no">Frena la trampa</span></div>
+    <p class="t-s muted">Inspiración visual: los kits de chat IA (burbujas, chips de sugerencia, caja de texto fija abajo), adaptados a dinero: cada propuesta del agente es una tarjeta con montos, no un párrafo.</p>
+  </div>
+</div>
+
+<!--@ DS-Responsive | 6.4 Proporciones por dispositivo | 1440 | 1000 | 4560 | 2500 -->
+<div class="doc" style="height:1000px">
+  <p class="tag">Sistema de diseño</p><h1 style="margin-bottom:8px">Proporciones por dispositivo</h1>
+  <p class="muted" style="margin-bottom:26px;max-width:820px">Nada escala con el ancho: tipografía y espacios son fijos (px en web, dp en app). Lo que cambia es la cantidad de columnas y el ancho máximo del contenido.</p>
+  <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:28px">
+    <div class="panel"><h3>Cortes</h3><table class="t">
+      <tr><th>Ancho</th><th>Landing</th><th>App</th></tr>
+      <tr><td class="num"><b>&lt; 600</b><br><span class="muted">celular</span></td><td>1 columna · titular 40 px · chips en columna · teléfono debajo</td><td>Diseño base 390 · solo vertical</td></tr>
+      <tr><td class="num"><b>600–1099</b><br><span class="muted">tablet vertical</span></td><td>1 columna centrada (máx. 720) · titular <span class="num">clamp(40, 6vw, 72)</span> · sin tarjetas flotantes</td><td>Columna centrada máx. 560 dp · tab bar al ancho de la columna · hojas centradas</td></tr>
+      <tr><td class="num"><b>1100–1439</b><br><span class="muted">tablet horizontal / laptop</span></td><td>2 columnas · tarjetas flotantes por FUERA del teléfono</td><td>Columna centrada 560 dp (opcional: lista de agentes + chat lado a lado)</td></tr>
+      <tr><td class="num"><b>≥ 1440</b></td><td>Contenedor máx. 1280 centrado</td><td>—</td></tr>
+    </table>
+    <h3 style="margin-top:18px">Reglas</h3>
+    <div class="stack t-s" style="gap:8px">
+      <div class="row" style="justify-content:flex-start;gap:8px"><span class="money">{{check:16}}</span>Áreas táctiles de 44 px como mínimo en todos los tamaños</div>
+      <div class="row" style="justify-content:flex-start;gap:8px"><span class="money">{{check:16}}</span>Texto del sistema hasta 1,3× sin romper filas (montos con <span class="num">tabular-nums</span>)</div>
+      <div class="row" style="justify-content:flex-start;gap:8px"><span class="alert">{{x:16}}</span>Nada flotante encima de texto o cifras</div>
+      <div class="row" style="justify-content:flex-start;gap:8px"><span class="alert">{{x:16}}</span>Nunca estirar botones a más de 480 px de ancho</div>
+    </div></div>
+    <div class="stack" style="gap:16px">
+      <div class="panel stack" style="gap:10px"><h3>App en tablet (600–1099)</h3>
+        <div style="height:300px;border-radius:22px;background:#0B1F17;padding:10px"><div style="height:100%;border-radius:14px;background:var(--bg);display:flex;flex-direction:column;align-items:center;padding:16px 0 0">
+          <div class="stack" style="width:46%;gap:8px;flex:1"><div style="height:58px;border-radius:12px;background:linear-gradient(155deg,#0D5A37,#073B26)"></div><div style="height:30px;border-radius:99px;background:#fff;border:1px solid var(--v100)"></div><div class="row" style="gap:6px"><i style="flex:1;height:40px;border-radius:10px;background:#fff;border:1px solid var(--line)"></i><i style="flex:1;height:40px;border-radius:10px;background:#fff;border:1px solid var(--line)"></i><i style="flex:1;height:40px;border-radius:10px;background:#fff;border:1px solid var(--line)"></i></div></div>
+          <div style="width:46%;height:34px;background:#fff;border-top:1px solid var(--line);border-radius:10px 10px 0 0"></div></div></div>
+        <p class="t-s muted">Columna de 560 dp centrada; el fondo llena el resto.</p></div>
+      <div class="panel stack" style="gap:8px"><h3>Cómo se prueba</h3><p class="t-s muted">Landing: 390, 768, 1024 vertical, 1366 horizontal. App: emulador Pixel Tablet vertical y horizontal. Captura de Inicio, Aprobar y la landing en cada tamaño.</p></div>
+    </div>
+  </div>
+</div>

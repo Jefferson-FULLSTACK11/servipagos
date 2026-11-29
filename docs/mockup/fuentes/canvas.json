@@ -1,0 +1,503 @@
+{
+"v": 3,
+"createdOnFiles": {
+"v": 1,
+"at": "2026-11-27T12:00:00Z"
+},
+"title": "Servipagos x Belo Â· Canvas de Design Thinking",
+"launch": {
+"view": "canvas"
+},
+"pages": [],
+"boards": {
+"Main.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 1000,
+"title": "0 Â· El reto y la ruta"
+},
+"Empatizar.dc.html": {
+"x": 1520,
+"y": 0,
+"w": 1440,
+"h": 1000,
+"title": "1 Â· Empatizar"
+},
+"Definir.dc.html": {
+"x": 3040,
+"y": 0,
+"w": 1440,
+"h": 1000,
+"title": "2 Â· Definir y pregunta de innovaciÃ³n"
+},
+"Idear.dc.html": {
+"x": 0,
+"y": 1120,
+"w": 1440,
+"h": 1000,
+"title": "3 Â· Idear"
+},
+"Prototipo.dc.html": {
+"x": 1520,
+"y": 1120,
+"w": 1440,
+"h": 1000,
+"title": "4 Â· Prototipo clicable (demo preview)",
+"is_interactive": true
+},
+"Testear.dc.html": {
+"x": 3040,
+"y": 1120,
+"w": 1440,
+"h": 1000,
+"title": "5 Â· Construir, testear y entregar"
+},
+"DS-Tokens.dc.html": {
+"x": 0,
+"y": 2500,
+"w": 1440,
+"h": 1000,
+"title": "6.1 Tokens: color, tipo y espacio",
+"is_interactive": true
+},
+"DS-Componentes.dc.html": {
+"x": 1520,
+"y": 2500,
+"w": 1440,
+"h": 1000,
+"title": "6.2 Átomos, moléculas y organismos",
+"is_interactive": true
+},
+"DS-Principios.dc.html": {
+"x": 3040,
+"y": 2500,
+"w": 1440,
+"h": 1000,
+"title": "6.3 Principios UX y arquitectura de información",
+"is_interactive": true
+},
+"DS-Responsive.dc.html": {
+"x": 4560,
+"y": 2500,
+"w": 1440,
+"h": 1000,
+"title": "6.4 Proporciones por dispositivo",
+"is_interactive": true
+},
+"Onb-Bienvenida.dc.html": {
+"x": 0,
+"y": 3900,
+"w": 390,
+"h": 844,
+"title": "7.1 Bienvenida",
+"is_interactive": true
+},
+"Onb-Cuenta.dc.html": {
+"x": 470,
+"y": 3900,
+"w": 390,
+"h": 844,
+"title": "7.2 Crear cuenta",
+"is_interactive": true
+},
+"Onb-Codigo.dc.html": {
+"x": 940,
+"y": 3900,
+"w": 390,
+"h": 844,
+"title": "7.3 Verificar código",
+"is_interactive": true
+},
+"Onb-Belo.dc.html": {
+"x": 1410,
+"y": 3900,
+"w": 390,
+"h": 844,
+"title": "7.4 Conectar belo y elegir funciones",
+"is_interactive": true
+},
+"Onb-Listo.dc.html": {
+"x": 1880,
+"y": 3900,
+"w": 390,
+"h": 844,
+"title": "7.5 Listo",
+"is_interactive": true
+},
+"Onb-Ingresar.dc.html": {
+"x": 2350,
+"y": 3900,
+"w": 390,
+"h": 844,
+"title": "7.6 Ingresar",
+"is_interactive": true
+},
+"Onb-Desbloquear.dc.html": {
+"x": 2820,
+"y": 3900,
+"w": 390,
+"h": 844,
+"title": "7.7 Desbloquear al abrir",
+"is_interactive": true
+},
+"Onb-Datos.dc.html": {
+"x": 3290,
+"y": 3900,
+"w": 390,
+"h": 844,
+"title": "7.8 Tus datos (hoja)",
+"is_interactive": true
+},
+"Onb-Google.dc.html": {
+"x": 3760,
+"y": 3900,
+"w": 390,
+"h": 844,
+"title": "7.9 Cuenta con Google",
+"is_interactive": true
+},
+"Onb-Clave.dc.html": {
+"x": 4230,
+"y": 3900,
+"w": 390,
+"h": 844,
+"title": "7.10 Protege tu cuenta (clave + huella)",
+"is_interactive": true
+},
+"App-Inicio.dc.html": {
+"x": 0,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.1 Inicio (con agentes)",
+"is_interactive": true
+},
+"App-Inicio-Vacio.dc.html": {
+"x": 5170,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.12 Inicio sin agentes",
+"is_interactive": true
+},
+"App-Agentes.dc.html": {
+"x": 5640,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.13 Tus agentes (estilo chat)",
+"is_interactive": true
+},
+"App-Agente.dc.html": {
+"x": 470,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.2 Agente (chat)",
+"is_interactive": true
+},
+"App-Aprobar.dc.html": {
+"x": 940,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.3 Aprobar (hoja inferior)",
+"is_interactive": true
+},
+"App-Recibo.dc.html": {
+"x": 1410,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.4 Recibo",
+"is_interactive": true
+},
+"App-Precio.dc.html": {
+"x": 1880,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.5 El precio cambió",
+"is_interactive": true
+},
+"App-Bloqueado.dc.html": {
+"x": 2350,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.6 Orden bloqueada",
+"is_interactive": true
+},
+"App-Historial.dc.html": {
+"x": 2820,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.7 Historial",
+"is_interactive": true
+},
+"App-Sobres.dc.html": {
+"x": 3290,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.8 Tus cofres",
+"is_interactive": true
+},
+"App-Pagos.dc.html": {
+"x": 3760,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.9 Pagos programados",
+"is_interactive": true
+},
+"App-Reglas.dc.html": {
+"x": 4230,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.10 Mis reglas",
+"is_interactive": true
+},
+"App-Perfil.dc.html": {
+"x": 4700,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.11 Perfil y seguridad",
+"is_interactive": true
+},
+"App-Privacidad.dc.html": {
+"x": 6110,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.14 Privacidad y datos",
+"is_interactive": true
+},
+"App-AgenteNuevo1.dc.html": {
+"x": 6580,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.15 Crear agente · 1 Para qué",
+"is_interactive": true
+},
+"App-AgenteNuevo2.dc.html": {
+"x": 7050,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.16 Crear agente · 2 Cuánto decide solo",
+"is_interactive": true
+},
+"App-AgenteNuevo3.dc.html": {
+"x": 7520,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.17 Crear agente · 3 Listo",
+"is_interactive": true
+},
+"App-PushBloqueo.dc.html": {
+"x": 7990,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.18 Notificación · aprobar sin abrir",
+"is_interactive": true
+},
+"App-PushAprobar.dc.html": {
+"x": 8460,
+"y": 5220,
+"w": 390,
+"h": 844,
+"title": "8.19 Notificación · confirmar con huella",
+"is_interactive": true
+},
+"Landing-Web.dc.html": {
+"x": 0,
+"y": 6540,
+"w": 1440,
+"h": 4260,
+"title": "9.1 Landing (escritorio)",
+"is_interactive": true
+},
+"Landing-Movil.dc.html": {
+"x": 1520,
+"y": 6540,
+"w": 390,
+"h": 2790,
+"title": "9.2 Landing (celular)",
+"is_interactive": true
+},
+"Build-Arquitectura.dc.html": {
+"x": 2000,
+"y": 6540,
+"w": 1440,
+"h": 1000,
+"title": "10.1 Stack, repo y GCP",
+"is_interactive": true
+},
+"Build-QA.dc.html": {
+"x": 2000,
+"y": 7620,
+"w": 1440,
+"h": 1300,
+"title": "10.2 Criterios de QA por pantalla",
+"is_interactive": true
+},
+"Admin-Activacion.dc.html": {
+"x": 0,
+"y": 11160,
+"w": 1440,
+"h": 1000,
+"title": "11.1 Portal · activación y retención",
+"is_interactive": true
+},
+"Admin-Agente.dc.html": {
+"x": 1520,
+"y": 11160,
+"w": 1440,
+"h": 1000,
+"title": "11.2 Portal · agente y confianza",
+"is_interactive": true
+},
+"Admin-Calidad.dc.html": {
+"x": 3040,
+"y": 11160,
+"w": 1440,
+"h": 1000,
+"title": "11.3 Portal · calidad de la IA y plata simulada",
+"is_interactive": true
+},
+"Admin-QA.dc.html": {
+"x": 4560,
+"y": 11160,
+"w": 1440,
+"h": 1500,
+"title": "11.4 QA · portal, ingreso y datos",
+"is_interactive": true
+}
+},
+"order": [
+"Main.dc.html",
+"Empatizar.dc.html",
+"Definir.dc.html",
+"Idear.dc.html",
+"Prototipo.dc.html",
+"Testear.dc.html",
+"DS-Tokens.dc.html",
+"DS-Componentes.dc.html",
+"DS-Principios.dc.html",
+"DS-Responsive.dc.html",
+"Onb-Bienvenida.dc.html",
+"Onb-Cuenta.dc.html",
+"Onb-Codigo.dc.html",
+"Onb-Belo.dc.html",
+"Onb-Listo.dc.html",
+"Onb-Ingresar.dc.html",
+"Onb-Desbloquear.dc.html",
+"Onb-Datos.dc.html",
+"Onb-Google.dc.html",
+"Onb-Clave.dc.html",
+"App-Inicio.dc.html",
+"App-Inicio-Vacio.dc.html",
+"App-Agentes.dc.html",
+"App-Agente.dc.html",
+"App-Aprobar.dc.html",
+"App-Recibo.dc.html",
+"App-Precio.dc.html",
+"App-Bloqueado.dc.html",
+"App-Historial.dc.html",
+"App-Sobres.dc.html",
+"App-Pagos.dc.html",
+"App-Reglas.dc.html",
+"App-Perfil.dc.html",
+"App-Privacidad.dc.html",
+"App-AgenteNuevo1.dc.html",
+"App-AgenteNuevo2.dc.html",
+"App-AgenteNuevo3.dc.html",
+"App-PushBloqueo.dc.html",
+"App-PushAprobar.dc.html",
+"Landing-Web.dc.html",
+"Landing-Movil.dc.html",
+"Build-Arquitectura.dc.html",
+"Build-QA.dc.html",
+"Admin-Activacion.dc.html",
+"Admin-Agente.dc.html",
+"Admin-Calidad.dc.html",
+"Admin-QA.dc.html"
+],
+"notes": {
+"t6": {
+"x": 0,
+"y": 2240,
+"text": "6 · Sistema de diseño atómico",
+"kind": "title1",
+"maxW": 6000
+},
+"t7": {
+"x": 0,
+"y": 3640,
+"text": "7 · Onboarding e ingreso (10 pantallas)",
+"kind": "title1",
+"maxW": 4620
+},
+"n7": {
+"x": 4700,
+"y": 3900,
+"w": 390,
+"size": "s",
+"fill": "green",
+"text": "Sigue el reto de onboarding de UX Tools para apps de pagos: cuenta, permisos, conectar la billetera y entender costos y reglas. Meta: llegar a «Listo» en menos de 3 min. Play: empieza en 7.1."
+},
+"t8": {
+"x": 0,
+"y": 4960,
+"text": "8 · App: operación diaria (19 pantallas)",
+"kind": "title1",
+"maxW": 8850
+},
+"n8": {
+"x": 8930,
+"y": 5220,
+"w": 390,
+"size": "s",
+"fill": "red",
+"text": "Rojo solo para atención: vence, bloqueado, pausar. Verde = tu plata y lo hecho. Ámbar = te pregunta. Violeta = lo dice el agente. Flujo de demo: 8.1 → 8.2 → 8.3 → 8.4; trampa: 8.7 → 8.6; precio: 8.7 → 8.5."
+},
+"t9": {
+"x": 0,
+"y": 6280,
+"text": "9 · Landing con descarga del APK",
+"kind": "title1",
+"maxW": 1910
+},
+"t10": {
+"x": 2000,
+"y": 6280,
+"text": "10 · Construcción: stack, GCP y QA",
+"kind": "title1",
+"maxW": 1440
+},
+"n9": {
+"x": 1520,
+"y": 9370,
+"w": 390,
+"size": "s",
+"fill": "orange",
+"text": "EN PRODUCCIÓN: servipagos-web-372527136105.us-east1.run.app (+ /privacidad.html y /terminos.html). El botón baja releases/latest del APK (60 MB); el QR es real. Sin versión web."
+},
+"t11": {
+"x": 0,
+"y": 10900,
+"text": "11 · Portal admin interno (mockup, por validar)",
+"kind": "title1",
+"maxW": 6000
+}
+},
+"designSystems": []
+}

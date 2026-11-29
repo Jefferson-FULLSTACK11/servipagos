@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+/* Servipagos · tokens v1 (fuente única para web y app) */
+:root{
+  --ink:#0B1F17;--text:#13201B;--muted:#55655E;--faint:#8A9892;--line:#E2E8E4;--bg:#F4F7F5;--white:#FFFFFF;
+  --g900:#073B26;--g700:#0B6B3F;--g600:#0E8A4F;--g500:#16A862;--g300:#7DDBA8;--g100:#D6F5E3;--g50:#EEFBF3;
+  --r700:#B42330;--r600:#D63B47;--r500:#E5545F;--r100:#FBDDE0;--r50:#FEF1F2;
+  --a800:#8A5300;--a500:#F2A93B;--a100:#FDE7C2;--a50:#FFF6E6;
+  --v700:#5B3FD1;--v500:#7C66F0;--v100:#E2DCFD;--v50:#F3F0FF;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;
+  --rad-s:10px;--rad-m:14px;--rad-l:20px;--rad-xl:28px;
+  --sh1:0 1px 2px rgba(11,31,23,.06),0 2px 8px rgba(11,31,23,.05);
+  --sh2:0 8px 28px rgba(11,31,23,.14);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit;text-decoration:none}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.disp{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.01em}
+
+/* ===== Plantilla: teléfono ===== */
+.ph{width:390px;height:844px;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden;font-size:15px;line-height:1.4}
+.ph.dark{background:var(--ink);color:#fff}
+.sb{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:14px;font-weight:600}
+.sb i{display:inline-flex;gap:5px;align-items:center;font-style:normal}
+.sb i b{display:inline-block;width:16px;height:9px;border:1.5px solid currentColor;border-radius:3px}
+.body{flex:1;overflow:hidden;padding:4px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.topbar{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--white);border:1px solid var(--line)}
+.dark .iconbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+
+/* ===== Tipografía ===== */
+.t-xl{font-family:'Space Grotesk',sans-serif;font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.t-l{font-family:'Space Grotesk',sans-serif;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.t-m{font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.25;font-weight:600}
+.t-b{font-size:15px}
+.t-s{font-size:13px;line-height:1.35}
+.t-xs{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.muted{color:var(--muted)}
+.dark .muted{color:#A9BDB4}
+.money{color:var(--g700)}
+.alert{color:var(--r700)}
+
+/* ===== Átomos ===== */
+.btn{min-height:52px;border-radius:var(--rad-m);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px;padding:0 20px;border:0;width:100%}
+.btn-p{background:var(--g600);color:#fff;box-shadow:0 6px 16px rgba(14,138,79,.28)}
+.btn-s{background:var(--white);color:var(--text);border:1.5px solid #C9D3CE}
+.btn-d{background:var(--r600);color:#fff}
+.btn-g{background:transparent;color:var(--g700)}
+.btn-sm{min-height:40px;font-size:14px;border-radius:12px;width:auto;padding:0 14px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-size:14px;font-weight:500;white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.b-ok{background:var(--g100);color:var(--g700)}
+.b-ask{background:var(--a100);color:var(--a800)}
+.b-no{background:var(--r100);color:var(--r700)}
+.b-ai{background:var(--v100);color:var(--v700)}
+.input{min-height:56px;border-radius:var(--rad-m);background:var(--white);border:1.5px solid #C9D3CE;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:17px}
+.input.focus{border-color:var(--g600);box-shadow:0 0 0 4px var(--g100)}
+.input.err{border-color:var(--r600);box-shadow:0 0 0 4px var(--r50)}
+.label{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.toggle{width:46px;height:28px;border-radius:999px;background:#C9D3CE;position:relative;flex:none}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:var(--sh1)}
+.toggle.on{background:var(--g600)}
+.toggle.on::after{left:21px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--g500)}
+.bar.red>i{background:var(--r500)}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:99px;background:#C9D3CE}
+.dots i.on{width:24px;background:var(--g600)}
+.av{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.ai-av{background:linear-gradient(135deg,var(--v500),var(--g500));color:#fff}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,var(--g500),var(--g900));display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Space Grotesk';font-weight:700;font-size:20px;flex:none}
+
+/* ===== Moléculas ===== */
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--rad-l);padding:16px;box-shadow:var(--sh1)}
+.card.flat{box-shadow:none}
+.card.hero{background:linear-gradient(155deg,#0D5A37 0%,var(--g900) 70%);color:#fff;border:0}
+.card.ai{background:var(--v50);border-color:var(--v100)}
+.card.warn{background:var(--a50);border-color:var(--a100)}
+.card.danger{background:var(--r50);border-color:var(--r100)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stack{display:flex;flex-direction:column;gap:8px}
+.hr{height:1px;background:var(--line);margin:2px 0}
+.li{display:flex;align-items:center;gap:12px;min-height:56px}
+.li .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.ic-g{background:var(--g50);color:var(--g700)}.ic-r{background:var(--r50);color:var(--r700)}.ic-a{background:var(--a50);color:var(--a800)}.ic-v{background:var(--v50);color:var(--v700)}.ic-n{background:var(--bg);color:var(--muted)}
+.li .grow{flex:1;min-width:0}
+.env{border-radius:var(--rad-m);padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+
+/* chat (inspirado en kits de chat IA) */
+.msg{max-width:86%;padding:12px 14px;border-radius:18px;font-size:15px}
+.msg.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{align-self:flex-start;background:var(--white);border:1px solid var(--line);border-bottom-left-radius:6px}
+.tool{align-self:flex-start;display:flex;gap:8px;align-items:center;font-size:12px;color:var(--v700);background:var(--v50);border:1px dashed var(--v100);padding:6px 10px;border-radius:10px;font-family:ui-monospace,Consolas,monospace}
+.composer{flex:none;background:var(--white);border-top:1px solid var(--line);padding:10px 14px 22px;display:flex;flex-direction:column;gap:10px}
+.cbox{display:flex;align-items:center;gap:10px;min-height:52px;border-radius:26px;border:1.5px solid #C9D3CE;padding:0 6px 0 16px;color:var(--faint)}
+.send{width:40px;height:40px;border-radius:50%;background:var(--g600);display:flex;align-items:center;justify-content:center;margin-left:auto}
+
+/* ===== Organismos ===== */
+.tabbar{flex:none;height:84px;background:var(--white);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-start;padding-top:8px}
+.tab{width:68px;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--faint)}
+.tab.on{color:var(--g700);font-weight:700}
+.tab.fab{margin-top:-22px}
+.tab.fab span.o{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--v500),var(--g600));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(91,63,209,.35);border:4px solid var(--white)}
+.scrim{position:absolute;inset:0;background:rgba(11,31,23,.5)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--white);border-radius:28px 28px 0 0;padding:10px 20px 28px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--sh2)}
+.grab{width:44px;height:5px;border-radius:9px;background:#C9D3CE;align-self:center}
+.slide{height:60px;border-radius:30px;background:var(--g50);border:1.5px solid var(--g300);display:flex;align-items:center;padding:5px;position:relative;font-weight:600;color:var(--g700)}
+.slide .k{width:50px;height:50px;border-radius:50%;background:var(--g600);display:flex;align-items:center;justify-content:center;flex:none}
+.slide span{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
+.step{display:flex;gap:10px}
+.step>b{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--g100);color:var(--g700)}
+
+/* ===== Tableros (documentación) ===== */
+.doc{width:1440px;background:#FBFCFB;padding:56px 64px;font-size:15px;line-height:1.5;color:var(--text)}
+.doc h1{font-family:'Space Grotesk';font-size:40px;letter-spacing:-.02em;line-height:1.1}
+.doc h2{font-family:'Space Grotesk';font-size:22px;margin-bottom:12px}
+.doc h3{font-size:14px;font-weight:700;margin-bottom:8px}
+.grid{display:grid;gap:20px}
+.sw{border-radius:12px;height:64px;display:flex;align-items:flex-end;padding:8px;font-size:11px;font-weight:600}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+table.t{border-collapse:collapse;width:100%;font-size:13.5px}
+table.t th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:8px 10px;border-bottom:1.5px solid var(--line)}
+table.t td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}

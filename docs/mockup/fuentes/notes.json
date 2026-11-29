@@ -1,0 +1,11 @@
+{
+"t6":{"x":0,"y":2240,"text":"6 · Sistema de diseño atómico","kind":"title1","maxW":6000},
+"t7":{"x":0,"y":3640,"text":"7 · Onboarding e ingreso (10 pantallas)","kind":"title1","maxW":4620},
+"n7":{"x":4700,"y":3900,"w":390,"size":"s","fill":"green","text":"Sigue el reto de onboarding de UX Tools para apps de pagos: cuenta, permisos, conectar la billetera y entender costos y reglas. Meta: llegar a «Listo» en menos de 3 min. Play: empieza en 7.1."},
+"t8":{"x":0,"y":4960,"text":"8 · App: operación diaria (19 pantallas)","kind":"title1","maxW":8850},
+"n8":{"x":8930,"y":5220,"w":390,"size":"s","fill":"red","text":"Rojo solo para atención: vence, bloqueado, pausar. Verde = tu plata y lo hecho. Ámbar = te pregunta. Violeta = lo dice el agente. Flujo de demo: 8.1 → 8.2 → 8.3 → 8.4; trampa: 8.7 → 8.6; precio: 8.7 → 8.5."},
+"t9":{"x":0,"y":6280,"text":"9 · Landing con descarga del APK","kind":"title1","maxW":1910},
+"t10":{"x":2000,"y":6280,"text":"10 · Construcción: stack, GCP y QA","kind":"title1","maxW":1440},
+"n9":{"x":1520,"y":9370,"w":390,"size":"s","fill":"orange","text":"EN PRODUCCIÓN: servipagos-web-372527136105.us-east1.run.app (+ /privacidad.html y /terminos.html). El botón baja releases/latest del APK (60 MB); el QR es real. Sin versión web."}
+,"t11":{"x":0,"y":10900,"text":"11 · Portal admin interno (mockup, por validar)","kind":"title1","maxW":6000}
+}

@@ -1,0 +1,184 @@
+<!--@ Onb-Bienvenida | 7.1 Bienvenida | 390 | 844 | 0 | 3900 -->
+<div class="ph dark" style="background:radial-gradient(120% 70% at 80% 10%,#16A86255 0%,transparent 60%),linear-gradient(170deg,#0B3A26,#06180F)">
+  {{SBD}}
+  <div class="body" style="gap:22px;padding-top:24px">
+    <div class="row"><div class="row" style="gap:10px"><span class="logo">S</span><b class="disp" style="font-size:20px">Servipagos</b></div><span class="badge" style="background:rgba(242,169,59,.18);color:#F2A93B">Datos ficticios</span></div>
+    <div style="position:relative;height:300px">
+      <div class="card" style="position:absolute;left:0;right:40px;top:10px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff;box-shadow:none">
+        <p class="t-xs" style="color:#7DDBA8">Llegó un pago</p><p class="t-l num" style="margin-top:4px">+1.200,00 USDC</p><p class="t-s muted">Studio Norte · EE. UU.</p></div>
+      <div class="card" style="position:absolute;left:36px;right:0;top:122px;color:var(--text)">
+        <div class="li" style="min-height:44px"><span class="ic ic-g">{{lock:18}}</span><div class="grow"><b>Impuestos apartados</b><p class="t-s muted">15 % · lo hizo solo</p></div><span class="badge b-ok">Hecho</span></div></div>
+      <div class="card" style="position:absolute;left:12px;right:28px;top:204px;color:var(--text)">
+        <div class="li" style="min-height:44px"><span class="ic ic-a">{{home:18}}</span><div class="grow"><b>Pagar arriendo</b><p class="t-s muted num">$1.400.000 · mañana</p></div><span class="badge b-ask">Tu OK</span></div></div>
+    </div>
+    <h1 class="t-xl">Cobras en global,<br>gastas en local.<br><span style="color:#7DDBA8">Tu agente lo cuadra.</span></h1>
+    <p class="muted">Aparta impuestos, cambia solo lo que falta y te pide permiso antes de mover lo importante.</p>
+    <div class="stack" style="margin-top:auto;gap:10px">
+      <a class="btn" style="background:#fff;color:var(--ink)" href="Onb-Google.dc.html"><span style="width:26px;height:26px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;font-weight:700;font-size:16px;color:#4285F4;box-shadow:inset 0 0 0 1.5px #E2E8E4">G</span> Continuar con Google</a>
+      <a class="btn" style="color:#fff;border:1.5px solid rgba(255,255,255,.3)" href="Onb-Cuenta.dc.html">{{phone:20}} Usar mi celular</a>
+      <a class="t-s" style="text-align:center;color:#A9DCC2;min-height:36px;display:flex;align-items:center;justify-content:center" href="Onb-Ingresar.dc.html">Ya tengo cuenta · <b style="color:#fff;margin-left:4px">Ingresar</b></a>
+    </div>
+  </div>
+</div>
+
+<!--@ Onb-Cuenta | 7.2 Crear cuenta | 390 | 844 | 470 | 3900 -->
+<div class="ph">
+  {{SB}}
+  <div class="body" style="gap:18px">
+    <div class="topbar"><a class="iconbtn" href="Onb-Bienvenida.dc.html" aria-label="Volver">{{back}}</a><span class="t-s muted">Paso 1 de 3</span><span style="width:44px"></span></div>
+    <div class="bar"><i style="width:33%"></i></div>
+    <div class="stack"><h1 class="t-l">Crea tu cuenta</h1><p class="muted">Te enviamos un código por WhatsApp o SMS.</p></div>
+    <div><p class="label">Nombre</p><div class="input">Camila Ríos</div></div>
+    <div><p class="label">Celular</p><div class="input focus"><b>+57</b><span style="width:1px;height:24px;background:var(--line)"></span><span class="num">300 555 0142</span></div></div>
+    <div><p class="label">Correo</p><div class="input" style="color:var(--faint)">camila@correo.co</div></div>
+    <div class="stack" style="gap:12px">
+      <div class="row" style="justify-content:flex-start;gap:12px;align-items:flex-start"><span style="width:24px;height:24px;border-radius:7px;background:var(--g600);color:#fff;display:flex;align-items:center;justify-content:center;flex:none">{{check:16}}</span><p class="t-s">Acepto los <u class="money">Términos</u> y la <u class="money">Política de datos</u> <span class="alert">*</span></p></div>
+      <div class="row" style="justify-content:flex-start;gap:12px;align-items:flex-start"><span style="width:24px;height:24px;border-radius:7px;border:1.5px solid #C9D3CE;background:#fff;flex:none"></span><p class="t-s">Ayúdanos a mejorar con datos de uso anónimos <span class="muted">(opcional)</span></p></div>
+      <a class="row t-s money" href="Onb-Datos.dc.html" style="justify-content:flex-start;gap:8px;font-weight:600;min-height:32px">{{eye:16}} Qué datos usamos y para qué</a></div>
+    <a class="btn btn-p" style="margin-top:auto" href="Onb-Codigo.dc.html">Enviarme el código</a>
+  </div>
+</div>
+
+<!--@ Onb-Codigo | 7.3 Verificar código | 390 | 844 | 940 | 3900 -->
+<div class="ph">
+  {{SB}}
+  <div class="body" style="gap:18px">
+    <div class="topbar"><a class="iconbtn" href="Onb-Cuenta.dc.html" aria-label="Volver">{{back}}</a><span class="t-s muted">Paso 2 de 3</span><span style="width:44px"></span></div>
+    <div class="bar"><i style="width:66%"></i></div>
+    <div class="stack"><h1 class="t-l">Escribe el código</h1><p class="muted">Lo enviamos al <b class="num">+57 300 555 0142</b>. <u class="money">Cambiar</u></p></div>
+    <div class="row num" style="gap:8px">
+      <div class="input" style="width:50px;justify-content:center;font-size:24px;font-weight:700;padding:0">4</div>
+      <div class="input" style="width:50px;justify-content:center;font-size:24px;font-weight:700;padding:0">8</div>
+      <div class="input" style="width:50px;justify-content:center;font-size:24px;font-weight:700;padding:0">1</div>
+      <div class="input focus" style="width:50px;justify-content:center;font-size:24px;font-weight:700;padding:0">7</div>
+      <div class="input" style="width:50px;padding:0"></div>
+      <div class="input" style="width:50px;padding:0"></div>
+    </div>
+    <p class="t-s muted">¿No llegó? Reenviar en <b class="num">0:24</b></p>
+    <div class="grid num" style="grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto;margin-left:-12px;margin-right:-12px">
+      <div class="btn btn-s" style="font-size:22px">1</div><div class="btn btn-s" style="font-size:22px">2</div><div class="btn btn-s" style="font-size:22px">3</div>
+      <div class="btn btn-s" style="font-size:22px">4</div><div class="btn btn-s" style="font-size:22px">5</div><div class="btn btn-s" style="font-size:22px">6</div>
+      <div class="btn btn-s" style="font-size:22px">7</div><div class="btn btn-s" style="font-size:22px">8</div><div class="btn btn-s" style="font-size:22px">9</div>
+      <span></span><a class="btn btn-s" style="font-size:22px" href="Onb-Clave.dc.html">0</a><div class="btn btn-g">{{back}}</div></div>
+  </div>
+</div>
+
+<!--@ Onb-Belo | 7.4 Conectar belo y elegir funciones | 390 | 844 | 1410 | 3900 -->
+<div class="ph">
+  {{SB}}
+  <div class="body" style="gap:16px">
+    <div class="topbar"><a class="iconbtn" href="Onb-Codigo.dc.html" aria-label="Volver">{{back}}</a><span class="t-s muted">Paso 3 de 3</span><span style="width:44px"></span></div>
+    <div class="bar"><i style="width:100%"></i></div>
+    <div class="row" style="justify-content:center;gap:14px;padding:6px 0"><span class="logo" style="width:56px;height:56px;font-size:26px">S</span><span class="muted">{{link:26}}</span><span class="logo" style="width:56px;height:56px;font-size:20px;background:#111;border:1px solid #333">belo</span></div>
+    <div class="stack" style="text-align:center"><h1 class="t-l">Conecta tu cuenta belo</h1><p class="muted">Ahí vive tu plata. Servipagos solo la ordena.</p></div>
+    <div class="card stack" style="gap:2px">
+      <p class="t-xs money">¿Qué hará tu agente?</p>
+      <div class="li"><span class="ic ic-g">{{eye:18}}</span><div class="grow"><b>Consultar</b><p class="t-s muted">Saldos y movimientos</p></div><span class="badge b-ok">Siempre</span></div>
+      <div class="hr"></div>
+      <div class="li"><span class="ic ic-g">{{swap:18}}</span><div class="grow"><b>Cambiar a pesos</b><p class="t-s muted">Tú apruebas en belo</p></div><span class="toggle on"></span></div>
+      <div class="hr"></div>
+      <div class="li"><span class="ic ic-a">{{arr:18}}</span><div class="grow"><b>Pagar a tus contactos</b><p class="t-s muted">Tú apruebas en belo</p></div><span class="toggle on"></span></div>
+    </div>
+    <div class="stack" style="gap:6px"><div class="row t-s" style="justify-content:flex-start;gap:8px"><span class="money">{{lock:18}}</span><span class="muted">Nunca vemos tu clave de belo</span></div>
+    <div class="row t-s" style="justify-content:flex-start;gap:8px"><span class="alert">{{shieldx:18}}</span><span class="muted">Nunca toca tus impuestos ni pasa tu tope diario</span></div></div>
+    <a class="btn btn-p" style="margin-top:auto" href="Onb-Listo.dc.html">Conectar con belo {{arr:18}}</a>
+  </div>
+</div>
+
+<!--@ Onb-Listo | 7.5 Listo | 390 | 844 | 1880 | 3900 -->
+<div class="ph">
+  {{SB}}
+  <div class="body" style="gap:18px;padding-top:30px">
+    <div style="width:96px;height:96px;border-radius:50%;background:var(--g100);color:var(--g700);display:flex;align-items:center;justify-content:center;align-self:center;box-shadow:0 0 0 14px var(--g50)">{{check:48}}</div>
+    <div class="stack" style="text-align:center;gap:8px"><h1 class="t-l">Tu agente está listo</h1><p class="muted">Te avisamos cuando llegue tu próximo pago.</p></div>
+    <div class="card stack" style="gap:2px">
+      <div class="row" style="padding-bottom:6px"><p class="t-xs muted">Perfil equilibrado</p><a class="t-s money" style="font-weight:600" href="App-Reglas.dc.html">Ajustar</a></div>
+      <div class="li"><span class="ic ic-g">{{bolt:18}}</span><div class="grow t-s"><b>Hace solo:</b> aparta 15 % y cambia hasta <span class="num">$680.000</span></div></div>
+      <div class="li"><span class="ic ic-a">{{finger:18}}</span><div class="grow t-s"><b>Te pregunta:</b> pagos de más de <span class="num">$200.000</span></div></div>
+      <div class="li"><span class="ic ic-r">{{shieldx:18}}</span><div class="grow t-s"><b>Nunca:</b> más de <span class="num">$1.500.000</span> al día</div></div>
+    </div>
+    <div class="card row"><div class="row" style="gap:12px;justify-content:flex-start"><span class="ic ic-g" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center">{{finger}}</span><div><b>Aprobar con huella</b><p class="t-s muted">Más rápido y seguro</p></div></div><span class="toggle on"></span></div>
+    <a class="btn btn-p" style="margin-top:auto" href="App-Inicio.dc.html">Ir a mi inicio</a>
+  </div>
+</div>
+
+<!--@ Onb-Ingresar | 7.6 Ingresar | 390 | 844 | 2350 | 3900 -->
+<div class="ph">
+  {{SB}}
+  <div class="body" style="gap:18px">
+    <div class="topbar"><a class="iconbtn" href="Onb-Bienvenida.dc.html" aria-label="Volver">{{back}}</a><span></span><span style="width:44px"></span></div>
+    <div class="stack"><h1 class="t-l">Hola de nuevo</h1></div>
+    <a class="btn btn-s" href="App-Inicio.dc.html"><span style="width:26px;height:26px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;font-weight:700;font-size:16px;color:#4285F4;box-shadow:inset 0 0 0 1.5px #E2E8E4">G</span> Continuar con Google</a>
+    <div class="row t-s muted" style="gap:10px"><span style="flex:1;height:1px;background:var(--line)"></span>o con tu celular<span style="flex:1;height:1px;background:var(--line)"></span></div>
+    <div><p class="label">Celular</p><div class="input focus"><b>+57</b><span style="width:1px;height:24px;background:var(--line)"></span><span class="num">300 555 0142</span></div></div>
+    <a class="btn btn-p" href="Onb-Codigo.dc.html">Enviarme el código</a>
+    <div class="card warn stack" style="gap:10px;box-shadow:none">
+      <div class="row" style="justify-content:flex-start;gap:10px"><span style="color:var(--a800)">{{alert:20}}</span><b class="t-s">Este número no tiene cuenta</b></div>
+      <a class="btn btn-s btn-sm" style="width:100%" href="Onb-Cuenta.dc.html">Crear cuenta con este número</a></div>
+    <p class="t-s muted" style="text-align:center;margin-top:auto">Luego entras con tu clave o tu huella</p>
+  </div>
+</div>
+
+<!--@ Onb-Desbloquear | 7.7 Desbloquear al abrir | 390 | 844 | 2820 | 3900 -->
+<div class="ph dark" style="background:linear-gradient(170deg,#0B3A26,#06180F)">
+  {{SBD}}
+  <div class="body" style="gap:22px;align-items:center;justify-content:center;text-align:center">
+    <span class="logo" style="width:64px;height:64px;font-size:30px">S</span>
+    <div class="stack" style="gap:6px"><h1 class="t-l">Hola, Camila</h1><p class="muted">Desbloquea para ver tu plata</p></div>
+    <a href="App-Inicio.dc.html" style="width:96px;height:96px;border-radius:50%;background:rgba(125,219,168,.14);border:2px solid #7DDBA8;color:#7DDBA8;display:flex;align-items:center;justify-content:center;margin-top:30px" aria-label="Desbloquear con huella">{{finger:46}}</a>
+    <p class="t-s" style="color:#A9DCC2">Toca el sensor</p>
+    <div class="stack" style="margin-top:auto;width:100%;gap:6px">
+      <a class="btn" style="color:#fff;border:1.5px solid rgba(255,255,255,.3)" href="Onb-Ingresar.dc.html">Usar código por SMS</a>
+      <a class="btn btn-g" style="color:#A9DCC2;min-height:44px" href="Onb-Bienvenida.dc.html">No soy Camila</a></div>
+  </div>
+</div>
+
+<!--@ Onb-Datos | 7.8 Tus datos (hoja) | 390 | 844 | 3290 | 3900 -->
+<div class="ph">
+  {{SB}}
+  <div class="body" style="opacity:.35;gap:14px"><h1 class="t-l">Crea tu cuenta</h1><div class="input">Camila Ríos</div><div class="input">300 555 0142</div></div>
+  <div class="scrim"></div>
+  <div class="sheet" style="gap:12px">
+    <div class="grab"></div>
+    <div class="row"><b class="t-m">Tus datos</b><a class="iconbtn" href="Onb-Cuenta.dc.html" aria-label="Cerrar">{{x:18}}</a></div>
+    <div class="row" style="justify-content:flex-start;gap:6px;flex-wrap:wrap"><span class="chip on" style="min-height:32px">Qué</span><span class="chip" style="min-height:32px">Para qué</span><span class="chip" style="min-height:32px">Con quién</span><span class="chip" style="min-height:32px">Derechos</span></div>
+    <div class="card flat" style="padding:2px 14px">
+      <div class="li"><span class="ic ic-g">{{user:18}}</span><div class="grow"><b class="t-s">Guardamos</b><p class="t-s muted">Nombre, celular, reglas, chat y movimientos</p></div></div><div class="hr"></div>
+      <div class="li"><span class="ic ic-v">{{spark:18}}</span><div class="grow"><b class="t-s">Para qué</b><p class="t-s muted">Que tu agente proponga y cumpla tus reglas</p></div></div><div class="hr"></div>
+      <div class="li"><span class="ic ic-a">{{globe:18}}</span><div class="grow"><b class="t-s">Con quién</b><p class="t-s muted">belo · Anthropic (EE. UU.) · Google Cloud</p></div></div><div class="hr"></div>
+      <div class="li"><span class="ic ic-n">{{shieldok:18}}</span><div class="grow"><b class="t-s">Tus derechos</b><p class="t-s muted">Conocer, corregir, borrar y revocar</p></div></div>
+    </div>
+    <p class="t-xs muted" style="text-transform:none;letter-spacing:0">Ley 1581 de 2012 · Envío a EE. UU. con tu autorización · <a class="money" style="font-weight:600;text-decoration:underline" href="https://servipagos-web-372527136105.us-east1.run.app/privacidad.html#derechos">Cómo ejercerlos</a></p>
+    <a class="btn btn-p" href="Onb-Cuenta.dc.html">Entendido</a>
+  </div>
+</div>
+<!--@ Onb-Google | 7.9 Cuenta con Google | 390 | 844 | 3760 | 3900 -->
+<div class="ph">
+  {{SB}}
+  <div class="body" style="gap:18px">
+    <div class="topbar"><a class="iconbtn" href="Onb-Bienvenida.dc.html" aria-label="Volver">{{back}}</a><span class="t-s muted">Paso 1 de 2</span><span style="width:44px"></span></div>
+    <div class="bar"><i style="width:50%"></i></div>
+    <div class="stack"><h1 class="t-l">¿Eres tú?</h1><p class="muted">Tomamos tu nombre y correo de Google.</p></div>
+    <div class="card row" style="gap:14px;justify-content:flex-start"><span class="av" style="width:52px;height:52px;background:var(--g100);color:var(--g700);font-size:18px">CR</span><div class="grow" style="flex:1"><b>Camila Ríos</b><p class="t-s muted">camila.rios@gmail.com</p></div><span style="width:26px;height:26px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;font-weight:700;font-size:16px;color:#4285F4;box-shadow:inset 0 0 0 1.5px #E2E8E4">G</span></div>
+    <div><p class="label">Celular <span class="muted" style="font-weight:500">(opcional, para avisos)</span></p><div class="input" style="color:var(--faint)"><b style="color:var(--text)">+57</b><span style="width:1px;height:24px;background:var(--line)"></span>300 000 0000</div></div>
+    <div class="stack" style="gap:12px">
+      <div class="row" style="justify-content:flex-start;gap:12px;align-items:flex-start"><span style="width:24px;height:24px;border-radius:7px;background:var(--g600);color:#fff;display:flex;align-items:center;justify-content:center;flex:none">{{check:16}}</span><p class="t-s">Acepto los <u class="money">Términos</u> y la <u class="money">Política de datos</u> <span class="alert">*</span></p></div>
+      <div class="row" style="justify-content:flex-start;gap:12px;align-items:flex-start"><span style="width:24px;height:24px;border-radius:7px;border:1.5px solid #C9D3CE;background:#fff;flex:none"></span><p class="t-s">Ayúdanos a mejorar con datos de uso anónimos <span class="muted">(opcional)</span></p></div>
+      <a class="row t-s money" href="Onb-Datos.dc.html" style="justify-content:flex-start;gap:8px;font-weight:600;min-height:32px">{{eye:16}} Qué datos usamos y para qué</a></div>
+    <a class="btn btn-p" style="margin-top:auto" href="Onb-Clave.dc.html">Continuar</a>
+    <a class="t-s muted" style="text-align:center" href="Onb-Bienvenida.dc.html">Usar otra cuenta</a>
+  </div>
+</div>
+<!--@ Onb-Clave | 7.10 Protege tu cuenta (clave + huella) | 390 | 844 | 4230 | 3900 -->
+<div class="ph">
+  {{SB}}
+  <div class="body" style="gap:18px">
+    <div class="topbar"><a class="iconbtn" href="Onb-Google.dc.html" aria-label="Volver">{{back}}</a><span class="t-s muted">Protege tu cuenta</span><span style="width:44px"></span></div>
+    <div class="stack" style="align-items:center;text-align:center;gap:8px;margin-top:8px"><span class="ic ic-g" style="width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center">{{shieldok:32}}</span><h1 class="t-l">Crea tu clave</h1><p class="muted">6 números para entrar y aprobar pagos</p></div>
+    <div class="row" style="justify-content:center;gap:14px;margin:6px 0"><i style="width:16px;height:16px;border-radius:50%;background:var(--g600)"></i><i style="width:16px;height:16px;border-radius:50%;background:var(--g600)"></i><i style="width:16px;height:16px;border-radius:50%;background:var(--g600)"></i><i style="width:16px;height:16px;border-radius:50%;background:var(--g600)"></i><i style="width:16px;height:16px;border-radius:50%;border:2px solid #C9D3CE"></i><i style="width:16px;height:16px;border-radius:50%;border:2px solid #C9D3CE"></i></div>
+    <div class="row t-s" style="justify-content:center;gap:16px"><span class="row" style="gap:6px;color:var(--g700)">{{check:16}} Sin 1-2-3-4</span><span class="row" style="gap:6px;color:var(--g700)">{{check:16}} Sin tu fecha</span></div>
+    <div class="card row" style="gap:12px;justify-content:flex-start"><span class="ic ic-g">{{finger:22}}</span><div class="grow" style="flex:1"><b>Activar huella</b><p class="t-s muted">Entra y aprueba más rápido</p></div><span class="toggle on"></span></div>
+    <div class="card flat row t-s" style="gap:10px;justify-content:flex-start;background:var(--g50);border-color:var(--g100)"><span class="money">{{lock:18}}</span>Pagos grandes: huella <b>+</b> clave</div>
+    <a class="btn btn-p" style="margin-top:auto" href="Onb-Belo.dc.html">Guardar y seguir</a>
+  </div>
+</div>
