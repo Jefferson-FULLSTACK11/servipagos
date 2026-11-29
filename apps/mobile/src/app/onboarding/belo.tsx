@@ -28,7 +28,7 @@ export default function Belo() {
             onPress={() => {
               setBusy(true);
               void setSettings({ perms });
-              setTimeout(() => (reconnect ? router.back() : goStep('listo')), 900);
+              setTimeout(() => (reconnect ? router.back() : goStep('ubicacion')), 900);
             }}
           />
         </View>

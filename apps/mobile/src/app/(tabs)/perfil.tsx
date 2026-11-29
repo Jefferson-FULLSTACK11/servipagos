@@ -11,6 +11,7 @@ import {
   FlaskConical,
   Link2,
   LogOut,
+  MapPin,
   Pause,
   Play,
   Receipt,
@@ -26,8 +27,10 @@ import { api, errorText, usingFake } from '../../api/client';
 import { signOutGoogle } from '../../auth/google';
 import { Async, Badge, Button, Card, Chip, Hr, ListItem, Row, Screen, T, Toggle } from '../../components/ui';
 import { useApi } from '../../hooks/useApi';
+import { useFingerprintToggle } from '../../hooks/useFingerprint';
 import { askNotifPermission, delayNextNotification, scheduleReminder } from '../../lib/notify';
 import { simulatePaymentRequest } from '../../lib/demoFlows';
+import { DEFAULT_REGION, regionLabel } from '../../lib/region';
 import { prettyPhone } from '../../lib/validate';
 import { DEFAULT_API_URL, LAN_API_URL, logout, resetOnboarding, setSettings, useSettings } from '../../store/settings';
 import { c, fonts } from '../../theme';
@@ -179,6 +182,7 @@ export default function Perfil() {
     const todays = history.filter((h) => new Date(h.at).toDateString() === today);
     return { state, done: todays.filter((h) => h.verdict === 'PERMITE' || h.verdict === 'PREGUNTA').length, blocked: todays.filter((h) => h.verdict === 'BLOQUEA').length };
   });
+  const fp = useFingerprintToggle(s.biometric, (v) => void setSettings({ biometric: v }));
   const [pausing, setPausing] = useState(false);
   const [err, setErr] = useState('');
 
@@ -254,6 +258,16 @@ export default function Perfil() {
         <ListItem icon={Wallet} tone="g" title="Cofres" onPress={() => router.push('/sobres')} right={<ChevronRight size={18} color={c.muted} />} a11y="Cofres" />
         <Hr />
         <ListItem icon={Receipt} tone="v" title="Pagos" onPress={() => router.push('/pagos')} right={<ChevronRight size={18} color={c.muted} />} a11y="Pagos" />
+        <Hr />
+        <ListItem
+          icon={MapPin}
+          tone="g"
+          title="País y moneda"
+          subtitle={regionLabel(s.region ?? DEFAULT_REGION)}
+          onPress={() => router.push('/onboarding/ubicacion?desde=perfil')}
+          right={<ChevronRight size={18} color={c.muted} />}
+          a11y={`País y moneda: ${regionLabel(s.region ?? DEFAULT_REGION)}`}
+        />
       </Card>
 
       <Card kind="ok" style={{ paddingVertical: 4 }}>
@@ -291,7 +305,14 @@ export default function Perfil() {
         Seguridad
       </T>
       <Card style={{ paddingVertical: 4 }}>
-        <ListItem icon={Fingerprint} tone="g" title="Aprobar con huella" right={<Toggle label="Aprobar con huella" value={s.biometric} onChange={(v) => void setSettings({ biometric: v })} />} />
+        <ListItem
+          icon={Fingerprint}
+          tone="g"
+          title="Aprobar con huella"
+          subtitle={fp.note || undefined}
+          subtitleColor={c.a800}
+          right={<Toggle label="Aprobar con huella" value={s.biometric} disabled={fp.busy} onChange={fp.toggle} />}
+        />
         <Hr />
         <ListItem
           icon={Bell}

@@ -1,15 +1,22 @@
 import { PROFILES, formatCop } from '@servipagos/guardian';
 import { router } from 'expo-router';
 import { Check, Fingerprint, ShieldX, Zap } from 'lucide-react-native';
+import { useEffect } from 'react';
 import { Pressable, View } from 'react-native';
+import { markOnboardingComplete } from '../../api/client';
 import { goStep } from '../../components/onb';
 import { Button, Card, IconTile, ListItem, Row, Screen, T, Toggle } from '../../components/ui';
+import { useFingerprintToggle } from '../../hooks/useFingerprint';
 import { setSettings, useSettings } from '../../store/settings';
 import { c } from '../../theme';
 
 export default function Listo() {
   const s = useSettings();
   const r = PROFILES.equilibrado;
+  const fp = useFingerprintToggle(s.biometric, (v) => void setSettings({ biometric: v }));
+  useEffect(() => {
+    void markOnboardingComplete();
+  }, []);
   return (
     <Screen
       contentStyle={{ paddingTop: 30, gap: 18 }}
@@ -59,14 +66,14 @@ export default function Listo() {
         <Row>
           <Row gap={12} style={{ justifyContent: 'flex-start', flex: 1 }}>
             <IconTile icon={Fingerprint} tone="g" />
-            <View>
+            <View style={{ flex: 1 }}>
               <T w={600}>Aprobar con huella</T>
-              <T v="s" color={c.muted}>
-                Más rápido y seguro
+              <T v="s" color={fp.note ? c.a800 : c.muted} accessibilityLiveRegion="polite">
+                {fp.note || 'Más rápido y seguro'}
               </T>
             </View>
           </Row>
-          <Toggle label="Aprobar con huella" value={s.biometric} onChange={(v) => void setSettings({ biometric: v })} />
+          <Toggle label="Aprobar con huella" value={s.biometric} disabled={fp.busy} onChange={fp.toggle} />
         </Row>
       </Card>
     </Screen>

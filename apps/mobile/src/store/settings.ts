@@ -7,7 +7,15 @@ export const DEFAULT_API_URL = process.env.EXPO_PUBLIC_API_URL || 'https://servi
 /** API local del PC del demo en la red Wi-Fi (opción en Perfil › Demo; requiere cleartext). */
 export const LAN_API_URL = 'http://192.168.1.40:8080';
 
-export type OnbStep = 'bienvenida' | 'cuenta' | 'google' | 'ingresar' | 'codigo' | 'clave' | 'belo' | 'listo' | 'done';
+export type OnbStep = 'bienvenida' | 'cuenta' | 'google' | 'ingresar' | 'codigo' | 'clave' | 'belo' | 'ubicacion' | 'listo' | 'done';
+
+/** País y moneda local (solo en el equipo). source: gps = detectado, manual = elegido, default = Colombia por defecto. */
+export interface Region {
+  country: string;
+  countryName: string;
+  currency: string;
+  source: 'gps' | 'manual' | 'default';
+}
 
 /** Versión vigente de Términos y Política de datos (Ley 1581 de 2012). */
 export const TERMS_VERSION = '2026-11-28';
@@ -36,6 +44,8 @@ export interface Settings {
   /** Cuenta de Google elegida en el selector, mientras se completa 7.9. */
   googleDraft?: { name: string; email: string };
   consents?: Consents;
+  /** País y moneda (7.12 Permite tu ubicación); sin valor = Colombia / COP. */
+  region?: Region;
 }
 
 const KEY = 'sp.settings.v1';

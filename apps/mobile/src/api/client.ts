@@ -71,6 +71,16 @@ const realApi: Api = {
   demoReset: () => req('POST', '/demo/reset', {}),
 };
 
+/** Aviso «terminé el onboarding» (solo suma un contador en el portal admin). Nunca falla hacia afuera. */
+export async function markOnboardingComplete() {
+  if (usingFake()) return;
+  try {
+    await req('POST', '/onboarding/complete', {}, 8_000);
+  } catch {
+    // Silencioso: el contador no bloquea el onboarding.
+  }
+}
+
 const agentNames: Record<string, string> = {};
 
 /** Toda respuesta con propuestas PREGUNTA dispara la notificación 8.18 (una vez por propuesta). */

@@ -11,6 +11,7 @@ import { Async, Badge, IconBtn, Row, Screen, T } from '../../components/ui';
 import { AgentAvatar, GradientPill } from '../../components/visual';
 import { useApi } from '../../hooks/useApi';
 import { formatPrice, isOpen } from '../../lib/proposal';
+import { copToLocal } from '../../lib/region';
 import { whenLabel } from '../../lib/validate';
 import { useSettings } from '../../store/settings';
 import { c, fonts, shadow1 } from '../../theme';
@@ -55,6 +56,7 @@ function HeroGlows() {
 
 export default function Inicio() {
   const s = useSettings();
+  const region = s.region;
   const r = useApi(async () => {
     const [state, agents, proposals, history] = await Promise.all([api.state(), api.agents(), api.proposals(), api.history()]);
     const pending = proposals.filter(isOpen);
@@ -86,6 +88,7 @@ export default function Inicio() {
           const taxCop = state.envelopes.filter((e) => e.locked || e.id === 'impuestos').reduce((a, e) => a + e.balanceCop, 0);
           const chestsCop = state.envelopes.filter((e) => !(e.locked || e.id === 'impuestos')).reduce((a, e) => a + e.balanceCop, 0);
           const totalCop = Math.round(state.balances.cop + state.balances.usdc * price);
+          const local = copToLocal(totalCop, region?.currency ?? 'COP', price);
           const freeCop = Math.max(0, totalCop - chestsCop - taxCop);
           const pct = (n: number) => (totalCop > 0 ? (n / totalCop) * 100 : 0);
           const withPending = agents.find((a) => pending.some((p) => p.agentId === a.id));
@@ -94,7 +97,7 @@ export default function Inicio() {
           const payCount = pending.length;
           return (
             <>
-              <View accessible accessibilityLabel={`Presupuesto de los agentes ${formatCop(totalCop)} pesos`} style={{ height: 278, borderRadius: 22, overflow: 'hidden', backgroundColor: '#0D5A37', padding: 22, justifyContent: 'space-between' }}>
+              <View accessible accessibilityLabel={`Presupuesto de los agentes ${formatCop(totalCop)} pesos`} style={{ height: local ? 306 : 278, borderRadius: 22, overflow: 'hidden', backgroundColor: '#0D5A37', padding: 22, justifyContent: 'space-between' }}>
                 <HeroGlows />
                 <Row>
                   <T v="s" w={600} color="#A9DCC2">
@@ -119,6 +122,18 @@ export default function Inicio() {
                   <T v="s" num color="#A9DCC2" style={{ marginTop: 6 }}>
                     ≈ US$ {formatPrice(totalCop / price)} · precio belo {Math.round(price).toLocaleString('es-CO').replace(/,/g, '.')}
                   </T>
+                  {local ? (
+                    <View accessible accessibilityLabel={`Aproximado en tu moneda: ${local}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 }}>
+                      <T w={700} num color="#fff" style={{ fontSize: 15 }}>
+                        ≈ {local}
+                      </T>
+                      <View style={{ minHeight: 22, paddingHorizontal: 8, borderRadius: 999, backgroundColor: 'rgba(255,255,255,.16)', justifyContent: 'center' }}>
+                        <T w={600} color="#A9DCC2" style={{ fontSize: 11 }}>
+                          aprox.
+                        </T>
+                      </View>
+                    </View>
+                  ) : null}
                 </View>
                 <View style={{ gap: 10 }}>
                   <View style={{ flexDirection: 'row', height: 8, borderRadius: 99, overflow: 'hidden', backgroundColor: 'rgba(255,255,255,.12)' }}>

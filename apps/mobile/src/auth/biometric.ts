@@ -1,4 +1,5 @@
 import * as LocalAuthentication from 'expo-local-authentication';
+import { Linking } from 'react-native';
 import { getSettings } from '../store/settings';
 
 export type AuthResult = 'ok' | 'cancel' | 'unavailable';
@@ -22,5 +23,59 @@ export async function confirmIdentity(reason: string): Promise<AuthResult> {
     return 'cancel';
   } catch {
     return 'unavailable';
+  }
+}
+
+export type FingerStatus = 'ready' | 'enroll' | 'nohw';
+
+/** ¿Hay lector y huella registrada? (PIN/patrón solo = falta registrar huella). */
+export async function fingerprintStatus(): Promise<FingerStatus> {
+  try {
+    if (!(await LocalAuthentication.hasHardwareAsync())) return 'nohw';
+    const level = await LocalAuthentication.getEnrolledLevelAsync();
+    return level >= LocalAuthentication.SecurityLevel.BIOMETRIC_WEAK ? 'ready' : 'enroll';
+  } catch {
+    return 'enroll';
+  }
+}
+
+/** Abre el registro nativo de huella de Android (con dos respaldos). */
+export async function openFingerprintEnroll() {
+  for (const action of ['android.settings.BIOMETRIC_ENROLL', 'android.settings.FINGERPRINT_ENROLL', 'android.settings.SECURITY_SETTINGS']) {
+    try {
+      await Linking.sendIntent(action);
+      return true;
+    } catch {
+      // Sigue con el siguiente intent.
+    }
+  }
+  return false;
+}
+
+/**
+ * Encender «huella»: diálogo nativo de huella. 'ok' solo si la persona se autentica.
+ * Sin huella registrada: abre el registro del sistema y devuelve 'enroll'.
+ */
+export async function enableFingerprint(reason = 'Activa tu huella en Servipagos'): Promise<'ok' | 'cancel' | 'enroll'> {
+  const st = await fingerprintStatus();
+  if (st !== 'ready') {
+    await openFingerprintEnroll();
+    return 'enroll';
+  }
+  try {
+    const r = await LocalAuthentication.authenticateAsync({
+      promptMessage: reason,
+      cancelLabel: 'Cancelar',
+      disableDeviceFallback: true,
+      biometricsSecurityLevel: 'weak',
+    });
+    if (r.success) return 'ok';
+    if (r.error === 'not_enrolled' || r.error === 'not_available') {
+      await openFingerprintEnroll();
+      return 'enroll';
+    }
+    return 'cancel';
+  } catch {
+    return 'cancel';
   }
 }

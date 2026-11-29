@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { Keypad, PinDots } from '../../components/Keypad';
 import { goStep } from '../../components/onb';
 import { BackBtn, Button, Card, IconTile, Row, Screen, T, Toggle } from '../../components/ui';
+import { useFingerprintToggle } from '../../hooks/useFingerprint';
 import { looksLikeDate, savePin, weakSequence } from '../../lib/pin';
 import { setSettings, useSettings } from '../../store/settings';
 import { c } from '../../theme';
@@ -30,7 +31,9 @@ export default function Clave() {
   const [ready, setReady] = useState(false);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
-  const [finger, setFinger] = useState(s.biometric);
+  // Arranca apagada: solo se enciende si la persona pasa el diálogo nativo de huella.
+  const [finger, setFinger] = useState(false);
+  const fp = useFingerprintToggle(finger, setFinger);
   const [lastBad, setLastBad] = useState<'seq' | 'date' | null>(null);
 
   const probe = confirming ? first : pin;
@@ -125,11 +128,11 @@ export default function Clave() {
         <IconTile icon={Fingerprint} tone="g" />
         <View style={{ flex: 1 }}>
           <T w={700}>Activar huella</T>
-          <T v="s" color={c.muted}>
-            Entra y aprueba más rápido
+          <T v="s" color={fp.note ? c.a800 : c.muted} accessibilityLiveRegion="polite">
+            {fp.note || 'Entra y aprueba más rápido'}
           </T>
         </View>
-        <Toggle label="Activar huella" value={finger} onChange={setFinger} />
+        <Toggle label="Activar huella" value={finger} disabled={fp.busy} onChange={fp.toggle} />
       </Card>
       <Card kind="ok" style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         <LockKeyhole size={18} color={c.g700} />
