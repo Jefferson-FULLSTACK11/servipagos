@@ -94,6 +94,11 @@ h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,3.6vw,42px);line-
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.price-n{font-size:clamp(36px,4vw,46px);line-height:1;letter-spacing:-.02em;margin-top:6px}
+.price-hi{border:2px solid var(--g500);box-shadow:0 10px 30px rgba(14,138,79,.12)}
+.price-hi .price-n{color:var(--g600)}
+.price-note{display:flex;align-items:center;gap:10px;margin-top:22px;color:var(--muted);font-size:15px}
+.price-note svg{flex:none;color:var(--g600)}
 .panel h3{font-family:'Space Grotesk',sans-serif;font-size:20px;line-height:1.25}
 .step-n{width:42px;height:42px;border-radius:50%;background:var(--g600);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:18px}
 .p-ok{background:var(--g50);border-color:var(--g100)}
