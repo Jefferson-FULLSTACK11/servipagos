@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -48,7 +48,7 @@
         <h1 id="titulo" class="disp">Cobras en global,<br><span class="money">gastas en local.</span></h1>
         <p class="lead muted"><span class="only-wide">Recibe pagos de cualquier parte del mundo y administra tu dinero en tu moneda local. Tu agente organiza, convierte y paga por ti, siempre con las reglas que tú defines.</span><span class="only-phone">Recibe pagos de cualquier parte del mundo y administra tu dinero en tu moneda local, con las reglas que tú defines.</span></p>
         <div class="cta">
-          <a class="btn btn-p btn-lg js-apk" href="#descargar"><svg width="22" height="22"><use href="#i-android"/></svg>Descargar para Android</a>
+          <a class="btn btn-p btn-lg js-apk btn-pulse" href="#descargar"><svg width="22" height="22"><use href="#i-android"/></svg>Descargar para Android</a>
           <a class="btn btn-s btn-lg" href="#como">Cómo funciona</a>
         </div>
         <div class="trust">
@@ -67,18 +67,20 @@
         </div></div>
         <div class="card float f1"><span class="ic ic-g"><svg width="20" height="20"><use href="#i-down"/></svg></span><div><b class="num money">+US$ 1.200,00</b><p class="muted" style="font-size:13px">Pago recibido</p></div></div>
         <div class="card float f2"><span class="ic ic-r"><svg width="20" height="20"><use href="#i-shieldx"/></svg></span><div><b style="color:var(--r700)">Orden bloqueada</b><p class="muted" style="font-size:13px">Venía en una factura</p></div></div>
+        <span class="fx-chip fx-in num notranslate">US$</span>
+        <span class="fx-chip fx-out num notranslate"><svg width="16" height="16"><use href="#i-swap"/></svg>$ COP</span>
       </div>
     </div>
   </section>
 
   <section id="como" class="white" aria-labelledby="h-como">
     <div class="wrap">
-      <p class="tag">Cómo funciona</p>
-      <h2 id="h-como">Úsalo en 3 simples pasos</h2>
+      <p class="tag" data-rv>Cómo funciona</p>
+      <h2 data-rv id="h-como">Úsalo en 3 simples pasos</h2>
       <div class="grid3">
-        <div class="panel"><span class="ic ic-g step-ic"><svg width="22" height="22"><use href="#i-finger"/></svg></span><h3>1 · Crea tu cuenta y activa tu huella</h3><p class="muted"><span class="only-wide">Descarga la app, regístrate con Google o tu celular, crea tu clave y activa tu huella para entrar en segundos.</span><span class="only-phone">Regístrate, crea tu clave y activa tu huella.</span></p></div>
-        <div class="panel"><span class="ic ic-v step-ic"><svg width="22" height="22"><use href="#i-pin"/></svg></span><h3>2 · Permite tu ubicación</h3><p class="muted"><span class="only-wide">Detectamos tu país y convertimos tu presupuesto a tu moneda local automáticamente, sin que configures nada.</span><span class="only-phone">Tu presupuesto pasa a tu moneda local solo.</span></p></div>
-        <div class="panel"><span class="ic ic-a step-ic"><svg width="22" height="22"><use href="#i-spark"/></svg></span><h3><span class="only-wide">3 · Crea tu agente y ajústalo a tus necesidades</span><span class="only-phone">3 · Crea tu agente</span></h3><p class="muted"><span class="only-wide">Elige qué quieres que haga por ti, como pagos, cambios o ahorro, y defínele tus reglas. Puedes pausarlo cuando quieras.</span><span class="only-phone">Ajústalo a tus necesidades y pausa cuando quieras.</span></p></div>
+        <div data-rv class="panel"><span class="ic ic-g step-ic"><svg width="22" height="22"><use href="#i-finger"/></svg></span><h3>1 · Crea tu cuenta y activa tu huella</h3><p class="muted"><span class="only-wide">Descarga la app, regístrate con Google o tu celular, crea tu clave y activa tu huella para entrar en segundos.</span><span class="only-phone">Regístrate, crea tu clave y activa tu huella.</span></p></div>
+        <div data-rv class="panel"><span class="ic ic-v step-ic"><svg width="22" height="22"><use href="#i-pin"/></svg></span><h3>2 · Permite tu ubicación</h3><p class="muted"><span class="only-wide">Detectamos tu país y convertimos tu presupuesto a tu moneda local automáticamente, sin que configures nada.</span><span class="only-phone">Tu presupuesto pasa a tu moneda local solo.</span></p></div>
+        <div data-rv class="panel"><span class="ic ic-a step-ic"><svg width="22" height="22"><use href="#i-spark"/></svg></span><h3><span class="only-wide">3 · Crea tu agente y ajústalo a tus necesidades</span><span class="only-phone">3 · Crea tu agente</span></h3><p class="muted"><span class="only-wide">Elige qué quieres que haga por ti, como pagos, cambios o ahorro, y defínele tus reglas. Puedes pausarlo cuando quieras.</span><span class="only-phone">Ajústalo a tus necesidades y pausa cuando quieras.</span></p></div>
       </div>
     </div>
   </section>
@@ -98,11 +100,11 @@
   <section id="seg" class="dark" aria-labelledby="h-seg">
     <div class="wrap sec">
       <div>
-        <p class="tag">Seguridad</p>
-        <h2 id="h-seg" style="margin-bottom:16px">Un guardián entre la IA y tu plata</h2>
+        <p class="tag" data-rv>Seguridad</p>
+        <h2 data-rv id="h-seg" style="margin-bottom:16px">Un guardián entre la IA y tu plata</h2>
         <p>El agente piensa y propone. Un guardián con reglas fijas, que no es IA, revisa cada orden antes de que llegue a belo. Si un correo o una factura intenta darle órdenes, la orden se bloquea y queda registrada.</p>
       </div>
-      <div class="flow">
+      <div class="flow" data-rv>
         <div class="node"><svg width="30" height="30" style="color:#B7A9FF"><use href="#i-spark"/></svg><b>Agente IA</b><p style="font-size:14px">propone</p></div>
         <svg class="arr" width="28" height="28"><use href="#i-arr"/></svg>
         <div class="node g"><svg width="30" height="30"><use href="#i-shield"/></svg><b>Guardián</b><p style="font-size:14px">permite · pregunta · bloquea</p></div>
@@ -114,14 +116,14 @@
 
   <section id="precios" aria-labelledby="h-precios">
     <div class="wrap">
-      <p class="tag">Precios</p>
-      <h2 id="h-precios">Pagas solo cuando tu agente trabaja</h2>
+      <p class="tag" data-rv>Precios</p>
+      <h2 data-rv id="h-precios">Pagas solo cuando tu agente trabaja</h2>
       <div class="grid3">
-        <div class="panel price"><span class="ic ic-g"><svg width="22" height="22"><use href="#i-spark"/></svg></span><b class="disp price-n">Gratis</b><h3>Crear tu agente</h3><p class="muted">Descarga la app, crea tus agentes y define tus reglas sin pagar nada.</p></div>
-        <div class="panel price price-hi"><span class="ic ic-v"><svg width="22" height="22"><use href="#i-swap"/></svg></span><b class="disp price-n num">0,5 %</b><h3>Por conversión y pago</h3><p class="muted">Una comisión pequeña por cada cambio a pesos y cada pago que hace tu agente.</p></div>
-        <div class="panel price"><span class="ic ic-a"><svg width="22" height="22"><use href="#i-pause"/></svg></span><b class="disp price-n num">$0</b><h3>Sin mensualidad</h3><p class="muted">Sin planes ni cobros fijos. Si pausas tu agente, no pagas.</p></div>
+        <div data-rv class="panel price"><span class="ic ic-g"><svg width="22" height="22"><use href="#i-spark"/></svg></span><b class="disp price-n">Gratis</b><h3>Crear tu agente</h3><p class="muted">Descarga la app, crea tus agentes y define tus reglas sin pagar nada.</p></div>
+        <div data-rv class="panel price price-hi"><span class="ic ic-v"><svg width="22" height="22"><use href="#i-swap"/></svg></span><b class="disp price-n num">0,5 %</b><h3>Por conversión y pago</h3><p class="muted">Una comisión pequeña por cada cambio a pesos y cada pago que hace tu agente.</p></div>
+        <div data-rv class="panel price"><span class="ic ic-a"><svg width="22" height="22"><use href="#i-pause"/></svg></span><b class="disp price-n num">$0</b><h3>Sin mensualidad</h3><p class="muted">Sin planes ni cobros fijos. Si pausas tu agente, no pagas.</p></div>
       </div>
-      <p class="price-note"><svg width="18" height="18"><use href="#i-eye"/></svg>Las tarifas de belo se muestran antes de aprobar cada pago. Precios de referencia del prototipo.</p>
+      <p class="price-note" data-rv><svg width="18" height="18"><use href="#i-eye"/></svg>Las tarifas de belo se muestran antes de aprobar cada pago. Precios de referencia del prototipo.</p>
     </div>
   </section>
 
@@ -173,6 +175,21 @@
     var url = document.getElementById('apk').href;
     document.querySelectorAll('.js-apk').forEach(function (a) { a.href = url; });
   }
+</script>
+<script>
+  // Revelado al hacer scroll; sin IntersectionObserver o con movimiento reducido, todo queda visible.
+  (function () {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('js-rv');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    document.querySelectorAll('[data-rv]').forEach(function (el) {
+      var p = el.parentElement, sib = p ? p.querySelectorAll(':scope > [data-rv]') : [];
+      el.style.setProperty('--d', (Array.prototype.indexOf.call(sib, el) * 0.08) + 's');
+      io.observe(el);
+    });
+  })();
 </script>
 <div id="gt" style="display:none"></div>
 <script>
